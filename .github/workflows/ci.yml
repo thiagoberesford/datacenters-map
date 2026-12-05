@@ -1,0 +1,25 @@
+name: Pipeline contract tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pipeline deps
+        run: pip install pycountry pytest
+      - name: Rebuild data pack
+        run: python3 pipeline/build_pack.py
+      - name: Contract and validation tests
+        run: |
+          cd pipeline/tests
+          python3 -m pytest -q
+      - name: Build site bundle
+        run: python3 pipeline/build_site.py

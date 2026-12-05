@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datacenter Map: AI user share per country</title>
+<meta name="description" content="A world map of generative-AI adoption per country with estimated environmental impact. Indicative numbers, visible provenance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./vendor/maplibre-gl.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Datacenter Map</h1>
+  <nav aria-label="Site">
+    <a href="./index.html" aria-current="page">Map</a>
+    <a href="./methodology.html">Methodology</a>
+  </nav>
+</header>
+
+<main class="sheet" id="sheet">
+  <div class="map" id="map" role="application" aria-label="World map: share of working-age population that used generative AI, by country. Hover or tap a country for its value and data state."></div>
+
+  <section class="plate plate--title" aria-label="Map title">
+    <h2>AI user share</h2>
+    <p id="titlemeta">share of the working-age population that used generative AI, <span class="skeleton" aria-hidden="true"></span></p>
+  </section>
+
+  <section class="plate plate--legend" aria-label="Legend">
+    <h2 style="font-size:var(--text-sm);margin:0">Depth of adoption</h2>
+    <div class="legend-rows" id="legendrows">
+      <span class="skeleton" aria-hidden="true"></span>
+    </div>
+    <p class="legend-note">Hatched: a shared regional estimate, not a national observation. Unshaded: needs review (see tooltip).</p>
+  </section>
+
+  <aside class="counters" id="counters" aria-label="Daily global signals">
+    <div class="c"><b><span class="skeleton" aria-hidden="true"></span></b><span><span class="skeleton" aria-hidden="true"></span></span></div>
+    <div class="c"><b><span class="skeleton" aria-hidden="true"></span></b><span><span class="skeleton" aria-hidden="true"></span></span></div>
+    <div class="c"><b><span class="skeleton" aria-hidden="true"></span></b><span><span class="skeleton" aria-hidden="true"></span></span></div>
+    <div class="c"><b><span class="skeleton" aria-hidden="true"></span></b><span><span class="skeleton" aria-hidden="true"></span></span></div>
+  </aside>
+
+  <p class="plate--rev" id="revnote">
+    revision <span class="skeleton" aria-hidden="true"></span><br>
+    sources: Microsoft AI Diffusion (MIT)<br>
+    signals refreshed daily, water always at compute geography
+  </p>
+
+  <div class="tip" id="tip" hidden></div>
+</main>
+
+<script src="./vendor/maplibre-gl.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

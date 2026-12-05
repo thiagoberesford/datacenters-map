@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T22:54:23Z",
+  "seededFrom": {
+    "world": "static-world-choropleth-map-348e·32665cfd·2026-12-05·r0",
+    "theme": "Wayfind",
+    "conceptSeed": "f397ad2b1ded5eb3",
+    "direction": "Hydrographic Chart"
+  },
+  "title": "Design System: Datacenter Map",
+  "extensions": {
+    "colorMeta": {
+      "chart-paper": {
+        "role": "neutral",
+        "displayName": "Chart Paper",
+        "canonical": "oklch(95.5% 0.006 250)",
+        "srgb": "#edf1f4",
+        "tonalRamp": ["oklch(15% 0.003 250)", "oklch(26% 0.005 250)", "oklch(37% 0.006 250)", "oklch(48% 0.006 250)", "oklch(60% 0.006 250)", "oklch(72% 0.005 250)", "oklch(84% 0.004 250)", "oklch(95% 0.002 250)"]
+      },
+      "chart-paper-deep": {
+        "role": "neutral",
+        "displayName": "Deep Paper",
+        "canonical": "oklch(91% 0.009 250)",
+        "srgb": "#dce2e7",
+        "tonalRamp": ["oklch(15% 0.004 250)", "oklch(26% 0.007 250)", "oklch(37% 0.009 250)", "oklch(48% 0.009 250)", "oklch(60% 0.009 250)", "oklch(72% 0.008 250)", "oklch(84% 0.005 250)", "oklch(95% 0.003 250)"]
+      },
+      "plate-paper": {
+        "role": "neutral",
+        "displayName": "Plate Paper",
+        "canonical": "oklch(99.5% 0.005 250)",
+        "tonalRamp": ["oklch(15% 0.003 250)", "oklch(26% 0.004 250)", "oklch(37% 0.005 250)", "oklch(48% 0.005 250)", "oklch(60% 0.005 250)", "oklch(72% 0.005 250)", "oklch(84% 0.003 250)", "oklch(95% 0.002 250)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Blue-Black Ink",
+        "canonical": "oklch(16% 0.014 225)",
+        "srgb": "#070f12",
+        "tonalRamp": ["oklch(15% 0.007 225)", "oklch(26% 0.011 225)", "oklch(37% 0.014 225)", "oklch(48% 0.014 225)", "oklch(60% 0.014 225)", "oklch(72% 0.013 225)", "oklch(84% 0.008 225)", "oklch(95% 0.005 225)"]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Ink Secondary",
+        "canonical": "oklch(29% 0.014 225)",
+        "tonalRamp": ["oklch(15% 0.007 225)", "oklch(26% 0.011 225)", "oklch(37% 0.014 225)", "oklch(48% 0.014 225)", "oklch(60% 0.014 225)", "oklch(72% 0.013 225)", "oklch(84% 0.008 225)", "oklch(95% 0.005 225)"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "oklch(47% 0.016 225)",
+        "tonalRamp": ["oklch(15% 0.008 225)", "oklch(26% 0.013 225)", "oklch(37% 0.016 225)", "oklch(48% 0.016 225)", "oklch(60% 0.016 225)", "oklch(72% 0.014 225)", "oklch(84% 0.010 225)", "oklch(95% 0.006 225)"]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "oklch(80% 0.011 250)",
+        "tonalRamp": ["oklch(15% 0.005 250)", "oklch(26% 0.009 250)", "oklch(37% 0.011 250)", "oklch(48% 0.011 250)", "oklch(60% 0.011 250)", "oklch(72% 0.010 250)", "oklch(84% 0.007 250)", "oklch(95% 0.004 250)"]
+      },
+      "ink-rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "oklch(34% 0.014 225)",
+        "tonalRamp": ["oklch(15% 0.007 225)", "oklch(26% 0.011 225)", "oklch(37% 0.014 225)", "oklch(48% 0.014 225)", "oklch(60% 0.014 225)", "oklch(72% 0.013 225)", "oklch(84% 0.008 225)", "oklch(95% 0.005 225)"]
+      },
+      "petroleum-blue": {
+        "role": "primary",
+        "displayName": "Petroleum Blue",
+        "canonical": "oklch(46% 0.09 218)",
+        "srgb": "#006379",
+        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+      },
+      "light-teal": {
+        "role": "secondary",
+        "displayName": "Light Teal",
+        "canonical": "oklch(80% 0.09 195)",
+        "tonalRamp": ["oklch(15% 0.045 195)", "oklch(26% 0.072 195)", "oklch(37% 0.090 195)", "oklch(48% 0.090 195)", "oklch(60% 0.090 195)", "oklch(72% 0.081 195)", "oklch(84% 0.054 195)", "oklch(95% 0.032 195)"]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On-Ink",
+        "canonical": "oklch(78% 0.01 240)",
+        "tonalRamp": ["oklch(15% 0.005 240)", "oklch(26% 0.008 240)", "oklch(37% 0.010 240)", "oklch(48% 0.010 240)", "oklch(60% 0.010 240)", "oklch(72% 0.009 240)", "oklch(84% 0.006 240)", "oklch(95% 0.003 240)"]
+      },
+      "error-on-ink": {
+        "role": "tertiary",
+        "displayName": "Error-on-Ink",
+        "canonical": "oklch(74% 0.17 27)",
+        "tonalRamp": ["oklch(15% 0.085 27)", "oklch(26% 0.136 27)", "oklch(37% 0.170 27)", "oklch(48% 0.170 27)", "oklch(60% 0.170 27)", "oklch(72% 0.153 27)", "oklch(84% 0.102 27)", "oklch(95% 0.059 27)"]
+      },
+      "depth-1": {
+        "role": "primary",
+        "displayName": "Depth 1 — Under 10%",
+        "canonical": "oklch(93% 0.02 218)",
+        "srgb": "#daebf1",
+        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+      },
+      "depth-2": {
+        "role": "primary",
+        "displayName": "Depth 2 — 10 to 20%",
+        "canonical": "oklch(85% 0.05 218)",
+        "srgb": "#aad6e4",
+        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+      },
+      "depth-3": {
+        "role": "primary",
+        "displayName": "Depth 3 — 20 to 30%",
+        "canonical": "oklch(74% 0.07 218)",
+        "srgb": "#77b6c8",
+        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+      },
+      "depth-4": {
+        "role": "primary",
+        "displayName": "Depth 4 — 30 to 40%",
+        "canonical": "oklch(60% 0.08 218)",
+        "srgb": "#418ca0",
+        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+      },
+      "depth-5": {
+        "role": "primary",
+        "displayName": "Depth 5 — 40 to 50% (= the accent)",
+        "canonical": "oklch(46% 0.09 218)",
+        "srgb": "#006379",
+        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+      },
+      "depth-6": {
+        "role": "primary",
+        "displayName": "Depth 6 — 50% and Up",
+        "canonical": "oklch(33% 0.08 220)",
+        "srgb": "#003e51",
+        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Document-page H1 only (methodology); the map page never rises this far." },
+      "headline": { "displayName": "Headline", "purpose": "Generic H2; steps to 1.44rem on the methodology page." },
+      "title": { "displayName": "Title", "purpose": "Marginalia plate headings, tooltip country names, top-bar wordmark size." },
+      "body": { "displayName": "Body", "purpose": "Default prose; methodology body runs 0.875rem at a 68ch ceiling." },
+      "label": { "displayName": "Label", "purpose": "The sheet's working small print: legend rows, captions, counters, revision note." }
+    },
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Declared default easing in tokens.css; the resting sheet ships no CSS transitions — the MapLibre camera owns motion." },
+      { "name": "skeleton-pulse", "value": "pulse 1.2s steps(2) infinite", "purpose": "The only animation on the resting sheet: loading skeletons dip to 55% opacity; collapsed globally by prefers-reduced-motion in base.css." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "960px", "purpose": "max-width 60rem — pinned marginalia goes static and flows under a 62vh map block; counters reflow to a wrapped row; gutters drop to 24px." },
+      { "name": "sm", "value": "640px", "purpose": "max-width 40rem — gutters tighten to 16px, column gap to 16px, section gaps compress." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Wordmark plus two links on one row, closed by a 2px ink bottom border; the current page turns petroleum blue.",
+      "html": "<header class=\"ds-topbar\"><h1 class=\"ds-topbar-wordmark\">Datacenter Map</h1><nav class=\"ds-topbar-nav\"><a href=\"#\" aria-current=\"page\">Map</a><a href=\"#\">Methodology</a></nav></header>",
+      "css": ".ds-topbar { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:12px 24px; border-bottom:2px solid var(--color-ink); background:var(--color-paper-3); font-family:var(--font-body); } .ds-topbar-wordmark { margin:0; font-size:1rem; font-weight:800; letter-spacing:-0.02em; color:var(--color-ink); } .ds-topbar-nav { display:flex; gap:24px; } .ds-topbar-nav a { font-size:0.875rem; color:var(--color-ink); text-decoration-thickness:2px; text-underline-offset:0.16em; } .ds-topbar-nav a:active, .ds-topbar-nav a[aria-current=\"page\"] { color:var(--color-accent); } .ds-topbar-nav a:focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }"
+    },
+    {
+      "name": "Marginalia Plate",
+      "kind": "card",
+      "refersTo": "marginalia-plate",
+      "description": "A square chart plate pinned to a sheet corner: near-white paper, 2px ink border, 1rem 800 heading over muted small print.",
+      "html": "<section class=\"ds-plate\" aria-label=\"Map title\"><h2 class=\"ds-plate-heading\">AI user share</h2><p class=\"ds-plate-caption\">share of the working-age population that used generative AI, Q3 2026, 147 economies</p></section>",
+      "css": ".ds-plate { background:var(--color-paper-3); border:2px solid var(--color-ink); border-radius:0; padding:12px 16px; max-width:300px; font-family:var(--font-body); } .ds-plate-heading { margin:0 0 4px; font-size:1rem; font-weight:800; letter-spacing:-0.03em; line-height:1.2; color:var(--color-ink); } .ds-plate-caption { margin:0; font-size:0.75rem; line-height:1.45; color:var(--color-muted); }"
+    },
+    {
+      "name": "Ink Counter Plate",
+      "kind": "custom",
+      "refersTo": "counter-plate",
+      "description": "The live-signal instrument: stacked black cells reading as one block, light-teal 800 figures, on-ink labels; the error variant speaks more quietly.",
+      "html": "<aside class=\"ds-counter\"><div class=\"ds-counter-cell\"><b class=\"ds-counter-figure\">13,204,918</b><span class=\"ds-counter-label\">AI requests today</span><small class=\"ds-counter-source\">arXiv API · 2026-12-05</small></div><div class=\"ds-counter-cell is-error\"><b class=\"ds-counter-figure\">signals unavailable</b><span class=\"ds-counter-label\">the daily fetch failed on this deployment</span></div></aside>",
+      "css": ".ds-counter { display:flex; flex-direction:column; font-family:var(--font-body); } .ds-counter-cell { background:var(--color-ink); border:2px solid var(--color-ink); border-top:none; padding:8px 16px; min-width:190px; } .ds-counter-cell:first-child { border-top:2px solid var(--color-ink); } .ds-counter-figure { display:block; font-weight:800; font-size:1.2rem; line-height:1.2; color:var(--color-accent-2); font-variant-numeric:tabular-nums; } .ds-counter-label { font-size:0.75rem; color:var(--color-on-ink); } .ds-counter-source { display:block; margin-top:2px; font-size:0.75rem; color:var(--color-on-ink); } .ds-counter-cell.is-error .ds-counter-figure { color:var(--color-error-on-ink); font-size:0.875rem; font-weight:500; }"
+    },
+    {
+      "name": "Depth Legend",
+      "kind": "custom",
+      "refersTo": "legend-swatch",
+      "description": "The signature legend: 24×13px swatches with per-step counts, plus needs-review and hatch rows; swatches paint with the map's sRGB mirrors.",
+      "html": "<section class=\"ds-legend\"><h2 class=\"ds-legend-heading\">Depth of adoption</h2><div class=\"ds-legend-rows\"><div class=\"ds-legend-row\"><span class=\"ds-legend-sw\" style=\"background:#006379\"></span>40 to 50%<span class=\"ds-legend-n\">21</span></div><div class=\"ds-legend-row\"><span class=\"ds-legend-sw\" style=\"background:#dce2e7\"></span>needs review<span class=\"ds-legend-n\">9</span></div><div class=\"ds-legend-row\"><span class=\"ds-legend-sw\" style=\"background:repeating-linear-gradient(45deg,transparent 0 3px,rgba(7,15,18,.55) 3px 4px)\"></span>regional average (hatched)<span class=\"ds-legend-n\">36</span></div></div><p class=\"ds-legend-note\">Hatched: a shared regional estimate, not a national observation.</p></section>",
+      "css": ".ds-legend { background:var(--color-paper-3); border:2px solid var(--color-ink); border-radius:0; padding:12px 16px; width:224px; font-family:var(--font-body); } .ds-legend-heading { margin:0; font-size:0.875rem; font-weight:800; letter-spacing:-0.03em; color:var(--color-ink); } .ds-legend-rows { display:flex; flex-direction:column; gap:4px; margin-top:8px; } .ds-legend-row { display:flex; align-items:center; gap:8px; font-size:0.75rem; color:var(--color-ink); } .ds-legend-sw { width:24px; height:13px; border:1px solid var(--color-ink-rule); flex:none; } .ds-legend-n { color:var(--color-muted); margin-left:auto; } .ds-legend-note { margin:8px 0 0; padding-top:4px; border-top:1px solid var(--color-rule); font-size:0.75rem; line-height:1.45; color:var(--color-muted); }"
+    },
+    {
+      "name": "Hover Tooltip",
+      "kind": "custom",
+      "refersTo": "marginalia-plate",
+      "description": "A plate that follows the pointer on the sheet: 2px ink border, near-white ground, honest-state badge beneath the value line.",
+      "html": "<div class=\"ds-tip\"><h3 class=\"ds-tip-name\">Portugal</h3><p class=\"ds-tip-line\">AI user share: <b>34.2%</b></p><p class=\"ds-tip-line\"><span class=\"ds-tip-badge\">regional average</span></p></div>",
+      "css": ".ds-tip { background:var(--color-paper-3); border:2px solid var(--color-ink); border-radius:0; padding:8px 12px; max-width:260px; font-family:var(--font-body); } .ds-tip-name { margin:0; font-size:0.875rem; font-weight:800; letter-spacing:-0.03em; color:var(--color-ink); } .ds-tip-line { margin:2px 0 0; font-size:0.75rem; line-height:1.45; color:var(--color-ink-2); } .ds-tip-badge { display:inline-block; margin-top:4px; padding:0 4px; border:1px solid var(--color-ink-rule); font-size:0.75rem; color:var(--color-ink-2); }"
+    },
+    {
+      "name": "Honest-State Badge",
+      "kind": "chip",
+      "refersTo": "state-badge",
+      "description": "Data state as bare annotation: 1px ink-rule outline, no fill, small print — observed, regional average, or needs review with reasons.",
+      "html": "<span class=\"ds-badge\">observed</span> <span class=\"ds-badge\">needs review: no local emission factor</span>",
+      "css": ".ds-badge { display:inline-block; padding:0 4px; border:1px solid var(--color-ink-rule); border-radius:0; background:transparent; font-family:var(--font-body); font-size:0.75rem; color:var(--color-ink-2); }"
+    },
+    {
+      "name": "Retry Button",
+      "kind": "button",
+      "refersTo": "retry-button",
+      "description": "The system's only button: square, 2px ink border, 800 small print; hover and active press it one paper step darker.",
+      "html": "<button class=\"ds-btn\" type=\"button\">Retry</button>",
+      "css": ".ds-btn { display:inline-block; margin-top:8px; padding:8px 16px; border:2px solid var(--color-ink); border-radius:0; background:var(--color-paper-3); color:var(--color-ink); font-family:var(--font-body); font-weight:800; font-size:0.875rem; cursor:pointer; } .ds-btn:hover, .ds-btn:active { background:var(--color-paper-2); } .ds-btn:focus-visible { outline:2px solid var(--color-focus); outline-offset:2px; }"
+    },
+    {
+      "name": "Formula Block",
+      "kind": "card",
+      "description": "The methodology's maths as a plate: 2px ink border, preformatted small print, scrolls horizontally instead of wrapping.",
+      "html": "<div class=\"ds-formula\">requests_per_day = users × requests_per_user_per_day × intensity_index</div>",
+      "css": ".ds-formula { border:2px solid var(--color-ink); border-radius:0; background:var(--color-paper-3); padding:12px 16px; margin:12px 0; font-family:var(--font-body); font-size:0.875rem; white-space:pre; overflow-x:auto; color:var(--color-ink); }"
+    },
+    {
+      "name": "Loading Skeleton",
+      "kind": "custom",
+      "description": "Absence rendered honestly while data loads: a 7ch bar pulsing in two steps; the only animation on the resting sheet.",
+      "html": "<span class=\"ds-skeleton\" aria-hidden=\"true\"></span>",
+      "css": ".ds-skeleton { display:inline-block; width:7ch; height:1em; background:linear-gradient(160deg, var(--color-paper-2), var(--color-paper)); border:1px solid var(--color-rule); animation:ds-pulse 1.2s steps(2) infinite; } @keyframes ds-pulse { 50% { opacity:0.55; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Hydrographic Sheet",
+    "overview": "The site is a printed hydrographic chart that happens to live in a browser, not a dashboard. The map is the sheet itself: a full-viewport expanse of light blue-grey paper on which AI adoption is shaded like depth zones in one petroleum ramp. Everything else is marginalia — square, 2px ink-bordered plates pinned to the corners of the sheet carrying the title block, the depth legend, the daily signal counters and the revision note. The category's reflex (the dark-console dashboard) is the confirmed anti-reference; nothing glows, nothing floats, nothing is glossy.\n\nDepth is never decoration, it is a claim. The ramp legend names each depth step and counts the economies in it; the diagonal ink hatch says \"a shared regional estimate, not a national observation\" without erasing the tint underneath; unpainted countries say \"needs review\" in the tooltip rather than fabricating a zero. Honesty is rendered, not footnoted.\n\nThe whole sheet speaks in one voice: Chivo Mono at every level, because every figure on this sheet is a measurement and the board's face is its material, not a costume. Ink on paper, 2px bars outside, 1px hairlines inside, flat all the way down.",
+    "keyCharacteristics": [
+      "Light chart paper with blue-black ink; the dark-console dashboard is explicitly refused",
+      "One petroleum ramp (six steps) is the only field of colour; light teal appears only as figures on ink",
+      "Square marginalia plates with 2px ink borders, pinned to the sheet's corners",
+      "Diagonal ink hatch marks estimated values; it overlays, never replaces, the tint beneath",
+      "Chivo Mono everywhere, tabular by nature; small print is the working size",
+      "Flat: borders, tonal paper and ink inversion carry all depth; no shadows ship"
+    ],
+    "rules": [
+      { "name": "The One Field Rule", "body": "The six-step petroleum ramp is the only field of colour any surface may paint with. Ink, paper and the two anchors complete the palette; nothing else exists.", "section": "colors" },
+      { "name": "The Teal-on-Ink Rule", "body": "Light teal appears only as figures on ink plates. It never tints paper, borders, text or the map.", "section": "colors" },
+      { "name": "The Mirror Duty", "body": "MapLibre v5 cannot parse oklch() or var() in paint properties, so app.js hardcodes sRGB hex mirrors of the ramp and key grounds (#daebf1 → #003e51, #dce2e7, #070f12, #edf1f4). tokens.css is normative; whenever a token changes, its app.js mirror changes in the same commit. A drift between the two is a defect.", "section": "colors" },
+      { "name": "The Measurement Rule", "body": "One face for the whole sheet. Numerals are tabular by nature of the mono face and explicitly so via font-variant-numeric where annotated (.num, .figure); a second typeface never enters the system.", "section": "typography" },
+      { "name": "The Small-Print Rule", "body": "The sheet speaks in marginalia sizes: headings on the map page stay at 1rem or below, and only a document page may rise to display size. Do not inflate map-page headings.", "section": "typography" },
+      { "name": "The Flat Sheet Rule", "body": "No shadows, glows, or blur-based elevation anywhere. If a new surface needs to sit above the sheet, it earns a 2px ink border and a paper tonal step, not a shadow.", "section": "elevation" },
+      { "name": "The Two-Rule Grammar", "body": "2px ink bars are structural (they make a plate a plate); 1px hairlines are interior annotation. A rule never mixes weights within a plate.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do keep app.js's sRGB mirrors (RAMP, INK, PAPER, NEEDS_REVIEW_FILL) in sync with tokens.css in the same commit — MapLibre v5 cannot read oklch() or var().",
+      "Do render the hatch as a second MapLibre fill layer above fill-base with a transparent-background PNG; fill-pattern replaces fill-color within a layer, so a single layer cannot carry both.",
+      "Do leave needs-review countries unpainted (deep paper) with the reason in the tooltip — visible absence, never a fabricated zero.",
+      "Do put live figures on ink plates in light teal at 800/1.2rem, with on-ink 0.75rem labels.",
+      "Do keep the map a light ground with dark ink; dark panels only ever carry light text of sufficient size (owner rule §12).",
+      "Do build error and loading states into the sheet only when they happen — the resting sheet carries no overlay markup.",
+      "Do respect prefers-reduced-motion; it is handled globally in base.css, keep it that way."
+    ],
+    "donts": [
+      "Don't introduce a hue outside the ramp and the two anchors; there is no second field of colour.",
+      "Don't use light teal on paper — it is reserved for figures on ink.",
+      "Don't use shadows, glows, gradients-as-decoration, or any dark-console dashboard treatment; the sheet is flat.",
+      "Don't round a corner; radius is 0 everywhere and the pill token is dormant.",
+      "Don't let labels overlap on the map, or bury key information in the canvas alone — legend, counters and methodology are DOM content (owner rule §12).",
+      "Don't add a second typeface or fake a measurement with proportional numerals; Chivo Mono is the material.",
+      "Don't grow map-page headings past 1rem; only document pages may reach display size."
+    ]
+  }
+}

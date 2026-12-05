@@ -1,0 +1,54 @@
+/* MapLibre GL JS v5.24.1 stylesheet, pruned to what this sheet uses:
+ * the canvas container, the corner control containers and the attribution.
+ * Colors tokenized to the site system. Library internals unchanged
+ * otherwise (BSD-3-Clause, github.com/maplibre/maplibre-gl-js). */
+
+.maplibregl-map { font: 12px/20px var(--font-body); overflow: hidden; position: relative; -webkit-tap-highlight-color: transparent; }
+.maplibregl-canvas { left: 0; position: absolute; top: 0; }
+.maplibregl-canvas:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+.maplibregl-canvas-container.maplibregl-interactive { cursor: grab; user-select: none; }
+.maplibregl-canvas-container.maplibregl-interactive.maplibregl-track-pointer { cursor: pointer; }
+.maplibregl-canvas-container.maplibregl-interactive:active { cursor: grabbing; }
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate,
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate .maplibregl-canvas { touch-action: pan-x pan-y; }
+.maplibregl-canvas-container.maplibregl-touch-drag-pan,
+.maplibregl-canvas-container.maplibregl-touch-drag-pan .maplibregl-canvas { touch-action: pinch-zoom; }
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan,
+.maplibregl-canvas-container.maplibregl-touch-zoom-rotate.maplibregl-touch-drag-pan .maplibregl-canvas { touch-action: none; }
+.maplibregl-ctrl-bottom-left, .maplibregl-ctrl-bottom-right,
+.maplibregl-ctrl-top-left, .maplibregl-ctrl-top-right { pointer-events: none; position: absolute; z-index: 2; }
+.maplibregl-ctrl-top-left { left: 0; top: 0; }
+.maplibregl-ctrl-top-right { right: 0; top: 0; }
+.maplibregl-ctrl-bottom-left { bottom: 0; left: 0; }
+.maplibregl-ctrl-bottom-right { bottom: 0; right: 0; }
+.maplibregl-ctrl { clear: both; pointer-events: auto; transform: translate(0); }
+.maplibregl-ctrl-top-left .maplibregl-ctrl { float: left; margin: var(--space-sm) 0 0 var(--space-sm); }
+.maplibregl-ctrl-top-right .maplibregl-ctrl { float: right; margin: var(--space-sm) var(--space-sm) 0 0; }
+.maplibregl-ctrl-bottom-left .maplibregl-ctrl { float: left; margin: 0 0 var(--space-sm) var(--space-sm); }
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl { float: right; margin: 0 var(--space-sm) var(--space-sm) 0; }
+.maplibregl-ctrl button::-moz-focus-inner { border: 0; padding: 0; }
+.maplibregl-ctrl-attrib-button:focus { box-shadow: 0 0 2px 2px var(--color-focus); }
+
+/* the attribution: styled as part of the sheet */
+.maplibregl-ctrl.maplibregl-ctrl-attrib { background-color: var(--color-paper-3); margin: 0; padding: 0 var(--space-2xs); }
+.maplibregl-ctrl-attrib.maplibregl-compact { background-color: var(--color-paper-3); border-radius: 0; border: var(--rule-hair) solid var(--color-rule); box-sizing: content-box; color: var(--color-ink); margin: var(--space-sm); min-height: 20px; padding: var(--space-3xs) var(--space-lg) var(--space-3xs) 0; position: relative; }
+.maplibregl-ctrl-attrib.maplibregl-compact-show { padding: var(--space-3xs) var(--space-xl) var(--space-3xs) var(--space-xs); visibility: visible; }
+.maplibregl-ctrl-bottom-left > .maplibregl-ctrl-attrib.maplibregl-compact-show,
+.maplibregl-ctrl-top-left > .maplibregl-ctrl-attrib.maplibregl-compact-show { border-radius: 0; padding: var(--space-3xs) var(--space-xs) var(--space-3xs) var(--space-xl); }
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-inner { display: none; }
+.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button,
+.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner { display: block; }
+.maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-button { background-color: var(--color-paper-2); }
+.maplibregl-ctrl-attrib summary.maplibregl-ctrl-attrib-button { appearance: none; list-style: none; }
+.maplibregl-ctrl-attrib summary.maplibregl-ctrl-attrib-button::-webkit-details-marker { display: none; }
+.maplibregl-ctrl-bottom-left .maplibregl-ctrl-attrib-button,
+.maplibregl-ctrl-top-left .maplibregl-ctrl-attrib-button { left: 0; }
+.maplibregl-ctrl-attrib-button { background-color: var(--color-paper-3); background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill-rule='evenodd' viewBox='0 0 20 20'%3E%3Cpath d='M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m5.94 12.35a7 7 0 1 0-11.87 0A7 7 0 0 1 10 3a7 7 0 0 1 5.94 11.35M4.24 15.35l-.3.3a8 8 0 1 1 12.12 0l-.3-.3a7.5 7.5 0 1 0-11.52 0M10 7.5a1 1 0 0 1 1 1v4a1 1 0 0 1-2 0v-4a1 1 0 0 1 1-1m0-.75a.9.9 0 1 0 0-1.8.9.9 0 0 0 0 1.8'/%3E%3C/svg%3E"); background-position: 50%; background-repeat: no-repeat; border: none; cursor: pointer; height: 22px; position: absolute; right: 0; top: 0; width: 22px; }
+.maplibregl-ctrl-attrib.maplibregl-compact:after { background-image: none; border: none; cursor: pointer; }
+.maplibregl-ctrl-bottom-right > .maplibregl-ctrl-attrib.maplibregl-compact:after { bottom: 0; right: 0; }
+.maplibregl-ctrl-top-right > .maplibregl-ctrl-attrib.maplibregl-compact:after { right: 0; top: 0; }
+.maplibregl-ctrl-top-left > .maplibregl-ctrl-attrib.maplibregl-compact:after { left: 0; top: 0; }
+.maplibregl-ctrl-bottom-left > .maplibregl-ctrl-attrib.maplibregl-compact:after { bottom: 0; left: 0; }
+.maplibregl-ctrl-attrib a { color: var(--color-ink-2); text-decoration: none; }
+.maplibregl-ctrl-attrib a:hover { color: inherit; text-decoration: underline; }
+.maplibregl-attrib-empty { display: none; }

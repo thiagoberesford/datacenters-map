@@ -1,0 +1,113 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Wayfind (deal 1/3, seed static-world-choropleth-map-348e·32665cfd·2026-12-05·r0)
+ * nav: top bar, a wordmark and two links · signature: the hydrographic sheet, adoption as depth zones with hatched shoals · states: loading, error, full · wayfind: petroleum/teal adaptation
+ * axes: light/mono/cool · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a map observatory could be any map tool; the hatched shoals and ink marginalia plates are kept unmistakable */
+/* Hallmark · waive 64 · Wayfind names mono as its material and every figure on the sheet is a measurement · the board's face sets the whole page */
+/* Hallmark · waive 49b · the source link sits in a table cell on a 320px viewport and must wrap there · a cell wraps before it overflows */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  /* petroleum blue and light teal (owner's anchor) over the Wayfind system */
+  --color-accent: oklch(46% 0.09 218);
+  --color-focus: oklch(46% 0.09 218);
+  --color-accent-2: oklch(80% 0.09 195);
+  --color-ink: oklch(16% 0.014 225);
+  --color-ink-2: oklch(29% 0.014 225);
+  --color-ink-rule: oklch(34% 0.014 225);
+  --color-muted: oklch(47% 0.016 225);
+  --color-on-ink: oklch(78% 0.01 240);
+  --color-error-on-ink: oklch(74% 0.17 27);
+  /* the depth ramp: the only field of colour on the sheet */
+  --ramp-1: oklch(93% 0.02 218);
+  --ramp-2: oklch(85% 0.05 218);
+  --ramp-3: oklch(74% 0.07 218);
+  --ramp-4: oklch(60% 0.08 218);
+  --ramp-5: oklch(46% 0.09 218);
+  --ramp-6: oklch(33% 0.08 220);
+}
+
+/* ---- the shell: a top bar ---- */
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-sm) var(--space-lg); border-bottom: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); }
+.topbar h1 { margin: 0; font-size: var(--text-md); letter-spacing: -0.02em; }
+.topbar nav { display: flex; gap: var(--space-lg); }
+.topbar a { font-size: var(--text-sm); text-decoration-thickness: 2px; }
+.topbar a:active { color: var(--color-accent); }
+.topbar a[aria-current="page"] { color: var(--color-accent); }
+
+/* ---- the sheet: the map owns the viewport ---- */
+.sheet { position: relative; height: calc(100vh - 47px); min-height: 480px; background: var(--color-paper); }
+.sheet .map { position: absolute; inset: 0; }
+.maplibregl-canvas { outline: none; }
+.maplibregl-ctrl-top-right .maplibregl-ctrl { margin: var(--space-sm) var(--space-sm) 0 0; }
+.maplibregl-ctrl-bottom-left .maplibregl-ctrl { margin: 0 0 var(--space-sm) var(--space-sm); }
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl { margin: 0 var(--space-sm) var(--space-sm) 0; }
+.maplibregl-ctrl.maplibregl-ctrl-attrib { padding: 0 var(--space-2xs); }
+.maplibregl-ctrl-attrib.maplibregl-compact { margin: var(--space-sm); }
+.maplibregl-ctrl-attrib { background: var(--color-paper-3); border-top: var(--rule-hair) solid var(--color-rule); font-family: var(--font-body); font-size: var(--text-xs); }
+.maplibregl-ctrl-attrib a { color: var(--color-ink-2); }
+.maplibregl-popup-content { padding: var(--space-sm) var(--space-md); }
+
+/* ---- marginalia plates ---- */
+.plate { position: absolute; z-index: var(--z-raised); background: var(--color-paper-3); border: var(--rule-bar) solid var(--color-ink); padding: var(--space-sm) var(--space-md); max-width: 300px; }
+.plate--title { top: var(--space-md); left: var(--space-md); }
+.plate--title h2 { margin: 0 0 var(--space-2xs); font-size: var(--text-md); }
+.plate--title p { margin: 0; font-size: var(--text-xs); color: var(--color-muted); line-height: 1.45; }
+.plate--legend { bottom: var(--space-md); left: var(--space-md); width: 224px; }
+.plate--rev { position: absolute; z-index: var(--z-raised); bottom: 44px; right: var(--space-md); border: none; background: transparent; text-align: right; font-size: var(--text-xs); color: var(--color-muted); line-height: 1.5; max-width: 320px; }
+
+.counters { position: absolute; top: var(--space-md); right: var(--space-md); display: flex; flex-direction: column; z-index: var(--z-raised); }
+.counters .c { background: var(--color-ink); color: var(--color-paper); border: var(--rule-bar) solid var(--color-ink); border-top: none; padding: var(--space-xs) var(--space-md); min-width: 190px; }
+.counters .c:first-child { border-top: var(--rule-bar) solid var(--color-ink); }
+.counters .c b { display: block; font-weight: 800; font-size: var(--text-lg); color: var(--color-accent-2); line-height: 1.2; }
+.counters .c span { font-size: var(--text-xs); color: var(--color-on-ink); }
+.counters .c small { display: block; font-size: var(--text-xs); color: var(--color-on-ink); margin-top: var(--space-3xs); }
+.counters .c.is-error b { color: var(--color-error-on-ink); font-size: var(--text-sm); font-weight: 500; }
+
+/* ---- the legend ---- */
+.legend-rows { display: flex; flex-direction: column; gap: var(--space-2xs); margin-top: var(--space-xs); }
+.legend-rows .row { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--text-xs); }
+.legend-rows .sw { width: 24px; height: 13px; border: 1px solid var(--color-ink-rule); flex: none; }
+.legend-rows .n { color: var(--color-muted); margin-left: auto; }
+.legend-note { margin: var(--space-xs) 0 0; padding-top: var(--space-2xs); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-xs); color: var(--color-muted); line-height: 1.45; }
+
+/* ---- the tooltip: a bordered plate that follows the pointer ---- */
+.tip { position: absolute; z-index: var(--z-tooltip); pointer-events: none; background: var(--color-paper-3); border: var(--rule-bar) solid var(--color-ink); padding: var(--space-xs) var(--space-sm); max-width: 260px; transform: translate(var(--space-md), var(--space-md)); }
+.tip h3 { margin: 0; font-size: var(--text-sm); }
+.tip p { margin: var(--space-3xs) 0 0; font-size: var(--text-xs); color: var(--color-ink-2); }
+.tip .badge { display: inline-block; margin-top: var(--space-2xs); padding: 0 var(--space-2xs); border: 1px solid var(--color-ink-rule); font-size: var(--text-xs); }
+
+/* ---- states: loading and error live on the sheet ---- */
+.sheetstate { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: var(--z-raised); }
+.sheetstate .plate { position: static; }
+.sheetstate p { font-size: var(--text-sm); color: var(--color-ink-2); }
+.btn { display: inline-block; margin-top: var(--space-xs); padding: var(--space-xs) var(--space-md); border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); font-weight: 800; font-size: var(--text-sm); cursor: pointer; }
+.btn:active, .btn:hover { background: var(--color-paper-2); }
+.skeleton { display: inline-block; width: 7ch; height: 1em; background: linear-gradient(160deg, var(--color-paper-2), var(--color-paper)); border: 1px solid var(--color-rule); animation: pulse 1.2s steps(2) infinite; }
+@keyframes pulse { 50% { opacity: 0.55; } }
+
+/* ---- small screens: panels collapse by priority under the sheet ---- */
+@media (max-width: 60rem) {
+  .sheet { height: auto; min-height: 0; display: flex; flex-direction: column; }
+  .sheet .map { position: relative; height: 62vh; min-height: 340px; }
+  .plate--title, .plate--legend, .counters, .plate--rev { position: static; max-width: none; width: auto; margin: var(--space-sm) var(--space-md) 0; }
+  .plate--legend { width: 224px; }
+  .counters { flex-direction: row; flex-wrap: wrap; gap: var(--space-2xs); }
+  .counters .c { flex: 1 1 150px; border-top: var(--rule-bar) solid var(--color-ink); }
+  .plate--rev { text-align: left; margin-bottom: var(--space-md); }
+}
+
+/* ---- the methodology page: a readable plate, not a dashboard ---- */
+.doc { max-width: 78ch; margin: 0 auto; padding: var(--space-xl) var(--space-lg) var(--space-2xl); }
+.doc h2 { margin: var(--space-xl) 0 var(--space-sm); padding-top: var(--space-sm); border-top: var(--rule-bar) solid var(--color-ink); font-size: var(--text-lg); }
+.doc h3 { margin: var(--space-lg) 0 var(--space-xs); font-size: var(--text-md); }
+.doc p, .doc li { font-size: var(--text-sm); line-height: 1.6; max-width: 68ch; }
+.doc ul, .doc ol { padding-left: 20px; margin: var(--space-xs) 0; }
+.doc table { width: 100%; border-collapse: collapse; margin: var(--space-sm) 0; font-size: var(--text-sm); }
+.doc th { text-align: left; border-bottom: var(--rule-bar) solid var(--color-ink); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; font-weight: 800; }
+.doc td { border-bottom: var(--rule-hair) solid var(--color-rule); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; vertical-align: top; }
+.doc a:active { color: var(--color-accent); }
+.formula { border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); padding: var(--space-sm) var(--space-md); margin: var(--space-sm) 0; font-size: var(--text-sm); overflow-x: auto; white-space: pre; }
+.formula code { font-family: var(--font-body); }
+.doc .back { display: inline-block; margin-top: var(--space-xl); }
+.doc .back:active { color: var(--color-accent); }

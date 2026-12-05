@@ -1,0 +1,42 @@
+{
+ "generated": "2026-12-05T20:56:09+00:00",
+ "signals": [
+  {
+   "id": "arxiv-csai",
+   "label": "arXiv cs.AI papers",
+   "value": 217203,
+   "source": "arXiv API",
+   "url": "https://arxiv.org/list/cs.AI/all",
+   "error": false
+  },
+  {
+   "id": "npm-llm",
+   "label": "npm llm packages",
+   "value": 34462,
+   "source": "npm registry search",
+   "url": "https://www.npmjs.com/search?q=keywords%3Allm",
+   "error": false
+  },
+  {
+   "id": "github-llm",
+   "label": "GitHub llm repos",
+   "value": 204134,
+   "source": "GitHub REST API",
+   "url": "https://github.com/search?q=topic%3Allm",
+   "error": false
+  },
+  {
+   "id": "so-llm",
+   "label": "Stack Overflow llm posts",
+   "value": 1563,
+   "source": "Stack Exchange API",
+   "url": "https://stackoverflow.com/questions/tagged/llm",
+   "error": false
+  }
+ ],
+ "notIncluded": [
+  "Adzuna jobs (API key required)",
+  "OpenAI models endpoint (API key required)",
+  "Hugging Face models (Hub API removed X-Total-Count; no stable public total)"
+ ]
+}
