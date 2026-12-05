@@ -1,0 +1,148 @@
+iso3,timezone,nota
+ARE,Asia/Dubai,
+SGP,Asia/Singapore,
+NOR,Europe/Oslo,override ponderado: 
+IRL,Europe/Dublin,
+FRA,Europe/Paris,override ponderado: metropole; territorios ultramarinhos excluidos
+ESP,Europe/Madrid,override ponderado: peninsula; Canarias excluidas
+NZL,Pacific/Auckland,override ponderado: ilha principal
+GBR,Europe/London,
+NLD,Europe/Amsterdam,
+QAT,Asia/Qatar,
+AUS,Australia/Sydney,override ponderado: NSW+VIC concentram a populacao
+BEL,Europe/Brussels,
+ISR,Asia/Jerusalem,
+CHE,Europe/Zurich,
+CAN,America/Toronto,override ponderado: Ontario+Quebec concentram a populacao
+KOR,Asia/Seoul,
+SWE,Europe/Stockholm,
+AUT,Europe/Vienna,
+HUN,Europe/Budapest,
+TWN,Asia/Taipei,
+USA,America/New_York,override ponderado: exemplo do documento; faixa oriental concentra a populacao
+DNK,Europe/Copenhagen,override ponderado: Groenlandia excluida
+DEU,Europe/Berlin,override ponderado: Busingen e enclave excluido
+POL,Europe/Warsaw,
+ITA,Europe/Rome,
+CZE,Europe/Prague,
+BGR,Europe/Sofia,
+JOR,Asia/Amman,
+FIN,Europe/Helsinki,
+SAU,Asia/Riyadh,
+SVN,Europe/Ljubljana,
+CRI,America/Costa_Rica,
+LBN,Asia/Beirut,
+OMN,Asia/Muscat,
+VNM,Asia/Ho_Chi_Minh,
+PRT,Europe/Lisbon,override ponderado: continente; Madeira/Acores excluidos
+SVK,Europe/Bratislava,
+HRV,Europe/Zagreb,
+DOM,America/Santo_Domingo,
+URY,America/Montevideo,
+COL,America/Bogota,
+LTU,Europe/Vilnius,
+SRB,Europe/Belgrade,
+JAM,America/Jamaica,
+PAN,America/Panama,
+ZAF,Africa/Johannesburg,
+CHL,America/Santiago,override ponderado: continente
+JPN,Asia/Tokyo,override ponderado: 
+BIH,Europe/Sarajevo,
+ARG,America/Argentina/Buenos_Aires,override ponderado: populacao concentrada no centro
+MYS,Asia/Kuala_Lumpur,override ponderado: peninsula; Sarawak/Sabah excluidos
+KWT,Asia/Kuwait,
+GRC,Europe/Athens,
+GEO,Asia/Tbilisi,
+PHL,Asia/Manila,
+MEX,America/Mexico_City,override ponderado: fuso oficial do centro
+ECU,America/Guayaquil,override ponderado: continente; Galapagos excluidas
+BRA,America/Sao_Paulo,override ponderado: exemplo do documento
+MDA,Europe/Chisinau,
+ALB,Europe/Tirane,
+SLV,America/El_Salvador,
+AZE,Asia/Baku,
+IND,Asia/Kolkata,
+ROU,Europe/Bucharest,
+TUR,Europe/Istanbul,
+MNG,Asia/Ulaanbaatar,override ponderado: populacao concentrada na capital
+CHN,Asia/Shanghai,override ponderado: fuso unico oficial de facto
+GTM,America/Guatemala,
+PER,America/Lima,
+KAZ,Asia/Almaty,override ponderado: fuso oficial desde 2024 (UTC+5)
+NAM,Africa/Windhoek,
+LBY,Africa/Tripoli,
+GAB,Africa/Libreville,
+BWA,Africa/Gaborone,
+EGY,Africa/Cairo,
+NPL,Asia/Kathmandu,
+IDN,Asia/Jakarta,override ponderado: exemplo do documento; Java/Sumatra concentram a populacao
+HND,America/Tegucigalpa,
+SEN,Africa/Dakar,
+TUN,Africa/Tunis,
+DZA,Africa/Algiers,
+ZMB,Africa/Lusaka,
+CIV,Africa/Abidjan,
+BOL,America/La_Paz,
+IRN,Asia/Tehran,
+IRQ,Asia/Baghdad,
+THA,Asia/Bangkok,
+PRY,America/Asuncion,
+NIC,America/Managua,
+MAR,Africa/Casablanca,
+GMB,Africa/Banjul,
+PAK,Asia/Karachi,
+AGO,Africa/Luanda,
+MDG,Indian/Antananarivo,
+MWI,Africa/Blantyre,
+MOZ,Africa/Maputo,
+GUF,America/Cayenne,
+GUY,America/Guyana,
+SUR,America/Paramaribo,
+VEN,America/Caracas,
+BEN,Africa/Porto-Novo,
+BFA,Africa/Ouagadougou,
+GHA,Africa/Accra,
+GIN,Africa/Conakry,
+GNB,Africa/Bissau,
+LBR,Africa/Monrovia,
+MLI,Africa/Bamako,
+MRT,Africa/Nouakchott,override ponderado: 
+NER,Africa/Niamey,
+NGA,Africa/Lagos,
+SLE,Africa/Freetown,
+TGO,Africa/Lome,
+MMR,Asia/Yangon,
+LSO,Africa/Maseru,
+BLR,Europe/Minsk,
+KGZ,Asia/Bishkek,
+RUS,Europe/Moscow,override ponderado: populacao concentrada na Russia europeia
+UKR,Europe/Kyiv,override ponderado: fuso oficial; Crimea/Simferopol nao atribuida
+KEN,Africa/Nairobi,
+CMR,Africa/Douala,
+CAF,Africa/Bangui,
+TCD,Africa/Ndjamena,
+COG,Africa/Brazzaville,
+COD,Africa/Kinshasa,override ponderado: oeste do pais concentra a populacao
+HTI,America/Port-au-Prince,
+ZWE,Africa/Harare,
+BGD,Asia/Dhaka,
+LAO,Asia/Vientiane,
+PNG,Pacific/Port_Moresby,override ponderado: fuso principal
+BDI,Africa/Bujumbura,
+ERI,Africa/Asmara,
+ETH,Africa/Addis_Ababa,
+SOM,Africa/Mogadishu,
+SSD,Africa/Juba,
+SDN,Africa/Khartoum,
+TZA,Africa/Dar_es_Salaam,
+UGA,Africa/Kampala,
+SYR,Asia/Damascus,
+ARM,Asia/Yerevan,
+LKA,Asia/Colombo,
+UZB,Asia/Tashkent,override ponderado: populacao concentrada na capital
+RWA,Africa/Kigali,
+CUB,America/Havana,
+AFG,Asia/Kabul,
+TJK,Asia/Dushanbe,
+TKM,Asia/Ashgabat,
+KHM,Asia/Phnom_Penh,

@@ -1,0 +1,29 @@
+{
+  "description": "36 economias do CSV Microsoft AI Diffusion que recebem media regional partilhada (serie identica em todos os periodos). Deteccao automatica valida esta lista; se divergir, o build falha.",
+  "groups": {
+    "west_africa": {
+      "economias": ["Benin", "Burkina Faso", "Ghana", "Guinea", "Guinea-Bissau", "Liberia", "Mali", "Mauritania", "Niger", "Nigeria", "Sierra Leone", "Togo"],
+      "label": "Africa Ocidental"
+    },
+    "east_africa": {
+      "economias": ["Burundi", "Eritrea", "Ethiopia", "Somalia", "South Sudan", "Sudan", "Tanzania", "Uganda"],
+      "label": "Africa Oriental"
+    },
+    "central_africa": {
+      "economias": ["Cameroon", "Central African Republic", "Chad", "Congo", "Congo (DRC)"],
+      "label": "Africa Central"
+    },
+    "southern_africa": {
+      "economias": ["Angola", "Madagascar", "Malawi", "Mozambique"],
+      "label": "Africa Austral"
+    },
+    "south_america": {
+      "economias": ["French Guiana", "Guyana", "Suriname", "Venezuela"],
+      "label": "America do Sul"
+    },
+    "central_asia": {
+      "economias": ["Afghanistan", "Tajikistan", "Turkmenistan"],
+      "label": "Asia Central"
+    }
+  }
+}
