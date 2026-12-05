@@ -22,27 +22,39 @@
 </header>
 
 <main class="sheet" id="sheet">
-  <div class="map" id="map" role="application" aria-label="World map: share of working-age population that used generative AI, by country. Hover or tap a country for its value and data state."></div>
+  <div class="map" id="map" role="application" aria-label="World map: share of working-age population that used generative AI, by country. Hover or tap a country for its value and data state; click for the full reading. Circles mark data-center regions with local grid and water factors."></div>
 
-  <section class="plate plate--title" aria-label="Map title">
-    <h2>AI user share</h2>
-    <p id="titlemeta">share of the working-age population that used generative AI, <span class="skeleton" aria-hidden="true"></span></p>
-  </section>
+  <div class="marg-left">
+    <section class="plate plate--title" aria-label="Map title">
+      <h2>AI user share</h2>
+      <p id="titlemeta">share of the working-age population that used generative AI, <span class="skeleton" aria-hidden="true"></span></p>
+    </section>
+
+    <section class="plate plate--sounding" aria-label="Sensitivity">
+      <h2>Sounding</h2>
+      <label for="slider">requests per active user per day</label>
+      <div class="sounding-row">
+        <input type="range" id="slider" min="2" max="20" step="1" value="5">
+        <output id="sliderout" for="slider">5</output>
+      </div>
+      <p class="sounding-note">the chain is multiplicative: every request and CO2e estimate on this sheet scales with this number. It is an assumption, not a measurement.</p>
+    </section>
+  </div>
 
   <section class="plate plate--legend" aria-label="Legend">
     <h2 style="font-size:var(--text-sm);margin:0">Depth of adoption</h2>
     <div class="legend-rows" id="legendrows">
       <span class="skeleton" aria-hidden="true"></span>
     </div>
-    <p class="legend-note">Hatched: a shared regional estimate, not a national observation. Unshaded: needs review (see tooltip).</p>
+    <p class="legend-note">Hatched: a shared regional estimate, not a national observation. Unshaded: needs review (see tooltip). Circles: data-center regions, local grid and water factors at the compute geography.</p>
   </section>
 
-  <aside class="counters" id="counters" aria-label="Daily global signals">
-    <div class="c"><b><span class="skeleton" aria-hidden="true"></span></b><span><span class="skeleton" aria-hidden="true"></span></span></div>
-    <div class="c"><b><span class="skeleton" aria-hidden="true"></span></b><span><span class="skeleton" aria-hidden="true"></span></span></div>
-    <div class="c"><b><span class="skeleton" aria-hidden="true"></span></b><span><span class="skeleton" aria-hidden="true"></span></span></div>
-    <div class="c"><b><span class="skeleton" aria-hidden="true"></span></b><span><span class="skeleton" aria-hidden="true"></span></span></div>
+  <aside class="counters" id="counters" aria-label="Today counters and daily global signals">
+    <div class="c c--today"><b id="reqtoday"><span class="skeleton" aria-hidden="true"></span></b><span>AI requests today</span><small>since 00:00 local, every country</small></div>
+    <div class="c c--today"><b id="co2today"><span class="skeleton" aria-hidden="true"></span></b><span>CO2e today (user lens)</span><small>standard profile, since 00:00 local</small></div>
   </aside>
+
+  <section class="plate plate--country" id="countrypanel" hidden aria-label="Country detail"></section>
 
   <p class="plate--rev" id="revnote">
     revision <span class="skeleton" aria-hidden="true"></span><br>

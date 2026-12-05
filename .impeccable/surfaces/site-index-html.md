@@ -38,16 +38,27 @@ for figures on ink. Chivo Mono throughout, tabular numerals everywhere.
 
 STORY: the visitor sees a chart, not a dashboard; the ramp legend names each
 depth step; the hatch says "estimate, not observation" without breaking the
-tint underneath; the counters say "this sheet is alive daily"; the
-methodology page says "every number derives from one pack, here is the chain".
+tint underneath; the counters say "this sheet is alive daily" and the today
+plates say "since 00:00 local, every country" so the local-midnight rollover
+never reads as a bug; the sounding slider says "you own the one parameter,
+the chain is multiplicative"; the country panel reads one country in full
+with its honest state; the infrastructure circles say "this is where the
+compute water actually is, and no consumption is claimed"; the methodology
+page says "every number derives from one pack, here is the chain".
 
 FIRST VIEWPORT: full-bleed map sheet. Top bar: wordmark "Datacenter Map",
-links Map / Methodology. Corner marginalia plates: title block upper-left
-("AI user share", period, coverage), ramp legend lower-left with the hatch
-swatch, four live counter plates upper-right as ink plates with light teal
-figures, revision note lower-right (period, sources, daily refresh). Hover: a
-bordered tooltip with country, share, state badge. needsReview countries
-unpainted with an explanatory tooltip.
+links Map / Methodology. Left marginalia column: title plate ("AI user share",
+period, coverage) and the sounding plate (slider, requests per active user
+per day, multiplicative note). Ramp legend lower-left with the hatch swatch
+and the circle note. Upper-right ink plates with light teal figures: two
+today counters (AI requests today, CO2e today, since 00:00 local) above the
+four daily signal plates. Revision note lower-right (period, sources, daily
+refresh). Hover: a bordered tooltip with country, share, state badge; click
+opens the country panel (bottom-center plate: share, users, requests/day at
+the sounding, CO2e/day user lens, today counters since 00:00 local, grid
+factor footnote); circles mark data-center regions with local grid and water
+factors in the same tooltip grammar. needsReview countries unpainted with an
+explanatory tooltip.
 
 FORM: Hydrographic Chart, position 1 of the grounded list (hydrographic
 chart, transit wayfinding board, statistical yearbook plate, climate-atlas

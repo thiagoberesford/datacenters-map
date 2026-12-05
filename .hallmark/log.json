@@ -1,24 +1,46 @@
 [
- {
-  "shape": "app screen",
-  "theme": "Wayfind (deal 1/3)",
-  "axes": "light/mono/cool-petroleum",
-  "nav": "top bar, a wordmark and two links",
-  "signature": "the hydrographic sheet, adoption as depth zones with hatched shoals",
-  "imagery": "none: the map is the picture",
-  "photos": 0,
-  "sections": [
-   "sheet: full-bleed choropleth",
-   "marginalia: title, ramp legend, counter plates, revision note",
-   "methodology page: Read mode"
-  ],
-  "waived": [
-   "64",
-   "49b"
-  ],
-  "prompt": "static choropleth of AI user share with daily counters and methodology page; petroleum blue and light teal; English",
-  "scope": "app",
-  "date": "2026-12-05",
-  "mode": "build"
- }
+  {
+    "shape": "app screen",
+    "theme": "Wayfind (deal 1/3)",
+    "axes": "light/mono/cool-petroleum",
+    "nav": "top bar, a wordmark and two links",
+    "signature": "the hydrographic sheet, adoption as depth zones with hatched shoals",
+    "imagery": "none: the map is the picture",
+    "photos": 0,
+    "sections": [
+      "sheet: full-bleed choropleth",
+      "marginalia: title, ramp legend, counter plates, revision note",
+      "methodology page: Read mode"
+    ],
+    "waived": [
+      "64",
+      "49b"
+    ],
+    "prompt": "static choropleth of AI user share with daily counters and methodology page; petroleum blue and light teal; English",
+    "scope": "app",
+    "date": "2026-12-05",
+    "mode": "build"
+  },
+  {
+    "shape": "app screen",
+    "theme": "Wayfind (deal 1/3)",
+    "axes": "light/mono/cool-petroleum",
+    "nav": "top bar, a wordmark and two links",
+    "signature": "the hydrographic sheet, adoption as depth zones with hatched shoals",
+    "imagery": "none: the map is the picture",
+    "photos": 0,
+    "sections": [
+      "sheet: full-bleed choropleth with uniform infrastructure circles",
+      "marginalia: title + sounding column, ramp legend, today counters over signal plates, country panel, revision note",
+      "methodology page: Read mode"
+    ],
+    "waived": [
+      "64",
+      "49b"
+    ],
+    "prompt": "v1: real-time engine from the clock, sounding slider 2-20, country panel, infrastructure overlay; same world, English",
+    "scope": "app",
+    "date": "2026-12-06",
+    "mode": "extend"
+  }
 ]

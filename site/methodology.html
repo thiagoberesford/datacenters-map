@@ -42,7 +42,7 @@ proxy_country     = traffic per capita (declared fallback: GDP per capita PPP)
 weighted_mean     = Σ(proxy × users) / Σ(users)
 intensity_index  = proxy_country / weighted_mean
 requests_per_day = users × requests_per_user_per_day × intensity_index</div>
-<p>The mean is weighted by AI users, which guarantees Σ(users × index) = Σ(users): the slider value (v1) is exactly the real global mean per active user, and the world total is always total users × slider. Countries on the fallback proxy are marked <code>intensityAssumed</code>. This layer is the weakest link of the chain and is presented as such.</p>
+<p>The mean is weighted by AI users, which guarantees Σ(users × index) = Σ(users): the slider value is exactly the real global mean per active user, and the world total is always total users × slider. Countries on the fallback proxy are marked <code>intensityAssumed</code>. This layer is the weakest link of the chain and is presented as such.</p>
 
 <h2>Layer 3: impact per request</h2>
 <p>Impact per request follows the EcoLogits methodology (LCA ISO 14044): GPU energy from the ML.ENERGY benchmark (NVIDIA H100, batch 64), server energy, PUE, and embodied impacts via BoaviztAPI and ADEME allocated over a three-year hardware life. The default request is 250 output tokens. The data pack stores three pre-calculated model-size profiles instead of a single scalar:</p>
@@ -51,12 +51,12 @@ profiles: light (~8B), standard (~70B), heavy (~200B)</div>
 <p>The v2 model-mix selector will work entirely client-side by interpolating between these three profiles; the browser never re-runs the LCA.</p>
 
 <h2>Layer 4: geographic attribution</h2>
-<p><b>Carbon</b> (default lens): attributed to the electricity of the user’s country, with open annual grid emission factors (EcoLogits and Our World in Data for CO₂e, WRI for off-site water intensity, ADEME Base Empreinte for world defaults). A compute lens (carbon at the data-center’s geography) is legitimate too, but requires a documented routing matrix that does not exist yet, so it ships as the v1 infrastructure overlay, never as a country choropleth.</p>
+<p><b>Carbon</b> (default lens): attributed to the electricity of the user’s country, with open annual grid emission factors (EcoLogits and Our World in Data for CO₂e, WRI for off-site water intensity, ADEME Base Empreinte for world defaults). A compute lens (carbon at the data-center’s geography) is legitimate too, but requires a documented routing matrix that does not exist yet, so it appears only in the infrastructure overlay (circle markers with local grid carbon and water factors), never as a country choropleth. The overlay circles mark regions named in public coverage (Ireland, Nordics, Virginia, Arizona, China, SE Asia; locations from DataCenterMap, a general inventory without consumption data): their size is uniform and no consumption is claimed. Virginia and Arizona carry the US national factor (no open state factor exists), marked in the region notes.</p>
 <p><b>Water</b>: the consumption happens where the compute happens. Water is always calculated and shown at the compute geography:</p>
 <div class="formula">water = DC_region_electricity × (WUE_DC_region + generation_water_intensity_DC_region)</div>
 <p>Using the user’s country WUE is physically misleading and is forbidden in the pipeline. No user-to-data-center link is drawn until the v2 routing matrix exists.</p>
 
-<h2>Layer 5: the “real time” engine (v1)</h2>
+<h2>Layer 5: the “real time” engine</h2>
 <p>Counters are recomputed from the clock every frame, never incremented:</p>
 <div class="formula">accumulated(t) = day_baseline × [ Σ_{h&lt;H} w(h) + w(H) × (seconds_into_hour / 3600) ]</div>
 <p>w(h) are normalized hourly weights with two curves, weekday and weekend, and the day runs from each country’s local midnight. Recomputing from the clock is idempotent: no drift, and a suspended browser tab loses nothing. Country counters are labelled “Today (since 00:00 local)”; the global counter never reaches zero because countries roll over at different local midnights. Multi-timezone countries use one population-weighted representative timezone, a documented simplification.</p>
@@ -86,12 +86,12 @@ profiles: light (~8B), standard (~70B), heavy (~200B)</div>
 <div class="formula">AI electricity ≈ (IT load × utilization × hours) × PUE
 AI water ≈ (DC water per kWh × AI electricity) + (power gen water intensity × AI electricity)
 AI CO₂e ≈ AI electricity × grid emission factor</div>
-<p>These reference formulas (TheAIMeters) sanity-check the chain’s global estimates. The chain’s multiplicative uncertainty spans orders of magnitude by design (slider 2 to 20, three profiles); the sensitivity slider in v1 exists to make that visible.</p>
+<p>These reference formulas (TheAIMeters) sanity-check the chain’s global estimates. The chain’s multiplicative uncertainty spans orders of magnitude by design (slider 2 to 20, three profiles); the sensitivity slider exists to make that visible.</p>
 
 <h2>Limitations, stated plainly</h2>
 <ul>
   <li>“Real time” is interpolation of baselines over an assumed diurnal curve, not measurement.</li>
-  <li>AI User Share measures adoption, not intensity; the whole intensity layer is modelled and is the chain’s weakest link. The traffic proxy is not yet integrated: the MVP runs on the declared GDP-per-capita fallback, marked <code>intensityAssumed</code>.</li>
+  <li>AI User Share measures adoption, not intensity; the whole intensity layer is modelled and is the chain’s weakest link. The traffic proxy is not yet integrated: the intensity index runs on the declared GDP-per-capita fallback, marked <code>intensityAssumed</code>.</li>
   <li>Adoption telemetry comes from a single ecosystem (Microsoft); 36 economies are regional averages (hatched).</li>
   <li>Emission factors are annual and open; real hourly grid variation is not represented.</li>
   <li>Multi-timezone countries use one population-weighted representative timezone.</li>

@@ -1,11 +1,17 @@
-/* Datacenter Map — MVP. Hydrographic sheet: adoption as depth zones,
- * hatched shoals where the estimate is regional, marginalia plates.
- * Everything derives from the single data pack; honest states everywhere. */
+/* Datacenter Map — v1. Hydrographic sheet: adoption as depth zones, hatched
+ * shoals where the estimate is regional, marginalia plates. The real-time
+ * engine integrates the diurnal curve from the clock (never incremental),
+ * the sounding slider rescales the multiplicative chain, the country panel
+ * reads one country, the infrastructure overlay circles carry local grid
+ * and water factors at the compute geography. Everything derives from the
+ * single data pack; honest states everywhere. */
 "use strict";
 
 const $ = (id) => document.getElementById(id);
 const fmtInt = new Intl.NumberFormat("en-US");
 const fmtPct = (v) => `${(v * 100).toFixed(1)}%`;
+const fmtMass = (kg) =>
+  kg >= 1000 ? `${fmtInt.format(Math.round(kg / 1000))} t` : `${fmtInt.format(Math.round(kg))} kg`;
 
 /* sRGB equivalents of the --ramp-* tokens in style.css (MapLibre's color
  * parser does not read oklch or CSS custom properties); keep in sync */
@@ -20,12 +26,19 @@ const RAMP = [
 const NEEDS_REVIEW_FILL = "#dce2e7"; // --color-paper-2: unpainted but findable
 const INK = "#070f12";               // --color-ink
 const PAPER = "#edf1f4";             // --color-paper
+const INFRA_FILL = "#77b6c8";        // --ramp-3
 const REASON_COPY = {
   noEmissionFactor: "no local emission factor",
   noGeometry: "no map geometry",
   noIntensityProxy: "no intensity proxy",
   noDenominator: "no denominator",
 };
+
+const REQUESTS_BASE = 5;             // pack.meta.parametros.requests_por_utilizador_dia_base
+let pack = null;
+let sliderValue = REQUESTS_BASE;
+let activeCountries = [];            // engine rows: non-needsReview with timezone
+let selectedIso = null;              // open country panel
 
 function rampColor(share) {
   return RAMP.find((s) => share < s.max).color;
@@ -73,8 +86,156 @@ function sheetError(msg, retryable) {
   $("sheet").appendChild(overlay);
 }
 
+/* ---- the real-time engine: integral of the diurnal curve, from the clock.
+ * acumulado(t) = baseline_dia x [ sum_{h<H} w(h) + w(H) x (seconds/3600) ]
+ * Recomputed in full on every tick: idempotent, no drift, survives a
+ * suspended tab. NEVER value += rate. ---- */
+const tzFormatters = new Map(); // one formatter per IANA zone, reused
+function localParts(tz) {
+  let f = tzFormatters.get(tz);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-US", {
+      timeZone: tz, hour12: false,
+      hour: "2-digit", minute: "2-digit", second: "2-digit", weekday: "short",
+    });
+    tzFormatters.set(tz, f);
+  }
+  const parts = {};
+  for (const p of f.formatToParts(new Date())) parts[p.type] = p.value;
+  return {
+    h: parseInt(parts.hour, 10) % 24,
+    m: +parts.minute,
+    s: +parts.second,
+    weekend: parts.weekday === "Sat" || parts.weekday === "Sun",
+  };
+}
+
+function accumulated(baselineDay, curve, t) {
+  let past = 0;
+  for (let i = 0; i < t.h; i++) past += curve[i];
+  return baselineDay * (past + curve[t.h] * ((t.m * 60 + t.s) / 3600));
+}
+
+function countryToday(c) {
+  // requests and CO2e accumulated since the country's local midnight,
+  // at the current sounding value
+  const t = localParts(c.tz);
+  const curve = t.weekend ? c.curvaFim : c.curvaSemana;
+  const day = c.reqBase * (sliderValue / REQUESTS_BASE);
+  const requests = accumulated(day, curve, t);
+  const co2e = c.co2Base ? c.co2Base * (sliderValue / REQUESTS_BASE) * (requests / day) : null;
+  return { requests, co2e, t };
+}
+
+function engineTick() {
+  if (!activeCountries.length) return;
+  let req = 0, co2 = 0;
+  for (const c of activeCountries) {
+    const today = countryToday(c);
+    req += today.requests;
+    if (today.co2e !== null) co2 += today.co2e;
+  }
+  // the global counter never reaches zero: local midnights roll over one
+  // country at a time, and the sheet always holds some accumulated day
+  $("reqtoday").textContent = fmtInt.format(Math.round(req));
+  $("co2today").textContent = fmtMass(co2);
+  refreshPanelValues();
+}
+
+function startEngine() {
+  engineTick();
+  setInterval(engineTick, 250); // recompute from the clock, never accumulate
+}
+
+/* ---- the sounding: the central parameter of the chain ---- */
+function wireSlider() {
+  const slider = $("slider");
+  const out = $("sliderout");
+  const apply = () => {
+    sliderValue = +slider.value;
+    out.textContent = sliderValue;
+    engineTick(); // the chain is multiplicative: instant, no rebuild
+  };
+  slider.addEventListener("input", apply);
+}
+
+/* ---- the country panel: one country, read in full ---- */
+function openPanel(iso) {
+  selectedIso = iso;
+  const panel = $("countrypanel");
+  const c = pack.paises[iso];
+  const badge = c.estado === "needsReview"
+    ? `<span class="badge">needs review: ${(c.razoes || []).map((r) => REASON_COPY[r] || r).join(", ")}</span>`
+    : c.adocao === "regionalAverage"
+      ? `<span class="badge">regional average</span>`
+      : `<span class="badge">observed</span>`;
+  panel.innerHTML =
+    `<button class="panel-close" id="panelclose" aria-label="Close panel">&times;</button>` +
+    `<h3>${c.nome}</h3>${badge}` +
+    `<dl>` +
+    `<dt>AI user share</dt><dd id="p-share">${c.ai_user_share != null ? fmtPct(c.ai_user_share) : "no estimate"}</dd>` +
+    (c.utilizadores_ativos ? `<dt>estimated users</dt><dd id="p-users">${fmtInt.format(Math.round(c.utilizadores_ativos))}</dd>` : "") +
+    (c.requests_dia_base ? `<dt id="p-reqdt">requests/day</dt><dd id="p-req">—</dd>` : "") +
+    (c.co2e_dia_kg_padrao ? `<dt id="p-co2dt">CO2e/day (user lens)</dt><dd id="p-co2">—</dd>` : "") +
+    `</dl>` +
+    `<p class="panel-today">Today (since 00:00 local)<br>` +
+    `<b id="p-todayreq" class="fig">—</b> requests` +
+    (c.co2e_dia_kg_padrao ? ` · <b id="p-todayco2" class="fig">—</b> CO2e` : "") +
+    `</p>` +
+    (c.fator_grid_kg_co2_kwh !== undefined
+      ? `<p class="panel-foot">grid factor ${c.fator_grid_kg_co2_kwh} kg CO2e/kWh · standard profile · water only at compute geography</p>`
+      : `<p class="panel-foot">no local grid factor: no carbon estimate is invented</p>`);
+  panel.hidden = false;
+  $("panelclose").addEventListener("click", closePanel);
+  refreshPanelValues();
+}
+
+function closePanel() {
+  selectedIso = null;
+  $("countrypanel").hidden = true;
+}
+
+function refreshPanelValues() {
+  if (!selectedIso) return;
+  const c = pack.paises[selectedIso];
+  if (c.requests_dia_base) {
+    const scale = sliderValue / REQUESTS_BASE;
+    $("p-req").textContent = fmtInt.format(Math.round(c.requests_dia_base * scale));
+    const dt = $("p-reqdt");
+    if (dt) dt.textContent = `requests/day (sounding ${sliderValue})`;
+    const dc = $("p-co2dt");
+    if (dc) dc.textContent = `CO2e/day (user lens, sounding ${sliderValue})`;
+    if (c.co2e_dia_kg_padrao) $("p-co2").textContent = fmtMass(c.co2e_dia_kg_padrao * scale);
+  }
+  const row = activeCountries.find((a) => a.iso === selectedIso);
+  const elReq = $("p-todayreq");
+  if (row && elReq) {
+    const today = countryToday(row);
+    elReq.textContent = fmtInt.format(Math.round(today.requests));
+    const elCo2 = $("p-todayco2");
+    if (elCo2 && today.co2e !== null) elCo2.textContent = fmtMass(today.co2e);
+  } else if (elReq) {
+    elReq.textContent = "0"; // needsReview: no fabricated accumulation
+  }
+}
+
+/* ---- infrastructure overlay: circles carry local factors at the compute
+ * geography; no consumption data exists, so every circle is the same size ---- */
+function infraTipHtml(r) {
+  const notes = r.notas && r.notas.length
+    ? `<p class="tip-note">${r.notas.join(" · ")}</p>` : "";
+  return `<h3>${r.nome}</h3>` +
+    `<p>data-center region</p>` +
+    `<p>local grid: <b>${(r.gwp_kg_co2_kwh * 1000).toFixed(0)} g CO2e/kWh</b></p>` +
+    `<p>water at compute: <b>${r.agua_total_l_kwh.toFixed(1)} L/kWh</b>` +
+    ` (on-site ${r.wue_on_site_l_kwh.toFixed(3)} default + generation ${r.agua_geracao_l_kwh.toFixed(1)})</p>` +
+    `<p class="tip-note">inventory location, not AI-specific; no public consumption data, so circle size is uniform</p>` +
+    notes;
+}
+
+/* ---- the sheet ---- */
 async function loadMap() {
-  let pack, geo;
+  let geo;
   try {
     [pack, geo] = await Promise.all([
       fetchJsonRetry("data/data-pack.json"),
@@ -86,6 +247,9 @@ async function loadMap() {
   }
 
   const countries = pack.paises;
+  const curvaSemana = pack.curvas.w_semana;
+  const curvaFim = pack.curvas.w_fim_de_semana;
+
   for (const f of geo.features) {
     const iso = f.properties.ISO_A3_EH;
     const c = countries[iso];
@@ -96,6 +260,20 @@ async function loadMap() {
     f.properties.reasons = (c && c.razoes) || [];
     f.properties.hatch = !!(c && c.adocao === "regionalAverage" && c.estado !== "needsReview");
     f.properties.fill = c && c.estado !== "needsReview" ? rampColor(c.ai_user_share) : NEEDS_REVIEW_FILL;
+  }
+
+  // engine rows: one per paintable country, pre-bound to its curves
+  activeCountries = [];
+  for (const [iso, c] of Object.entries(countries)) {
+    if (c.estado !== "needsReview" && c.timezone && c.requests_dia_base) {
+      activeCountries.push({
+        iso,
+        tz: c.timezone,
+        reqBase: c.requests_dia_base,
+        co2Base: c.co2e_dia_kg_padrao || null,
+        curvaSemana, curvaFim,
+      });
+    }
   }
 
   // title, revision and legend counts derive from the same pack
@@ -156,11 +334,44 @@ async function loadMap() {
         source: "countries",
         paint: { "line-color": INK, "line-width": 0.6, "line-opacity": 0.85 },
       });
+
+      // infrastructure overlay: uniform circles, ink-stroked, above countries
+      const infra = {
+        type: "FeatureCollection",
+        features: (pack.infra_regioes || []).map((r) => ({
+          type: "Feature",
+          properties: { ...r },
+          geometry: { type: "Point", coordinates: [r.lon, r.lat] },
+        })),
+      };
+      map.addSource("infra", { type: "geojson", data: infra });
+      map.addLayer({
+        id: "infra-circle",
+        type: "circle",
+        source: "infra",
+        paint: {
+          "circle-radius": 8,
+          "circle-color": INFRA_FILL,
+          "circle-opacity": 0.5,
+          "circle-stroke-color": INK,
+          "circle-stroke-width": 1.5,
+        },
+      });
+
       wireHover(map);
+      startEngine();
     };
     hatchImg.onerror = () => sheetError("The hatch pattern could not load.", true);
     hatchImg.src = "./hatch.png";
   });
+}
+
+function placeTip(tip, point) {
+  const sheet = $("sheet").getBoundingClientRect();
+  const x = Math.min(point.x, sheet.width - tip.offsetWidth - 16);
+  const y = Math.min(point.y, sheet.height - tip.offsetHeight - 16);
+  tip.style.left = `${x}px`;
+  tip.style.top = `${y}px`;
 }
 
 function tipHtml(p) {
@@ -174,7 +385,8 @@ function tipHtml(p) {
   } else {
     state = `<span class="badge">observed</span>`;
   }
-  return `<h3>${p.name}</h3><p>AI user share: <b>${share}</b></p>${state ? `<p>${state}</p>` : ""}`;
+  return `<h3>${p.name}</h3><p>AI user share: <b>${share}</b></p>${state ? `<p>${state}</p>` : ""}` +
+    `<p class="tip-note">click for the full reading</p>`;
 }
 
 function wireHover(map) {
@@ -185,11 +397,7 @@ function wireHover(map) {
     map.getCanvas().style.cursor = "pointer";
     tip.innerHTML = tipHtml(f.properties);
     tip.hidden = false;
-    const sheet = $("sheet").getBoundingClientRect();
-    const x = Math.min(e.point.x, sheet.width - tip.offsetWidth - 16);
-    const y = Math.min(e.point.y, sheet.height - tip.offsetHeight - 16);
-    tip.style.left = `${x}px`;
-    tip.style.top = `${y}px`;
+    placeTip(tip, e.point);
   };
   const hide = () => {
     tip.hidden = true;
@@ -197,12 +405,38 @@ function wireHover(map) {
   };
   map.on("mousemove", "fill-base", show);
   map.on("mouseleave", "fill-base", hide);
-  // tap: show near the tap, second tap on water hides
+  // tap or click: show near the pointer, open the panel on a country
   map.on("click", (e) => {
+    const circle = map.queryRenderedFeatures(e.point, { layers: ["infra-circle"] })[0];
+    if (circle) {
+      tip.innerHTML = infraTipHtml(circle.properties);
+      tip.hidden = false;
+      placeTip(tip, e.point);
+      return;
+    }
     const f = map.queryRenderedFeatures(e.point, { layers: ["fill-base"] })[0];
-    if (!f) return hide();
+    if (!f) {
+      hide();
+      closePanel();
+      return;
+    }
     show(e);
+    const iso = f.properties.ISO_A3_EH;
+    if (pack.paises[iso]) openPanel(iso);
   });
+
+  // infrastructure circles hover on their own layer (above the countries)
+  map.on("mouseenter", "infra-circle", (e) => {
+    map.getCanvas().style.cursor = "pointer";
+    const r = e.features[0].properties;
+    tip.innerHTML = infraTipHtml(r);
+    tip.hidden = false;
+    placeTip(tip, e.point);
+  });
+  map.on("mousemove", "infra-circle", (e) => {
+    if (!tip.hidden) placeTip(tip, e.point);
+  });
+  map.on("mouseleave", "infra-circle", hide);
 }
 
 async function loadCounters() {
@@ -211,20 +445,20 @@ async function loadCounters() {
   try {
     daily = await fetchJsonRetry("data/daily.json");
   } catch (e) {
-    box.innerHTML = "";
     box.insertAdjacentHTML("beforeend",
       `<div class="c is-error"><b>signals unavailable</b><span>the daily fetch failed on this deployment</span></div>`);
     return;
   }
   const gen = new Date(daily.generated);
   const stamp = gen.toISOString().slice(0, 10);
-  box.innerHTML = daily.signals.map((s) => {
+  box.insertAdjacentHTML("beforeend", daily.signals.map((s) => {
     if (s.error) {
       return `<div class="c is-error"><b>${s.label}</b><span>signal unavailable: ${s.source}</span></div>`;
     }
     return `<div class="c"><b>${fmtInt.format(s.value)}</b><span>${s.label}</span><small>${s.source} · ${stamp}</small></div>`;
-  }).join("");
+  }).join(""));
 }
 
+wireSlider();
 loadMap();
 loadCounters();

@@ -1,7 +1,7 @@
 {
  "meta": {
   "versao": "F0",
-  "gerado_em": "2026-12-05T20:26:56+00:00",
+  "gerado_em": "2026-12-05T23:32:45+00:00",
   "periodo_adocao": "Q2 2026 AI Diffusion",
   "fontes": {
    "adocao": "Microsoft AI Diffusion Report (MIT) - CSV AI_Diffusion_Q22026_Update.csv",
@@ -117,6 +117,137 @@
    0.025316455696202528
   ]
  },
+ "infra_regioes": [
+  {
+   "id": "irl-dublin",
+   "nome": "Ireland (Dublin)",
+   "lat": 53.35,
+   "lon": -6.26,
+   "mixes": [
+    "IRL"
+   ],
+   "gwp_kg_co2_kwh": 0.25654,
+   "wue_on_site_l_kwh": 0.569,
+   "wue_on_site_fonte": "EcoLogits/Azure default, not a regional measurement",
+   "agua_geracao_l_kwh": 1.4769,
+   "agua_total_l_kwh": 2.0459,
+   "notas": [
+    "largest European hyperscaler cluster"
+   ],
+   "fontes": [
+    "EcoLogits electricity_mixes (CC BY-SA; GWP: OWID; WUE off-site: WRI)",
+    "DataCenterMap: inventario geral de localizacao, sem dados de consumo"
+   ]
+  },
+  {
+   "id": "nordics",
+   "nome": "Nordics (SE/FI/DK/NO)",
+   "lat": 59.33,
+   "lon": 18.07,
+   "mixes": [
+    "SWE",
+    "FIN",
+    "DNK",
+    "NOR"
+   ],
+   "gwp_kg_co2_kwh": 0.05881,
+   "wue_on_site_l_kwh": 0.569,
+   "wue_on_site_fonte": "EcoLogits/Azure default, not a regional measurement",
+   "agua_geracao_l_kwh": 5.1043,
+   "agua_total_l_kwh": 5.6733,
+   "notas": [
+    "simple average of the four country mixes"
+   ],
+   "fontes": [
+    "EcoLogits electricity_mixes (CC BY-SA; GWP: OWID; WUE off-site: WRI)",
+    "DataCenterMap: inventario geral de localizacao, sem dados de consumo"
+   ]
+  },
+  {
+   "id": "us-virginia",
+   "nome": "Virginia (Ashburn)",
+   "lat": 39.04,
+   "lon": -77.49,
+   "mixes": [
+    "USA"
+   ],
+   "gwp_kg_co2_kwh": 0.3844,
+   "wue_on_site_l_kwh": 0.569,
+   "wue_on_site_fonte": "EcoLogits/Azure default, not a regional measurement",
+   "agua_geracao_l_kwh": 3.1321,
+   "agua_total_l_kwh": 3.7011,
+   "notas": [
+    "stateFactorAssumed: US national factor"
+   ],
+   "fontes": [
+    "EcoLogits electricity_mixes (CC BY-SA; GWP: OWID; WUE off-site: WRI)",
+    "DataCenterMap: inventario geral de localizacao, sem dados de consumo"
+   ]
+  },
+  {
+   "id": "us-arizona",
+   "nome": "Arizona (Phoenix)",
+   "lat": 33.45,
+   "lon": -112.07,
+   "mixes": [
+    "USA"
+   ],
+   "gwp_kg_co2_kwh": 0.3844,
+   "wue_on_site_l_kwh": 0.569,
+   "wue_on_site_fonte": "EcoLogits/Azure default, not a regional measurement",
+   "agua_geracao_l_kwh": 3.1321,
+   "agua_total_l_kwh": 3.7011,
+   "notas": [
+    "stateFactorAssumed: US national factor",
+    "dry climate: on-site is typically above the default; no public per-region figure"
+   ],
+   "fontes": [
+    "EcoLogits electricity_mixes (CC BY-SA; GWP: OWID; WUE off-site: WRI)",
+    "DataCenterMap: inventario geral de localizacao, sem dados de consumo"
+   ]
+  },
+  {
+   "id": "cn-beijing",
+   "nome": "China (Beijing/Tianjin)",
+   "lat": 39.9,
+   "lon": 116.4,
+   "mixes": [
+    "CHN"
+   ],
+   "gwp_kg_co2_kwh": 0.52534,
+   "wue_on_site_l_kwh": 0.569,
+   "wue_on_site_fonte": "EcoLogits/Azure default, not a regional measurement",
+   "agua_geracao_l_kwh": 6.0065,
+   "agua_total_l_kwh": 6.5755,
+   "notas": [],
+   "fontes": [
+    "EcoLogits electricity_mixes (CC BY-SA; GWP: OWID; WUE off-site: WRI)",
+    "DataCenterMap: inventario geral de localizacao, sem dados de consumo"
+   ]
+  },
+  {
+   "id": "sea-singapore",
+   "nome": "SE Asia (Singapore)",
+   "lat": 1.35,
+   "lon": 103.82,
+   "mixes": [
+    "SGP"
+   ],
+   "gwp_kg_co2_kwh": 0.49709,
+   "wue_on_site_l_kwh": 0.569,
+   "wue_on_site_fonte": "EcoLogits/Azure default, not a regional measurement",
+   "agua_geracao_l_kwh": 3.908,
+   "agua_total_l_kwh": 4.477,
+   "notas": [
+    "off-site WUE at world fallback (warning from the mix itself)",
+    "SGP: electricity-mix-wue-world"
+   ],
+   "fontes": [
+    "EcoLogits electricity_mixes (CC BY-SA; GWP: OWID; WUE off-site: WRI)",
+    "DataCenterMap: inventario geral de localizacao, sem dados de consumo"
+   ]
+  }
+ ],
  "paises": {
   "ARE": {
    "nome": "United Arab Emirates",

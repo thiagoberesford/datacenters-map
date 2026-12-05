@@ -23,6 +23,7 @@ from datetime import datetime, timezone
 
 import ecologits
 import engine
+import infra_regions
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -224,6 +225,7 @@ def main():
         },
         "perfis": perfis,
         "curvas": engine.get_curves(),
+        "infra_regioes": infra_regions.build_infra_regions(mixes),
         "paises": countries,
     }
 
