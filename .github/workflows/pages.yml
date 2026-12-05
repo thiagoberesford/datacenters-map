@@ -2,7 +2,7 @@ name: Deploy site to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   schedule:
     # 05:10 UTC daily: refresh the signals and redeploy
     - cron: "10 5 * * *"
