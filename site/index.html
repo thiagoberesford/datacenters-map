@@ -37,7 +37,17 @@
         <input type="range" id="slider" min="2" max="20" step="1" value="5">
         <output id="sliderout" for="slider">5</output>
       </div>
-      <p class="sounding-note">the chain is multiplicative: every request and CO2e estimate on this sheet scales with this number. It is an assumption, not a measurement.</p>
+      <label for="mix" id="mixlabel">model mix (light / standard / heavy)</label>
+      <div class="sounding-row">
+        <input type="range" id="mix" min="0" max="100" step="1" value="50" aria-describedby="mixlabel">
+        <output id="mixout" for="mix">0.10 Wh/req</output>
+      </div>
+      <div class="lens-toggle" role="group" aria-label="Carbon lens">
+        <span>carbon lens</span>
+        <button type="button" id="lensuser" aria-pressed="true">user</button>
+        <button type="button" id="lenscompute" aria-pressed="false">compute</button>
+      </div>
+      <p class="sounding-note">the chain is multiplicative: these are assumptions, not measurements.</p>
     </section>
   </div>
 
@@ -46,12 +56,13 @@
     <div class="legend-rows" id="legendrows">
       <span class="skeleton" aria-hidden="true"></span>
     </div>
-    <p class="legend-note">Hatched: a shared regional estimate, not a national observation. Unshaded: needs review (see tooltip). Circles: data-center regions, local grid and water factors at the compute geography.</p>
+    <p class="legend-note">Hatched: a shared regional estimate, not a national observation. Unshaded: needs review (tooltip). Circles: data-center regions.</p>
   </section>
 
   <aside class="counters" id="counters" aria-label="Today counters and daily global signals">
-    <div class="c c--today"><b id="reqtoday"><span class="skeleton" aria-hidden="true"></span></b><span>AI requests today</span><small>since 00:00 local, every country</small></div>
-    <div class="c c--today"><b id="co2today"><span class="skeleton" aria-hidden="true"></span></b><span>CO2e today (user lens)</span><small>standard profile, since 00:00 local</small></div>
+    <div class="c c--today"><b id="reqtoday"><span class="skeleton" aria-hidden="true"></span></b><span>AI requests today</span><small>since 00:00 local</small><small class="env" id="reqenv"></small></div>
+    <div class="c c--today"><b id="co2today"><span class="skeleton" aria-hidden="true"></span></b><span id="co2label">CO2e today (user lens)</span><small>since 00:00 local</small><small class="env" id="co2env"></small></div>
+    <div class="c c--today"><b id="watertoday"><span class="skeleton" aria-hidden="true"></span></b><span>Water today (compute lens)</span><small>since 00:00 local · routed regions (attribution)</small><small class="env" id="waterenv"></small></div>
   </aside>
 
   <section class="plate plate--country" id="countrypanel" hidden aria-label="Country detail"></section>

@@ -24,6 +24,7 @@ from datetime import datetime, timezone
 import ecologits
 import engine
 import infra_regions
+import routing
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -191,6 +192,21 @@ def main():
             kwh_dia = v["requests_dia_base"] * padrao_wh / 1000.0
             v["co2e_dia_kg_padrao"] = round(kwh_dia * v["fator_grid_kg_co2_kwh"], 3)
 
+    # --- Matriz de roteamento (v2): lente compute pais a pais ---
+    region_ids = {r["id"] for r in infra_regions.REGIONS}
+    geo_props = {}
+    for iso3 in countries:
+        f = primary_feature(iso3)
+        if f is not None:
+            geo_props[iso3] = {
+                "continent": f["properties"].get("CONTINENT"),
+                "subregion": f["properties"].get("SUBREGION"),
+            }
+    routes = routing.build_routing(geo_props, region_ids)
+    for iso3, v in countries.items():
+        if v["estado"] != "needsReview" and iso3 in routes:
+            v["rota"] = routes[iso3]
+
     geo_out = filter_geo_for_pack(set(countries))
 
     pack = {
@@ -206,6 +222,8 @@ def main():
                 "perfis": "EcoLogits (CC BY-SA): ML.ENERGY, BoaviztAPI, ADEME Lees-Perasso 2026",
                 "geografia": "Natural Earth 1:50m admin-0 (dominio publico)",
                 "fusos": "IANA zone.tab + overrides ponderados por populacao",
+                "roteamento": "pipeline/routing.py: suposicoes documentadas (overrides + continente/subregiao NE), regioes do overlay publico",
+                "infraestrutura": "pipeline/infra_regions.py: EcoLogits electricity_mixes (CC BY-SA) + inventario DataCenterMap (localizacao, sem consumo)",
             },
             "parametros": {
                 "requests_por_utilizador_dia_base": REQUESTS_BASE,

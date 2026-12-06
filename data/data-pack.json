@@ -1,7 +1,7 @@
 {
  "meta": {
   "versao": "F0",
-  "gerado_em": "2026-12-05T23:32:45+00:00",
+  "gerado_em": "2026-12-05T23:57:26+00:00",
   "periodo_adocao": "Q2 2026 AI Diffusion",
   "fontes": {
    "adocao": "Microsoft AI Diffusion Report (MIT) - CSV AI_Diffusion_Q22026_Update.csv",
@@ -10,7 +10,9 @@
    "fatores_grid": "EcoLogits electricity_mixes (CC BY-SA; GWP: OWID; WUE off-site: WRI)",
    "perfis": "EcoLogits (CC BY-SA): ML.ENERGY, BoaviztAPI, ADEME Lees-Perasso 2026",
    "geografia": "Natural Earth 1:50m admin-0 (dominio publico)",
-   "fusos": "IANA zone.tab + overrides ponderados por populacao"
+   "fusos": "IANA zone.tab + overrides ponderados por populacao",
+   "roteamento": "pipeline/routing.py: suposicoes documentadas (overrides + continente/subregiao NE), regioes do overlay publico",
+   "infraestrutura": "pipeline/infra_regions.py: EcoLogits electricity_mixes (CC BY-SA) + inventario DataCenterMap (localizacao, sem consumo)"
   },
   "parametros": {
    "requests_por_utilizador_dia_base": 5.0,
@@ -265,7 +267,12 @@
    "fator_grid_kg_co2_kwh": 0.46751,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Dubai",
-   "co2e_dia_kg_padrao": 3598.174
+   "co2e_dia_kg_padrao": 3598.174,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SGP": {
    "nome": "Singapore",
@@ -283,7 +290,12 @@
    "fator_grid_kg_co2_kwh": 0.49709,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Singapore",
-   "co2e_dia_kg_padrao": 3236.227
+   "co2e_dia_kg_padrao": 3236.227,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "NOR": {
    "nome": "Norway",
@@ -301,7 +313,12 @@
    "fator_grid_kg_co2_kwh": 0.02811,
    "fator_grid_wue_off_site": 6.6633,
    "timezone": "Europe/Oslo",
-   "co2e_dia_kg_padrao": 77.977
+   "co2e_dia_kg_padrao": 77.977,
+   "rota": {
+    "regiao": "nordics",
+    "regra": "override",
+    "nota": "Nordic domestic region"
+   }
   },
   "IRL": {
    "nome": "Ireland",
@@ -319,7 +336,12 @@
    "fator_grid_kg_co2_kwh": 0.25654,
    "fator_grid_wue_off_site": 1.4769,
    "timezone": "Europe/Dublin",
-   "co2e_dia_kg_padrao": 934.969
+   "co2e_dia_kg_padrao": 934.969,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "FRA": {
    "nome": "France",
@@ -337,7 +359,12 @@
    "fator_grid_kg_co2_kwh": 0.04144,
    "fator_grid_wue_off_site": 3.6737,
    "timezone": "Europe/Paris",
-   "co2e_dia_kg_padrao": 792.741
+   "co2e_dia_kg_padrao": 792.741,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "ESP": {
    "nome": "Spain",
@@ -355,7 +382,12 @@
    "fator_grid_kg_co2_kwh": 0.1536,
    "fator_grid_wue_off_site": 6.2088,
    "timezone": "Europe/Madrid",
-   "co2e_dia_kg_padrao": 1900.148
+   "co2e_dia_kg_padrao": 1900.148,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "NZL": {
    "nome": "New Zealand",
@@ -373,7 +405,12 @@
    "fator_grid_kg_co2_kwh": 0.09276,
    "fator_grid_wue_off_site": 14.9681,
    "timezone": "Pacific/Auckland",
-   "co2e_dia_kg_padrao": 114.554
+   "co2e_dia_kg_padrao": 114.554,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Oceania",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "GBR": {
    "nome": "United Kingdom",
@@ -391,7 +428,12 @@
    "fator_grid_kg_co2_kwh": 0.21741,
    "fator_grid_wue_off_site": 2.329,
    "timezone": "Europe/London",
-   "co2e_dia_kg_padrao": 3841.269
+   "co2e_dia_kg_padrao": 3841.269,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "NLD": {
    "nome": "Netherlands",
@@ -409,7 +451,12 @@
    "fator_grid_kg_co2_kwh": 0.25356,
    "fator_grid_wue_off_site": 3.433,
    "timezone": "Europe/Amsterdam",
-   "co2e_dia_kg_padrao": 1599.525
+   "co2e_dia_kg_padrao": 1599.525,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "QAT": {
    "nome": "Qatar",
@@ -427,7 +474,12 @@
    "fator_grid_kg_co2_kwh": 0.58152,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Qatar",
-   "co2e_dia_kg_padrao": 1118.588
+   "co2e_dia_kg_padrao": 1118.588,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "AUS": {
    "nome": "Australia",
@@ -445,7 +497,12 @@
    "fator_grid_kg_co2_kwh": 0.52518,
    "fator_grid_wue_off_site": 4.7293,
    "timezone": "Australia/Sydney",
-   "co2e_dia_kg_padrao": 3961.484
+   "co2e_dia_kg_padrao": 3961.484,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Oceania",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "BEL": {
    "nome": "Belgium",
@@ -463,7 +520,12 @@
    "fator_grid_kg_co2_kwh": 0.14982,
    "fator_grid_wue_off_site": 2.6198,
    "timezone": "Europe/Brussels",
-   "co2e_dia_kg_padrao": 494.559
+   "co2e_dia_kg_padrao": 494.559,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "ISR": {
    "nome": "Israel",
@@ -481,7 +543,12 @@
    "fator_grid_kg_co2_kwh": 0.49269,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Jerusalem",
-   "co2e_dia_kg_padrao": 961.951
+   "co2e_dia_kg_padrao": 961.951,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "CHE": {
    "nome": "Switzerland",
@@ -499,7 +566,12 @@
    "fator_grid_kg_co2_kwh": 0.03922,
    "fator_grid_wue_off_site": 5.6641,
    "timezone": "Europe/Zurich",
-   "co2e_dia_kg_padrao": 128.39
+   "co2e_dia_kg_padrao": 128.39,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "CAN": {
    "nome": "Canada",
@@ -517,7 +589,12 @@
    "fator_grid_kg_co2_kwh": 0.19072,
    "fator_grid_wue_off_site": 8.1662,
    "timezone": "America/Toronto",
-   "co2e_dia_kg_padrao": 1894.113
+   "co2e_dia_kg_padrao": 1894.113,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "KOR": {
    "nome": "South Korea",
@@ -535,7 +612,12 @@
    "fator_grid_kg_co2_kwh": 0.41706,
    "fator_grid_wue_off_site": 1.8877,
    "timezone": "Asia/Seoul",
-   "co2e_dia_kg_padrao": 5505.253
+   "co2e_dia_kg_padrao": 5505.253,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "SWE": {
    "nome": "Sweden",
@@ -553,7 +635,12 @@
    "fator_grid_kg_co2_kwh": 0.03526,
    "fator_grid_wue_off_site": 6.0315,
    "timezone": "Europe/Stockholm",
-   "co2e_dia_kg_padrao": 90.425
+   "co2e_dia_kg_padrao": 90.425,
+   "rota": {
+    "regiao": "nordics",
+    "regra": "override",
+    "nota": "Nordic domestic region"
+   }
   },
   "AUT": {
    "nome": "Austria",
@@ -571,7 +658,12 @@
    "fator_grid_kg_co2_kwh": 0.11691,
    "fator_grid_wue_off_site": 5.7222,
    "timezone": "Europe/Vienna",
-   "co2e_dia_kg_padrao": 275.107
+   "co2e_dia_kg_padrao": 275.107,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "HUN": {
    "nome": "Hungary",
@@ -589,7 +681,12 @@
    "fator_grid_kg_co2_kwh": 0.16302,
    "fator_grid_wue_off_site": 3.6874,
    "timezone": "Europe/Budapest",
-   "co2e_dia_kg_padrao": 238.763
+   "co2e_dia_kg_padrao": 238.763,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "TWN": {
    "nome": "Taiwan",
@@ -607,7 +704,12 @@
    "fator_grid_kg_co2_kwh": 0.63321,
    "fator_grid_wue_off_site": 1.4886,
    "timezone": "Asia/Taipei",
-   "co2e_dia_kg_padrao": 3737.665
+   "co2e_dia_kg_padrao": 3737.665,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "USA": {
    "nome": "United States",
@@ -625,7 +727,12 @@
    "fator_grid_kg_co2_kwh": 0.3844,
    "fator_grid_wue_off_site": 3.1321,
    "timezone": "America/New_York",
-   "co2e_dia_kg_padrao": 35294.927
+   "co2e_dia_kg_padrao": 35294.927,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "DNK": {
    "nome": "Denmark",
@@ -643,7 +750,12 @@
    "fator_grid_kg_co2_kwh": 0.11441,
    "fator_grid_wue_off_site": 3.1935,
    "timezone": "Europe/Copenhagen",
-   "co2e_dia_kg_padrao": 166.859
+   "co2e_dia_kg_padrao": 166.859,
+   "rota": {
+    "regiao": "nordics",
+    "regra": "override",
+    "nota": "Nordic domestic region"
+   }
   },
   "DEU": {
    "nome": "Germany",
@@ -661,7 +773,12 @@
    "fator_grid_kg_co2_kwh": 0.32965,
    "fator_grid_wue_off_site": 1.947,
    "timezone": "Europe/Berlin",
-   "co2e_dia_kg_padrao": 6067.051
+   "co2e_dia_kg_padrao": 6067.051,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "POL": {
    "nome": "Poland",
@@ -679,7 +796,12 @@
    "fator_grid_kg_co2_kwh": 0.5886,
    "fator_grid_wue_off_site": 2.5135,
    "timezone": "Europe/Warsaw",
-   "co2e_dia_kg_padrao": 3399.628
+   "co2e_dia_kg_padrao": 3399.628,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "ITA": {
    "nome": "Italy",
@@ -697,7 +819,12 @@
    "fator_grid_kg_co2_kwh": 0.28478,
    "fator_grid_wue_off_site": 4.8374,
    "timezone": "Europe/Rome",
-   "co2e_dia_kg_padrao": 3057.717
+   "co2e_dia_kg_padrao": 3057.717,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "CZE": {
    "nome": "Czech Republic",
@@ -715,7 +842,12 @@
    "fator_grid_kg_co2_kwh": 0.40146,
    "fator_grid_wue_off_site": 3.2133,
    "timezone": "Europe/Prague",
-   "co2e_dia_kg_padrao": 736.079
+   "co2e_dia_kg_padrao": 736.079,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "BGR": {
    "nome": "Bulgaria",
@@ -733,7 +865,12 @@
    "fator_grid_kg_co2_kwh": 0.27555,
    "fator_grid_wue_off_site": 4.6228,
    "timezone": "Europe/Sofia",
-   "co2e_dia_kg_padrao": 212.988
+   "co2e_dia_kg_padrao": 212.988,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "JOR": {
    "nome": "Jordan",
@@ -751,7 +888,12 @@
    "fator_grid_kg_co2_kwh": 0.52979,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Amman",
-   "co2e_dia_kg_padrao": 216.314
+   "co2e_dia_kg_padrao": 216.314,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "FIN": {
    "nome": "Finland",
@@ -769,7 +911,12 @@
    "fator_grid_kg_co2_kwh": 0.05747,
    "fator_grid_wue_off_site": 4.5289,
    "timezone": "Europe/Helsinki",
-   "co2e_dia_kg_padrao": 58.042
+   "co2e_dia_kg_padrao": 58.042,
+   "rota": {
+    "regiao": "nordics",
+    "regra": "override",
+    "nota": "Nordic domestic region"
+   }
   },
   "SAU": {
    "nome": "Saudi Arabia",
@@ -787,7 +934,12 @@
    "fator_grid_kg_co2_kwh": 0.69195,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Riyadh",
-   "co2e_dia_kg_padrao": 5926.279
+   "co2e_dia_kg_padrao": 5926.279,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SVN": {
    "nome": "Slovenia",
@@ -805,7 +957,12 @@
    "fator_grid_kg_co2_kwh": 0.18329,
    "fator_grid_wue_off_site": 2.9769,
    "timezone": "Europe/Ljubljana",
-   "co2e_dia_kg_padrao": 62.947
+   "co2e_dia_kg_padrao": 62.947,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "CRI": {
    "nome": "Costa Rica",
@@ -823,7 +980,12 @@
    "fator_grid_kg_co2_kwh": 0.0242,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Costa_Rica",
-   "co2e_dia_kg_padrao": 11.77
+   "co2e_dia_kg_padrao": 11.77,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "LBN": {
    "nome": "Lebanon",
@@ -841,7 +1003,12 @@
    "fator_grid_kg_co2_kwh": 0.38951,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Beirut",
-   "co2e_dia_kg_padrao": 69.725
+   "co2e_dia_kg_padrao": 69.725,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "OMN": {
    "nome": "Oman",
@@ -859,7 +1026,12 @@
    "fator_grid_kg_co2_kwh": 0.54447,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Muscat",
-   "co2e_dia_kg_padrao": 353.484
+   "co2e_dia_kg_padrao": 353.484,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "VNM": {
    "nome": "Vietnam",
@@ -877,7 +1049,12 @@
    "fator_grid_kg_co2_kwh": 0.46073,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Ho_Chi_Minh",
-   "co2e_dia_kg_padrao": 2113.367
+   "co2e_dia_kg_padrao": 2113.367,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "PRT": {
    "nome": "Portugal",
@@ -895,7 +1072,12 @@
    "fator_grid_kg_co2_kwh": 0.12791,
    "fator_grid_wue_off_site": 9.5932,
    "timezone": "Europe/Lisbon",
-   "co2e_dia_kg_padrao": 180.922
+   "co2e_dia_kg_padrao": 180.922,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SVK": {
    "nome": "Slovakia",
@@ -913,7 +1095,12 @@
    "fator_grid_kg_co2_kwh": 0.09485,
    "fator_grid_wue_off_site": 5.7952,
    "timezone": "Europe/Bratislava",
-   "co2e_dia_kg_padrao": 64.262
+   "co2e_dia_kg_padrao": 64.262,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "HRV": {
    "nome": "Croatia",
@@ -931,7 +1118,12 @@
    "fator_grid_kg_co2_kwh": 0.1585,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Europe/Zagreb",
-   "co2e_dia_kg_padrao": 76.185
+   "co2e_dia_kg_padrao": 76.185,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "DOM": {
    "nome": "Dominican Republic",
@@ -949,7 +1141,12 @@
    "fator_grid_kg_co2_kwh": 0.53748,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Santo_Domingo",
-   "co2e_dia_kg_padrao": 420.179
+   "co2e_dia_kg_padrao": 420.179,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "URY": {
    "nome": "Uruguay",
@@ -967,7 +1164,12 @@
    "fator_grid_kg_co2_kwh": 0.0804,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Montevideo",
-   "co2e_dia_kg_padrao": 24.664
+   "co2e_dia_kg_padrao": 24.664,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "COL": {
    "nome": "Colombia",
@@ -985,7 +1187,12 @@
    "fator_grid_kg_co2_kwh": 0.18681,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Bogota",
-   "co2e_dia_kg_padrao": 589.112
+   "co2e_dia_kg_padrao": 589.112,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "LTU": {
    "nome": "Lithuania",
@@ -1003,7 +1210,12 @@
    "fator_grid_kg_co2_kwh": 0.13836,
    "fator_grid_wue_off_site": 5.8994,
    "timezone": "Europe/Vilnius",
-   "co2e_dia_kg_padrao": 53.37
+   "co2e_dia_kg_padrao": 53.37,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SRB": {
    "nome": "Serbia",
@@ -1021,7 +1233,12 @@
    "fator_grid_kg_co2_kwh": 0.6958,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Europe/Belgrade",
-   "co2e_dia_kg_padrao": 351.787
+   "co2e_dia_kg_padrao": 351.787,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "JAM": {
    "nome": "Jamaica",
@@ -1039,7 +1256,12 @@
    "fator_grid_kg_co2_kwh": 0.56301,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Jamaica",
-   "co2e_dia_kg_padrao": 55.303
+   "co2e_dia_kg_padrao": 55.303,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "PAN": {
    "nome": "Panama",
@@ -1057,7 +1279,12 @@
    "fator_grid_kg_co2_kwh": 0.22115,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Panama",
-   "co2e_dia_kg_padrao": 96.559
+   "co2e_dia_kg_padrao": 96.559,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "ZAF": {
    "nome": "South Africa",
@@ -1075,7 +1302,12 @@
    "fator_grid_kg_co2_kwh": 0.69929,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Johannesburg",
-   "co2e_dia_kg_padrao": 1637.571
+   "co2e_dia_kg_padrao": 1637.571,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "CHL": {
    "nome": "Chile",
@@ -1093,7 +1325,12 @@
    "fator_grid_kg_co2_kwh": 0.28949,
    "fator_grid_wue_off_site": 10.5226,
    "timezone": "America/Santiago",
-   "co2e_dia_kg_padrao": 500.569
+   "co2e_dia_kg_padrao": 500.569,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "JPN": {
    "nome": "Japan",
@@ -1111,7 +1348,12 @@
    "fator_grid_kg_co2_kwh": 0.47726,
    "fator_grid_wue_off_site": 2.3063,
    "timezone": "Asia/Tokyo",
-   "co2e_dia_kg_padrao": 6824.143
+   "co2e_dia_kg_padrao": 6824.143,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "BIH": {
    "nome": "Bosnia And Herzegovina",
@@ -1129,7 +1371,12 @@
    "fator_grid_kg_co2_kwh": 0.57064,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Europe/Sarajevo",
-   "co2e_dia_kg_padrao": 100.024
+   "co2e_dia_kg_padrao": 100.024,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "ARG": {
    "nome": "Argentina",
@@ -1147,7 +1394,12 @@
    "fator_grid_kg_co2_kwh": 0.346,
    "fator_grid_wue_off_site": 11.4558,
    "timezone": "America/Argentina/Buenos_Aires",
-   "co2e_dia_kg_padrao": 1091.171
+   "co2e_dia_kg_padrao": 1091.171,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "MYS": {
    "nome": "Malaysia",
@@ -1165,7 +1417,12 @@
    "fator_grid_kg_co2_kwh": 0.60197,
    "fator_grid_wue_off_site": 1.6778,
    "timezone": "Asia/Kuala_Lumpur",
-   "co2e_dia_kg_padrao": 1941.983
+   "co2e_dia_kg_padrao": 1941.983,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "KWT": {
    "nome": "Kuwait",
@@ -1183,7 +1440,12 @@
    "fator_grid_kg_co2_kwh": 0.63531,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Kuwait",
-   "co2e_dia_kg_padrao": 431.027
+   "co2e_dia_kg_padrao": 431.027,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "GRC": {
    "nome": "Greece",
@@ -1201,7 +1463,12 @@
    "fator_grid_kg_co2_kwh": 0.31509,
    "fator_grid_wue_off_site": 5.1451,
    "timezone": "Europe/Athens",
-   "co2e_dia_kg_padrao": 286.985
+   "co2e_dia_kg_padrao": 286.985,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "GEO": {
    "nome": "Georgia",
@@ -1219,7 +1486,12 @@
    "fator_grid_kg_co2_kwh": 0.14593,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Tbilisi",
-   "co2e_dia_kg_padrao": 30.797
+   "co2e_dia_kg_padrao": 30.797,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "PHL": {
    "nome": "Philippines",
@@ -1237,7 +1509,12 @@
    "fator_grid_kg_co2_kwh": 0.58829,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Manila",
-   "co2e_dia_kg_padrao": 1628.987
+   "co2e_dia_kg_padrao": 1628.987,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "MEX": {
    "nome": "Mexico",
@@ -1255,7 +1532,12 @@
    "fator_grid_kg_co2_kwh": 0.47402,
    "fator_grid_wue_off_site": 5.3047,
    "timezone": "America/Mexico_City",
-   "co2e_dia_kg_padrao": 3380.515
+   "co2e_dia_kg_padrao": 3380.515,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "ECU": {
    "nome": "Ecuador",
@@ -1273,7 +1555,12 @@
    "fator_grid_kg_co2_kwh": 0.15902,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Guayaquil",
-   "co2e_dia_kg_padrao": 91.451
+   "co2e_dia_kg_padrao": 91.451,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "BRA": {
    "nome": "Brazil",
@@ -1291,7 +1578,12 @@
    "fator_grid_kg_co2_kwh": 0.10995,
    "fator_grid_wue_off_site": 18.6033,
    "timezone": "America/Sao_Paulo",
-   "co2e_dia_kg_padrao": 1070.448
+   "co2e_dia_kg_padrao": 1070.448,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "MDA": {
    "nome": "Moldova",
@@ -1309,7 +1601,12 @@
    "fator_grid_kg_co2_kwh": 0.63312,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Europe/Chisinau",
-   "co2e_dia_kg_padrao": 50.89
+   "co2e_dia_kg_padrao": 50.89,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "ALB": {
    "nome": "Albania",
@@ -1327,7 +1624,12 @@
    "fator_grid_kg_co2_kwh": 0.02518,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Europe/Tirane",
-   "co2e_dia_kg_padrao": 2.981
+   "co2e_dia_kg_padrao": 2.981,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SLV": {
    "nome": "El Salvador",
@@ -1345,7 +1647,12 @@
    "fator_grid_kg_co2_kwh": 0.13932,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/El_Salvador",
-   "co2e_dia_kg_padrao": 23.141
+   "co2e_dia_kg_padrao": 23.141,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "AZE": {
    "nome": "Azerbaijan",
@@ -1363,7 +1670,12 @@
    "fator_grid_kg_co2_kwh": 0.6319,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Baku",
-   "co2e_dia_kg_padrao": 309.641
+   "co2e_dia_kg_padrao": 309.641,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "IND": {
    "nome": "India",
@@ -1381,7 +1693,12 @@
    "fator_grid_kg_co2_kwh": 0.67013,
    "fator_grid_wue_off_site": 3.4368,
    "timezone": "Asia/Kolkata",
-   "co2e_dia_kg_padrao": 19295.177
+   "co2e_dia_kg_padrao": 19295.177,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "ROU": {
    "nome": "Romania",
@@ -1399,7 +1716,12 @@
    "fator_grid_kg_co2_kwh": 0.25075,
    "fator_grid_wue_off_site": 7.3563,
    "timezone": "Europe/Bucharest",
-   "co2e_dia_kg_padrao": 398.031
+   "co2e_dia_kg_padrao": 398.031,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "TUR": {
    "nome": "TŸrkiye",
@@ -1417,7 +1739,12 @@
    "fator_grid_kg_co2_kwh": 0.47474,
    "fator_grid_wue_off_site": 4.9197,
    "timezone": "Europe/Istanbul",
-   "co2e_dia_kg_padrao": 3466.928
+   "co2e_dia_kg_padrao": 3466.928,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "MNG": {
    "nome": "Mongolia",
@@ -1435,7 +1762,12 @@
    "fator_grid_kg_co2_kwh": 0.81631,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Ulaanbaatar",
-   "co2e_dia_kg_padrao": 90.768
+   "co2e_dia_kg_padrao": 90.768,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "CHN": {
    "nome": "China",
@@ -1453,7 +1785,12 @@
    "fator_grid_kg_co2_kwh": 0.52534,
    "fator_grid_wue_off_site": 6.0065,
    "timezone": "Asia/Shanghai",
-   "co2e_dia_kg_padrao": 35747.41
+   "co2e_dia_kg_padrao": 35747.41,
+   "rota": {
+    "regiao": "cn-beijing",
+    "regra": "override",
+    "nota": "domestic Chinese ecosystem"
+   }
   },
   "GTM": {
    "nome": "Guatemala",
@@ -1471,7 +1808,12 @@
    "fator_grid_kg_co2_kwh": 0.30146,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Guatemala",
-   "co2e_dia_kg_padrao": 128.835
+   "co2e_dia_kg_padrao": 128.835,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "PER": {
    "nome": "Peru",
@@ -1489,7 +1831,12 @@
    "fator_grid_kg_co2_kwh": 0.23825,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Lima",
-   "co2e_dia_kg_padrao": 247.11
+   "co2e_dia_kg_padrao": 247.11,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "KAZ": {
    "nome": "Kazakhstan",
@@ -1507,7 +1854,12 @@
    "fator_grid_kg_co2_kwh": 0.80532,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Almaty",
-   "co2e_dia_kg_padrao": 1043.249
+   "co2e_dia_kg_padrao": 1043.249,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Central Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "NAM": {
    "nome": "Namibia",
@@ -1525,7 +1877,12 @@
    "fator_grid_kg_co2_kwh": 0.04878,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Windhoek",
-   "co2e_dia_kg_padrao": 2.318
+   "co2e_dia_kg_padrao": 2.318,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "LBY": {
    "nome": "Libya",
@@ -1543,7 +1900,12 @@
    "fator_grid_kg_co2_kwh": 0.82683,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Tripoli",
-   "co2e_dia_kg_padrao": 134.292
+   "co2e_dia_kg_padrao": 134.292,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "GAB": {
    "nome": "Gabon",
@@ -1561,7 +1923,12 @@
    "fator_grid_kg_co2_kwh": 0.52308,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Libreville",
-   "co2e_dia_kg_padrao": 39.155
+   "co2e_dia_kg_padrao": 39.155,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "BWA": {
    "nome": "Botswana",
@@ -1579,7 +1946,12 @@
    "fator_grid_kg_co2_kwh": 0.85131,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Gaborone",
-   "co2e_dia_kg_padrao": 62.133
+   "co2e_dia_kg_padrao": 62.133,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "EGY": {
    "nome": "Egypt",
@@ -1597,7 +1969,12 @@
    "fator_grid_kg_co2_kwh": 0.56323,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Cairo",
-   "co2e_dia_kg_padrao": 1794.532
+   "co2e_dia_kg_padrao": 1794.532,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "NPL": {
    "nome": "Nepal",
@@ -1615,7 +1992,12 @@
    "fator_grid_kg_co2_kwh": 0.02426,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Kathmandu",
-   "co2e_dia_kg_padrao": 5.759
+   "co2e_dia_kg_padrao": 5.759,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "IDN": {
    "nome": "Indonesia",
@@ -1633,7 +2015,12 @@
    "fator_grid_kg_co2_kwh": 0.68025,
    "fator_grid_wue_off_site": 2.2554,
    "timezone": "Asia/Jakarta",
-   "co2e_dia_kg_padrao": 4696.964
+   "co2e_dia_kg_padrao": 4696.964,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "HND": {
    "nome": "Honduras",
@@ -1651,7 +2038,12 @@
    "fator_grid_kg_co2_kwh": 0.32212,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Tegucigalpa",
-   "co2e_dia_kg_padrao": 36.146
+   "co2e_dia_kg_padrao": 36.146,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "SEN": {
    "nome": "Senegal",
@@ -1669,7 +2061,12 @@
    "fator_grid_kg_co2_kwh": 0.53997,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Dakar",
-   "co2e_dia_kg_padrao": 62.598
+   "co2e_dia_kg_padrao": 62.598,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "TUN": {
    "nome": "Tunisia",
@@ -1687,7 +2084,12 @@
    "fator_grid_kg_co2_kwh": 0.56029,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Tunis",
-   "co2e_dia_kg_padrao": 135.483
+   "co2e_dia_kg_padrao": 135.483,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "DZA": {
    "nome": "Algeria",
@@ -1705,7 +2107,12 @@
    "fator_grid_kg_co2_kwh": 0.63294,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Algiers",
-   "co2e_dia_kg_padrao": 667.706
+   "co2e_dia_kg_padrao": 667.706,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "ZMB": {
    "nome": "Zambia",
@@ -1723,7 +2130,12 @@
    "fator_grid_kg_co2_kwh": 0.11968,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Lusaka",
-   "co2e_dia_kg_padrao": 11.888
+   "co2e_dia_kg_padrao": 11.888,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "CIV": {
    "nome": "Cote D'Ivoire",
@@ -1741,7 +2153,12 @@
    "fator_grid_kg_co2_kwh": 0.40501,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Abidjan",
-   "co2e_dia_kg_padrao": 112.82
+   "co2e_dia_kg_padrao": 112.82,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "BOL": {
    "nome": "Bolivia",
@@ -1759,7 +2176,12 @@
    "fator_grid_kg_co2_kwh": 0.48129,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/La_Paz",
-   "co2e_dia_kg_padrao": 97.054
+   "co2e_dia_kg_padrao": 97.054,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "IRN": {
    "nome": "Iran",
@@ -1777,7 +2199,12 @@
    "fator_grid_kg_co2_kwh": 0.65953,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Tehran",
-   "co2e_dia_kg_padrao": 1564.297
+   "co2e_dia_kg_padrao": 1564.297,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "IRQ": {
    "nome": "Iraq",
@@ -1795,7 +2222,12 @@
    "fator_grid_kg_co2_kwh": 0.6831,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Baghdad",
-   "co2e_dia_kg_padrao": 521.255
+   "co2e_dia_kg_padrao": 521.255,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "THA": {
    "nome": "Thailand",
@@ -1813,7 +2245,12 @@
    "fator_grid_kg_co2_kwh": 0.54574,
    "fator_grid_wue_off_site": 2.8902,
    "timezone": "Asia/Bangkok",
-   "co2e_dia_kg_padrao": 1338.246
+   "co2e_dia_kg_padrao": 1338.246,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "PRY": {
    "nome": "Paraguay",
@@ -1831,7 +2268,12 @@
    "fator_grid_kg_co2_kwh": 0.0247,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Asuncion",
-   "co2e_dia_kg_padrao": 3.823
+   "co2e_dia_kg_padrao": 3.823,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "NIC": {
    "nome": "Nicaragua",
@@ -1849,7 +2291,12 @@
    "fator_grid_kg_co2_kwh": 0.30089,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Managua",
-   "co2e_dia_kg_padrao": 21.863
+   "co2e_dia_kg_padrao": 21.863,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "MAR": {
    "nome": "Morocco",
@@ -1867,7 +2314,12 @@
    "fator_grid_kg_co2_kwh": 0.5964,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Casablanca",
-   "co2e_dia_kg_padrao": 276.137
+   "co2e_dia_kg_padrao": 276.137,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "GMB": {
    "nome": "Gambia",
@@ -1885,7 +2337,12 @@
    "fator_grid_kg_co2_kwh": 0.66667,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Banjul",
-   "co2e_dia_kg_padrao": 6.122
+   "co2e_dia_kg_padrao": 6.122,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "PAK": {
    "nome": "Pakistan",
@@ -1903,7 +2360,12 @@
    "fator_grid_kg_co2_kwh": 0.34656,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Karachi",
-   "co2e_dia_kg_padrao": 561.986
+   "co2e_dia_kg_padrao": 561.986,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "AGO": {
    "nome": "Angola",
@@ -1921,7 +2383,12 @@
    "fator_grid_kg_co2_kwh": 0.18538,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Luanda",
-   "co2e_dia_kg_padrao": 61.777
+   "co2e_dia_kg_padrao": 61.777,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "MDG": {
    "nome": "Madagascar",
@@ -1939,7 +2406,12 @@
    "fator_grid_kg_co2_kwh": 0.4321,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Indian/Antananarivo",
-   "co2e_dia_kg_padrao": 25.011
+   "co2e_dia_kg_padrao": 25.011,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "MWI": {
    "nome": "Malawi",
@@ -1957,7 +2429,12 @@
    "fator_grid_kg_co2_kwh": 0.05465,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Blantyre",
-   "co2e_dia_kg_padrao": 2.088
+   "co2e_dia_kg_padrao": 2.088,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "MOZ": {
    "nome": "Mozambique",
@@ -1975,7 +2452,12 @@
    "fator_grid_kg_co2_kwh": 0.12936,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Maputo",
-   "co2e_dia_kg_padrao": 6.753
+   "co2e_dia_kg_padrao": 6.753,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "GUF": {
    "nome": "French Guiana",
@@ -2012,7 +2494,12 @@
    "fator_grid_kg_co2_kwh": 0.64493,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Guyana",
-   "co2e_dia_kg_padrao": 45.714
+   "co2e_dia_kg_padrao": 45.714,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "SUR": {
    "nome": "Suriname",
@@ -2030,7 +2517,12 @@
    "fator_grid_kg_co2_kwh": 0.32184,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Paramaribo",
-   "co2e_dia_kg_padrao": 4.911
+   "co2e_dia_kg_padrao": 4.911,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "VEN": {
    "nome": "Venezuela",
@@ -2048,7 +2540,12 @@
    "fator_grid_kg_co2_kwh": 0.08586,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Caracas",
-   "co2e_dia_kg_padrao": 55.743
+   "co2e_dia_kg_padrao": 55.743,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:South America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "BEN": {
    "nome": "Benin",
@@ -2066,7 +2563,12 @@
    "fator_grid_kg_co2_kwh": 0.58416,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Porto-Novo",
-   "co2e_dia_kg_padrao": 31.667
+   "co2e_dia_kg_padrao": 31.667,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "BFA": {
    "nome": "Burkina Faso",
@@ -2084,7 +2586,12 @@
    "fator_grid_kg_co2_kwh": 0.56213,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Ouagadougou",
-   "co2e_dia_kg_padrao": 32.539
+   "co2e_dia_kg_padrao": 32.539,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "GHA": {
    "nome": "Ghana",
@@ -2102,7 +2609,12 @@
    "fator_grid_kg_co2_kwh": 0.46889,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Accra",
-   "co2e_dia_kg_padrao": 119.893
+   "co2e_dia_kg_padrao": 119.893,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "GIN": {
    "nome": "Guinea",
@@ -2120,7 +2632,12 @@
    "fator_grid_kg_co2_kwh": 0.18114,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Conakry",
-   "co2e_dia_kg_padrao": 10.372
+   "co2e_dia_kg_padrao": 10.372,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "GNB": {
    "nome": "Guinea-Bissau",
@@ -2138,7 +2655,12 @@
    "fator_grid_kg_co2_kwh": 0.625,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Bissau",
-   "co2e_dia_kg_padrao": 3.767
+   "co2e_dia_kg_padrao": 3.767,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "LBR": {
    "nome": "Liberia",
@@ -2156,7 +2678,12 @@
    "fator_grid_kg_co2_kwh": 0.31579,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Monrovia",
-   "co2e_dia_kg_padrao": 2.896
+   "co2e_dia_kg_padrao": 2.896,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "MLI": {
    "nome": "Mali",
@@ -2174,7 +2701,12 @@
    "fator_grid_kg_co2_kwh": 0.53859,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Bamako",
-   "co2e_dia_kg_padrao": 34.385
+   "co2e_dia_kg_padrao": 34.385,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "MRT": {
    "nome": "Mauritania",
@@ -2192,7 +2724,12 @@
    "fator_grid_kg_co2_kwh": 0.51208,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Nouakchott",
-   "co2e_dia_kg_padrao": 16.109
+   "co2e_dia_kg_padrao": 16.109,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "NER": {
    "nome": "Niger",
@@ -2210,7 +2747,12 @@
    "fator_grid_kg_co2_kwh": 0.67368,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Niamey",
-   "co2e_dia_kg_padrao": 28.848
+   "co2e_dia_kg_padrao": 28.848,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "NGA": {
    "nome": "Nigeria",
@@ -2228,7 +2770,12 @@
    "fator_grid_kg_co2_kwh": 0.45571,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Lagos",
-   "co2e_dia_kg_padrao": 823.339
+   "co2e_dia_kg_padrao": 823.339,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SLE": {
    "nome": "Sierra Leone",
@@ -2246,7 +2793,12 @@
    "fator_grid_kg_co2_kwh": 0.04762,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Freetown",
-   "co2e_dia_kg_padrao": 1.299
+   "co2e_dia_kg_padrao": 1.299,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "TGO": {
    "nome": "Togo",
@@ -2264,7 +2816,12 @@
    "fator_grid_kg_co2_kwh": 0.42254,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Lome",
-   "co2e_dia_kg_padrao": 11.505
+   "co2e_dia_kg_padrao": 11.505,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "MMR": {
    "nome": "Myanmar",
@@ -2282,7 +2839,12 @@
    "fator_grid_kg_co2_kwh": 0.50299,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Yangon",
-   "co2e_dia_kg_padrao": 171.78
+   "co2e_dia_kg_padrao": 171.78,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "LSO": {
    "nome": "Lesotho",
@@ -2300,7 +2862,12 @@
    "fator_grid_kg_co2_kwh": 0.02083,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Maseru",
-   "co2e_dia_kg_padrao": 0.134
+   "co2e_dia_kg_padrao": 0.134,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "BLR": {
    "nome": "Belarus",
@@ -2318,7 +2885,12 @@
    "fator_grid_kg_co2_kwh": 0.30925,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Europe/Minsk",
-   "co2e_dia_kg_padrao": 93.451
+   "co2e_dia_kg_padrao": 93.451,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "KGZ": {
    "nome": "Kyrgyzstan",
@@ -2336,7 +2908,12 @@
    "fator_grid_kg_co2_kwh": 0.15273,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Bishkek",
-   "co2e_dia_kg_padrao": 8.23
+   "co2e_dia_kg_padrao": 8.23,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Central Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "RUS": {
    "nome": "Russia",
@@ -2354,7 +2931,12 @@
    "fator_grid_kg_co2_kwh": 0.44973,
    "fator_grid_wue_off_site": 3.4595,
    "timezone": "Europe/Moscow",
-   "co2e_dia_kg_padrao": 2932.494
+   "co2e_dia_kg_padrao": 2932.494,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "UKR": {
    "nome": "Ukraine",
@@ -2372,7 +2954,12 @@
    "fator_grid_kg_co2_kwh": 0.25047,
    "fator_grid_wue_off_site": 2.1306,
    "timezone": "Europe/Kyiv",
-   "co2e_dia_kg_padrao": 165.355
+   "co2e_dia_kg_padrao": 165.355,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Europe",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "KEN": {
    "nome": "Kenya",
@@ -2390,7 +2977,12 @@
    "fator_grid_kg_co2_kwh": 0.09544,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Nairobi",
-   "co2e_dia_kg_padrao": 28.145
+   "co2e_dia_kg_padrao": 28.145,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "CMR": {
    "nome": "Cameroon",
@@ -2408,7 +3000,12 @@
    "fator_grid_kg_co2_kwh": 0.2259,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Douala",
-   "co2e_dia_kg_padrao": 27.408
+   "co2e_dia_kg_padrao": 27.408,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "CAF": {
    "nome": "Central African Republic",
@@ -2426,7 +3023,12 @@
    "fator_grid_kg_co2_kwh": 0.024,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Bangui",
-   "co2e_dia_kg_padrao": 0.106
+   "co2e_dia_kg_padrao": 0.106,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "TCD": {
    "nome": "Chad",
@@ -2444,7 +3046,12 @@
    "fator_grid_kg_co2_kwh": 0.62162,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Ndjamena",
-   "co2e_dia_kg_padrao": 24.156
+   "co2e_dia_kg_padrao": 24.156,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "COG": {
    "nome": "Congo",
@@ -2462,7 +3069,12 @@
    "fator_grid_kg_co2_kwh": 0.71612,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Brazzaville",
-   "co2e_dia_kg_padrao": 23.983
+   "co2e_dia_kg_padrao": 23.983,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "COD": {
    "nome": "Congo (DRC)",
@@ -2480,7 +3092,12 @@
    "fator_grid_kg_co2_kwh": 0.02764,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Kinshasa",
-   "co2e_dia_kg_padrao": 3.741
+   "co2e_dia_kg_padrao": 3.741,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "HTI": {
    "nome": "Haiti",
@@ -2498,7 +3115,12 @@
    "fator_grid_kg_co2_kwh": 0.53488,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "America/Port-au-Prince",
-   "co2e_dia_kg_padrao": 16.699
+   "co2e_dia_kg_padrao": 16.699,
+   "rota": {
+    "regiao": "us-virginia",
+    "regra": "continent:North America",
+    "nota": "US East hub (operator disclosures: East US/Virginia; nearest declared region for the Americas)"
+   }
   },
   "ZWE": {
    "nome": "Zimbabwe",
@@ -2516,7 +3138,12 @@
    "fator_grid_kg_co2_kwh": 0.38402,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Harare",
-   "co2e_dia_kg_padrao": 27.47
+   "co2e_dia_kg_padrao": 27.47,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "BGD": {
    "nome": "Bangladesh",
@@ -2534,7 +3161,12 @@
    "fator_grid_kg_co2_kwh": 0.69613,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Dhaka",
-   "co2e_dia_kg_padrao": 897.29
+   "co2e_dia_kg_padrao": 897.29,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "LAO": {
    "nome": "Laos",
@@ -2552,7 +3184,12 @@
    "fator_grid_kg_co2_kwh": 0.23208,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Vientiane",
-   "co2e_dia_kg_padrao": 14.167
+   "co2e_dia_kg_padrao": 14.167,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "PNG": {
    "nome": "Papua New Guinea",
@@ -2570,7 +3207,12 @@
    "fator_grid_kg_co2_kwh": 0.51374,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Pacific/Port_Moresby",
-   "co2e_dia_kg_padrao": 18.663
+   "co2e_dia_kg_padrao": 18.663,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Oceania",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "BDI": {
    "nome": "Burundi",
@@ -2588,7 +3230,12 @@
    "fator_grid_kg_co2_kwh": 0.18367,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Bujumbura",
-   "co2e_dia_kg_padrao": 1.906
+   "co2e_dia_kg_padrao": 1.906,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "ERI": {
    "nome": "Eritrea",
@@ -2606,7 +3253,12 @@
    "fator_grid_kg_co2_kwh": 0.57778,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Asmara",
-   "co2e_dia_kg_padrao": 2.408
+   "co2e_dia_kg_padrao": 2.408,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "ETH": {
    "nome": "Ethiopia",
@@ -2624,7 +3276,12 @@
    "fator_grid_kg_co2_kwh": 0.02308,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Addis_Ababa",
-   "co2e_dia_kg_padrao": 6.795
+   "co2e_dia_kg_padrao": 6.795,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SOM": {
    "nome": "Somalia",
@@ -2642,7 +3299,12 @@
    "fator_grid_kg_co2_kwh": 0.51163,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Mogadishu",
-   "co2e_dia_kg_padrao": 9.304
+   "co2e_dia_kg_padrao": 9.304,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SSD": {
    "nome": "South Sudan",
@@ -2660,7 +3322,12 @@
    "fator_grid_kg_co2_kwh": 0.64286,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Juba",
-   "co2e_dia_kg_padrao": 6.044
+   "co2e_dia_kg_padrao": 6.044,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SDN": {
    "nome": "Sudan",
@@ -2678,7 +3345,12 @@
    "fator_grid_kg_co2_kwh": 0.15369,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Khartoum",
-   "co2e_dia_kg_padrao": 10.839
+   "co2e_dia_kg_padrao": 10.839,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "TZA": {
    "nome": "Tanzania",
@@ -2696,7 +3368,12 @@
    "fator_grid_kg_co2_kwh": 0.34502,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Dar_es_Salaam",
-   "co2e_dia_kg_padrao": 63.846
+   "co2e_dia_kg_padrao": 63.846,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "UGA": {
    "nome": "Uganda",
@@ -2714,7 +3391,12 @@
    "fator_grid_kg_co2_kwh": 0.05852,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Kampala",
-   "co2e_dia_kg_padrao": 6.11
+   "co2e_dia_kg_padrao": 6.11,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "SYR": {
    "nome": "Syria",
@@ -2732,7 +3414,12 @@
    "fator_grid_kg_co2_kwh": 0.70619,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Damascus",
-   "co2e_dia_kg_padrao": 61.313
+   "co2e_dia_kg_padrao": 61.313,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "ARM": {
    "nome": "Armenia",
@@ -2750,7 +3437,12 @@
    "fator_grid_kg_co2_kwh": 0.21193,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Yerevan",
-   "co2e_dia_kg_padrao": 11.129
+   "co2e_dia_kg_padrao": 11.129,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Western Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "LKA": {
    "nome": "Sri Lanka",
@@ -2768,7 +3460,12 @@
    "fator_grid_kg_co2_kwh": 0.32928,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Colombo",
-   "co2e_dia_kg_padrao": 83.193
+   "co2e_dia_kg_padrao": 83.193,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "UZB": {
    "nome": "Uzbekistan",
@@ -2786,7 +3483,12 @@
    "fator_grid_kg_co2_kwh": 1.0,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Tashkent",
-   "co2e_dia_kg_padrao": 319.837
+   "co2e_dia_kg_padrao": 319.837,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Central Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "RWA": {
    "nome": "Rwanda",
@@ -2804,7 +3506,12 @@
    "fator_grid_kg_co2_kwh": 0.35398,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Africa/Kigali",
-   "co2e_dia_kg_padrao": 12.502
+   "co2e_dia_kg_padrao": 12.502,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "continent:Africa",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "CUB": {
    "nome": "Cuba",
@@ -2839,7 +3546,12 @@
    "fator_grid_kg_co2_kwh": 0.13131,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Kabul",
-   "co2e_dia_kg_padrao": 6.331
+   "co2e_dia_kg_padrao": 6.331,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   },
   "TJK": {
    "nome": "Tajikistan",
@@ -2857,7 +3569,12 @@
    "fator_grid_kg_co2_kwh": 0.07256,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Dushanbe",
-   "co2e_dia_kg_padrao": 2.302
+   "co2e_dia_kg_padrao": 2.302,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Central Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "TKM": {
    "nome": "Turkmenistan",
@@ -2875,7 +3592,12 @@
    "fator_grid_kg_co2_kwh": 1.30627,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Ashgabat",
-   "co2e_dia_kg_padrao": 121.662
+   "co2e_dia_kg_padrao": 121.662,
+   "rota": {
+    "regiao": "irl-dublin",
+    "regra": "subregion:Central Asia",
+    "nota": "European/EMEA hub (operator disclosures: West Europe, UK, France, Switzerland, Sweden; doc example: European users -> Dublin)"
+   }
   },
   "KHM": {
    "nome": "Cambodia",
@@ -2893,7 +3615,12 @@
    "fator_grid_kg_co2_kwh": 0.49887,
    "fator_grid_wue_off_site": 3.908,
    "timezone": "Asia/Phnom_Penh",
-   "co2e_dia_kg_padrao": 40.244
+   "co2e_dia_kg_padrao": 40.244,
+   "rota": {
+    "regiao": "sea-singapore",
+    "regra": "continent:Asia",
+    "nota": "APAC hub (nearest declared region; operators publish Singapore/Tokyo hubs)"
+   }
   }
  }
 }

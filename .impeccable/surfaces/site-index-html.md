@@ -39,26 +39,38 @@ for figures on ink. Chivo Mono throughout, tabular numerals everywhere.
 STORY: the visitor sees a chart, not a dashboard; the ramp legend names each
 depth step; the hatch says "estimate, not observation" without breaking the
 tint underneath; the counters say "this sheet is alive daily" and the today
-plates say "since 00:00 local, every country" so the local-midnight rollover
-never reads as a bug; the sounding slider says "you own the one parameter,
-the chain is multiplicative"; the country panel reads one country in full
-with its honest state; the infrastructure circles say "this is where the
-compute water actually is, and no consumption is claimed"; the methodology
-page says "every number derives from one pack, here is the chain".
+plates say "since 00:00 local" so the local-midnight rollover never reads
+as a bug; the sounding plate says "you own the three parameters, the chain
+is multiplicative, these are assumptions, not measurements"; every live
+figure carries its declared-extremes envelope (sounding 2-20, light-heavy
+mix) so the uncertainty is always visible, never just the point estimate;
+the lens toggle says "two legitimate lenses, never mixed silently" and the
+compute lens is always named next to every carbon figure; the country panel
+reads one country in full with its honest state and, when routed, names the
+compute region as a routing assumption, draws one dashed line to it, and
+reports water only there; the infrastructure circles are sized by the
+model's own attributed electricity and say so ("attribution, not a
+measurement"); the methodology page says "every number derives from one
+pack, here is the chain".
 
 FIRST VIEWPORT: full-bleed map sheet. Top bar: wordmark "Datacenter Map",
 links Map / Methodology. Left marginalia column: title plate ("AI user share",
-period, coverage) and the sounding plate (slider, requests per active user
-per day, multiplicative note). Ramp legend lower-left with the hatch swatch
-and the circle note. Upper-right ink plates with light teal figures: two
-today counters (AI requests today, CO2e today, since 00:00 local) above the
-four daily signal plates. Revision note lower-right (period, sources, daily
-refresh). Hover: a bordered tooltip with country, share, state badge; click
-opens the country panel (bottom-center plate: share, users, requests/day at
-the sounding, CO2e/day user lens, today counters since 00:00 local, grid
-factor footnote); circles mark data-center regions with local grid and water
-factors in the same tooltip grammar. needsReview countries unpainted with an
-explanatory tooltip.
+period, coverage) and the sounding plate (requests slider 2-20, model-mix
+slider with light/standard/heavy stops and Wh/req readout, carbon-lens
+toggle user/compute, assumptions note). Ramp legend lower-left with the
+hatch swatch and the circle note. Upper-right ink plates with light teal
+figures: three today counters (AI requests, CO2e in the active lens, water
+at compute) each labeled "since 00:00 local" and each carrying a
+declared-extremes line, above the four daily signal plates. Revision note
+lower-right. Hover: a bordered tooltip with country, share, state badge;
+click opens the country panel (bottom-center plate: share, state badge,
+"served via <region> · routing assumption" line, users, requests/day and
+CO2e/day in the active lens and water/day at compute at the current
+sounding, declared-extremes line, today counters since 00:00 local, grid
+factor footnote) and draws one dashed ink line from the country to its
+compute region; circles carry local grid, water and model-attributed
+electricity in the same tooltip grammar. needsReview countries unpainted
+with an explanatory tooltip.
 
 FORM: Hydrographic Chart, position 1 of the grounded list (hydrographic
 chart, transit wayfinding board, statistical yearbook plate, climate-atlas

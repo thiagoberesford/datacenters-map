@@ -42,5 +42,27 @@
     "scope": "app",
     "date": "2026-12-06",
     "mode": "extend"
+  },
+  {
+    "shape": "app screen",
+    "theme": "Wayfind (deal 1/3)",
+    "axes": "light/mono/cool-petroleum",
+    "nav": "top bar, a wordmark and two links",
+    "signature": "the hydrographic sheet, adoption as depth zones with hatched shoals",
+    "imagery": "none: the map is the picture",
+    "photos": 0,
+    "sections": [
+      "sheet: full-bleed choropleth, electricity-sized circles, dashed route line for the selected country",
+      "marginalia: title + sounding column (three parameters), ramp legend, three today plates with declared-extremes envelopes, country panel, revision note",
+      "methodology page: Read mode"
+    ],
+    "waived": [
+      "64",
+      "49b"
+    ],
+    "prompt": "v2: routing matrix (compute lens country by country), model-mix selector client-side, declared-extremes envelopes; same world, English",
+    "scope": "app",
+    "date": "2026-12-06",
+    "mode": "extend"
   }
 ]
