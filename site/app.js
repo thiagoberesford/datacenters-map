@@ -141,7 +141,7 @@ function waterPerReq(mix, region) {
  * Recomputed in full on every tick: idempotent, no drift, survives a
  * suspended tab. NEVER value += rate. ---- */
 const tzFormatters = new Map(); // one formatter per IANA zone, reused
-function localParts(tz) {
+function localParts(tz, date = new Date()) {
   let f = tzFormatters.get(tz);
   if (!f) {
     f = new Intl.DateTimeFormat("en-US", {
@@ -151,7 +151,7 @@ function localParts(tz) {
     tzFormatters.set(tz, f);
   }
   const parts = {};
-  for (const p of f.formatToParts(new Date())) parts[p.type] = p.value;
+  for (const p of f.formatToParts(date)) parts[p.type] = p.value;
   return {
     h: parseInt(parts.hour, 10) % 24,
     m: +parts.minute,
@@ -160,24 +160,37 @@ function localParts(tz) {
   };
 }
 
-function accumulated(baselineDay, curve, t) {
+// integral of the normalized hourly weights, as a fraction of the day (0..1)
+function curveFrac(curve, x) {
+  const h = Math.min(23, Math.floor(x));
   let past = 0;
-  for (let i = 0; i < t.h; i++) past += curve[i];
-  return baselineDay * (past + curve[t.h] * ((t.m * 60 + t.s) / 3600));
+  for (let i = 0; i < h; i++) past += curve[i];
+  return past + curve[h] * (x - h);
 }
 
 function countryToday(c) {
-  // requests and per-request-constant accumulations since local midnight
-  const t = localParts(c.tz);
-  const curve = t.weekend ? c.curvaFim : c.curvaSemana;
+  // one shared day boundary, 00:00 GMT+00:00 (owner direction, v7): every
+  // country rolls at the same instant, so no counter ever "drops to zero at
+  // an odd hour". The diurnal curve stays indexed to the country's local
+  // clock (usage follows local hours), so the GMT day integrates the local
+  // curve across the wrap at the country's offset.
+  const now = new Date();
+  const nowLocal = localParts(c.tz, now);
+  const midLocal = localParts(c.tz, new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())));
+  const offsetF = midLocal.h + midLocal.m / 60 + midLocal.s / 3600;
+  const nowF = nowLocal.h + nowLocal.m / 60 + nowLocal.s / 3600;
+  const curve = nowLocal.weekend ? c.curvaFim : c.curvaSemana;
+  const frac = nowF >= offsetF
+    ? curveFrac(curve, nowF) - curveFrac(curve, offsetF)
+    : 1 - curveFrac(curve, offsetF) + curveFrac(curve, nowF);
   const day = c.reqBase * (sliderValue / REQUESTS_BASE);
-  const requests = accumulated(day, curve, t);
+  const requests = day * frac;
   return {
     requests,
     co2User: requests * c.cpUser,
     co2Compute: c.cpCompute !== null ? requests * c.cpCompute : null,
     water: c.cpWater !== null ? requests * c.cpWater : null,
-    t,
+    t: nowLocal,
   };
 }
 
@@ -206,8 +219,8 @@ function engineTick() {
       waterHi += acc * c.cpWaterHi;
     }
   }
-  // the global counter never reaches zero: local midnights roll over one
-  // country at a time, and the sheet always holds some accumulated day
+  // one shared GMT day (v7): the global counter passes through zero at
+  // 00:00 GMT+00:00 with every country at once, stated on every plate
   const s = sliderValue / REQUESTS_BASE;
   $("reqtoday").textContent = fmtInt.format(Math.round(req));
   $("reqenv").textContent =
@@ -234,35 +247,6 @@ function engineTick() {
 function startEngine() {
   engineTick();
   setInterval(engineTick, 250); // recompute from the clock, never accumulate
-}
-
-/* ---- the flow field: marching dashes toward the compute regions.
- * The classic dash-cycle animation; the line direction (country -> region)
- * sets the marching direction, so the dots always travel where the requests
- * go. Presentation only: the engine's numbers never move. ---- */
-const DASH_SEQ = [
-  [0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1],
-  [2.5, 4, 0.5], [3, 4, 0],
-  [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2],
-  [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5],
-];
-
-function startFlowAnimation(map) {
-  let rafId = null;
-  let lastStep = -1;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const frame = (ts) => {
-    const step = Math.floor(ts / 50) % DASH_SEQ.length;
-    if (step !== lastStep && map.getLayer("flows-line")) {
-      lastStep = step;
-      map.setPaintProperty("flows-line", "line-dasharray", DASH_SEQ[step]);
-    }
-    rafId = requestAnimationFrame(frame);
-  };
-  const start = () => { if (rafId === null) rafId = requestAnimationFrame(frame); };
-  const stop = () => { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } };
-  if (reduced.matches) stop(); else start();
-  reduced.addEventListener("change", (e) => { e.matches ? stop() : start(); });
 }
 
 /* ---- the sounding: the parameters the visitor owns ---- */
@@ -346,7 +330,7 @@ function openPanel(iso, keepScroll) {
       ? `<dt id="p-waterdt">water/day at compute</dt><dd id="p-water">—</dd>` : "") +
     `</dl>` +
     (c.requests_dia_base ? `<p class="panel-env" id="p-env">—</p>` : "") +
-    `<p class="panel-today">Today (since 00:00 local)<br>` +
+    `<p class="panel-today">Today (since 00:00 GMT+00:00)<br>` +
     `<b id="p-todayreq" class="fig">—</b> requests` +
     (c.requests_dia_base && c.fator_grid_kg_co2_kwh != null ? ` · <b id="p-todayco2" class="fig">—</b> CO2e` : "") +
     (c.requests_dia_base && c.rota ? ` · <b id="p-todaywater" class="fig">—</b> water` : "") +
@@ -357,14 +341,12 @@ function openPanel(iso, keepScroll) {
   panel.hidden = false;
   if (!keepScroll) panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
   $("panelclose").addEventListener("click", closePanel);
-  drawRoute(iso);
   refreshPanelValues();
 }
 
 function closePanel() {
   selectedIso = null;
   $("countrypanel").hidden = true;
-  drawRoute(null);
 }
 
 function refreshPanelValues() {
@@ -433,28 +415,6 @@ function regionName(id) {
   return r ? r.nome : id;
 }
 
-/* ---- the route line: one dashed line, only for the selected country ---- */
-function drawRoute(iso) {
-  if (!mapRef || !mapRef.getSource("route")) return;
-  if (!iso || !pack.paises[iso].rota) {
-    mapRef.getSource("route").setData({ type: "FeatureCollection", features: [] });
-    return;
-  }
-  const c = pack.paises[iso];
-  const region = pack.infra_regioes.find((x) => x.id === c.rota.regiao);
-  const label = labelPoints[iso];
-  if (!region || !label) return;
-  mapRef.getSource("route").setData({
-    type: "FeatureCollection",
-    features: [{
-      type: "Feature",
-      properties: {},
-      geometry: { type: "LineString", coordinates: [label, [region.lon, region.lat]] },
-    }],
-  });
-}
-
-let labelPoints = {}; // ISO3 -> [LABEL_X, LABEL_Y] from Natural Earth
 
 /* ---- infrastructure overlay: circles sized by the model's own attributed
  * electricity at the current sounding and mix; no public consumption data
@@ -515,7 +475,6 @@ async function loadMap() {
   for (const f of geo.features) {
     const iso = f.properties.ISO_A3_EH;
     const c = countries[iso];
-    labelPoints[iso] = [f.properties.LABEL_X, f.properties.LABEL_Y];
     f.properties.name = c ? c.nome : iso;
     f.properties.share = c ? c.ai_user_share : null;
     f.properties.adocao = c ? c.adocao : null;
@@ -642,8 +601,8 @@ async function loadMap() {
       // a label in the sheet's one face (Chivo Mono, self-hosted glyphs, OFL).
       // Dots grow with zoom; labels queue by population so the biggest cities
       // win collision priority. Base geography again: no claims, no legend.
-      // (No beforeId: the flow field, route, dc dots and infra circles are
-      // added later in this handler and stay above the base geography.)
+      // (No beforeId: the dc dots, their hit layer and the infra circles
+      // are added later in this handler and stay above the base geography.)
       map.addSource("cities", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({
         id: "city-dots",
@@ -675,54 +634,32 @@ async function loadMap() {
         .then((c) => map.getSource("cities").setData(c))
         .catch(() => { /* no cities, no fabrication */ });
 
-      // the routing matrix made a user->region link drawable: every routed
-      // country flows to its compute region as one faint dotted line, and
-      // the selected country's link is highlighted on top of it
-      map.addSource("route", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
-      map.addLayer({
-        id: "route-line",
-        type: "line",
-        source: "route",
-        paint: { "line-color": INK, "line-width": 1.4, "line-dasharray": [3, 2], "line-opacity": 0.75 },
-      });
-
-      // the flow field: the routing matrix drawn for all routed countries at
-      // once, thin and quiet. The marching dots say "this sheet is running";
-      // the movement is presentation only, no data changes hands.
-      const flows = {
-        type: "FeatureCollection",
-        features: activeCountries
-          .filter((c) => c.region && labelPoints[c.iso])
-          .map((c) => ({
-            type: "Feature",
-            properties: { id: c.iso },
-            geometry: {
-              type: "LineString",
-              coordinates: [labelPoints[c.iso], [c.region.lon, c.region.lat]],
-            },
-          })),
-      };
-      map.addSource("flows", { type: "geojson", data: flows });
-      map.addLayer({
-        id: "flows-line",
-        type: "line",
-        source: "flows",
-        paint: { "line-color": INK, "line-width": 0.9, "line-opacity": 0.2, "line-dasharray": [0, 4, 3] },
-      }, "route-line");
       // the data-center inventory: one small ink dot per known facility
       // (OpenStreetMap, ODbL). A general inventory: locations only, never
       // values; its absence (if the fetch fails) is honest, the sheet works.
+      // dc-hits is the invisible fatter twin that carries hover and click:
+      // a 2.2px dot is findable but not hittable with a mouse pointer, and
+      // every facility owns its detail (v7 owner direction).
       map.addSource("dcs", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({
         id: "dc-dots",
         type: "circle",
         source: "dcs",
-        paint: { "circle-radius": 2.2, "circle-color": INK, "circle-opacity": 0.45 },
-      }, "route-line");
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 0, 2.2, 6, 3.2],
+          "circle-color": INK,
+          "circle-opacity": 0.45,
+        },
+      });
+      map.addLayer({
+        id: "dc-hits",
+        type: "circle",
+        source: "dcs",
+        paint: { "circle-radius": 7, "circle-opacity": 0 },
+      });
       fetchJsonRetry("assets/geo/dcs.pack.geojson")
         .then((dcs) => map.getSource("dcs").setData(dcs))
         .catch(() => { /* no inventory, no fabrication */ });
-      startFlowAnimation(map);
 
       // infrastructure overlay: circles sized by the model's attributed
       // electricity, ink-stroked, above the countries
@@ -824,18 +761,20 @@ function wireHover(map) {
   };
   map.on("mousemove", "fill-base", show);
   map.on("mouseleave", "fill-base", hide);
-  // tap or click: show near the pointer, open the panel on a country
+  // tap or click: a facility (via its fat invisible twin) is a concrete,
+  // specific thing, so it outranks the region circle; the region outranks the
+  // country sheet beneath it; empty ground reads the country panel
   map.on("click", (e) => {
-    const circle = map.queryRenderedFeatures(e.point, { layers: ["infra-circle"] })[0];
-    if (circle) {
-      tip.innerHTML = infraTipHtml(circle.properties);
+    const hit = map.queryRenderedFeatures(e.point, { layers: ["dc-hits"] })[0];
+    if (hit) {
+      tip.innerHTML = dcTipHtml(hit.properties);
       tip.hidden = false;
       placeTip(tip, e.point);
       return;
     }
-    const dot = map.queryRenderedFeatures(e.point, { layers: ["dc-dots"] })[0];
-    if (dot) {
-      tip.innerHTML = dcTipHtml(dot.properties);
+    const circle = map.queryRenderedFeatures(e.point, { layers: ["infra-circle"] })[0];
+    if (circle) {
+      tip.innerHTML = infraTipHtml(circle.properties);
       tip.hidden = false;
       placeTip(tip, e.point);
       return;
@@ -851,27 +790,43 @@ function wireHover(map) {
     if (pack.paises[iso]) openPanel(iso);
   });
 
-  // data-center dots hover on their own layer (above the countries)
-  map.on("mouseenter", "dc-dots", (e) => {
+  // data-center dots hover on the hit layer (above the countries and the
+  // region circles): every facility carries its detail
+  map.on("mouseenter", "dc-hits", (e) => {
     map.getCanvas().style.cursor = "pointer";
     tip.innerHTML = dcTipHtml(e.features[0].properties);
     tip.hidden = false;
     placeTip(tip, e.point);
   });
-  map.on("mousemove", "dc-dots", (e) => {
+  map.on("mousemove", "dc-hits", (e) => {
     if (!tip.hidden) placeTip(tip, e.point);
   });
-  map.on("mouseleave", "dc-dots", hide);
+  map.on("mouseleave", "dc-hits", hide);
 
-  // infrastructure circles hover on their own layer (above the countries)
+  // infrastructure circles hover on their own layer (above the countries),
+  // but a facility the cursor is on wins first (v7: the specific beats the
+  // abstract on hover exactly as it does on click - without this gate, a
+  // dot inside a region circle would show the region card instead)
   map.on("mouseenter", "infra-circle", (e) => {
+    if (map.queryRenderedFeatures(e.point, { layers: ["dc-hits"] })[0]) return;
     map.getCanvas().style.cursor = "pointer";
     tip.innerHTML = infraTipHtml(e.features[0].properties);
     tip.hidden = false;
     placeTip(tip, e.point);
   });
   map.on("mousemove", "infra-circle", (e) => {
-    if (!tip.hidden) placeTip(tip, e.point);
+    const dcHit = map.queryRenderedFeatures(e.point, { layers: ["dc-hits"] })[0];
+    if (dcHit) {
+      tip.innerHTML = dcTipHtml(dcHit.properties);
+      tip.hidden = false;
+      placeTip(tip, e.point);
+      return;
+    }
+    if (tip.hidden) {
+      tip.innerHTML = infraTipHtml(e.features[0].properties);
+      tip.hidden = false;
+    }
+    placeTip(tip, e.point);
   });
   map.on("mouseleave", "infra-circle", hide);
 }

@@ -1,7 +1,7 @@
 {
  "meta": {
-  "versao": "F0",
-  "gerado_em": "2026-12-05T23:57:26+00:00",
+  "versao": "v7",
+  "gerado_em": "2026-12-06T20:43:04+00:00",
   "periodo_adocao": "Q2 2026 AI Diffusion",
   "fontes": {
    "adocao": "Microsoft AI Diffusion Report (MIT) - CSV AI_Diffusion_Q22026_Update.csv",
@@ -12,7 +12,11 @@
    "geografia": "Natural Earth 1:50m admin-0 (dominio publico)",
    "fusos": "IANA zone.tab + overrides ponderados por populacao",
    "roteamento": "pipeline/routing.py: suposicoes documentadas (overrides + continente/subregiao NE), regioes do overlay publico",
-   "infraestrutura": "pipeline/infra_regions.py: EcoLogits electricity_mixes (CC BY-SA) + inventario DataCenterMap (localizacao, sem consumo)"
+   "infraestrutura": "pipeline/infra_regions.py: EcoLogits electricity_mixes (CC BY-SA) + inventario DataCenterMap (localizacao, sem consumo)",
+   "inventario_dc": "OpenStreetMap (ODbL, (c) OpenStreetMap contributors) via Overpass; tags telecom=building=data_center; inventario geral, nao especifico de IA, sem consumo",
+   "pue_wue_operadores": "pipeline/operators.py: medias de frota divulgadas pelos operadores em relatorios de sustentabilidade (AWS, Equinix, Digital Realty, Microsoft, Google, Meta, NTT, QTS, CyrusOne, Flexential, Vantage, STACK, Switch, CoreSite, Iron Mountain, atNorth, OVHcloud); valor divulgado pela empresa, nunca a medicao desta instalacao",
+   "divisoes_admin": "Natural Earth 1:50m admin-1 states/provinces (dominio publico)",
+   "cidades": "Natural Earth 10m populated places (dominio publico)"
   },
   "parametros": {
    "requests_por_utilizador_dia_base": 5.0,
@@ -25,9 +29,11 @@
   },
   "limitacoes": [
    "Camada de intensidade (proxy de trafego) em fallback PIB per capita: elo mais fraco da cadeia",
-   "Fuso unico representativo ponderado pela populacao em paises multi-fuso",
+   "Fuso unico representativo ponderado pela populacao em paises multi-fuso (curva diurna)",
+   "Dia acumulado partilhado: 00:00 GMT+00:00 para todos os paises (v7); as curvas seguem o relogio local, a janela e GMT",
    "Curvas diurnas assumidas, nao medidas",
-   "Fatores de emissao anuais; variacao horaria real da rede nao representada"
+   "Fatores de emissao anuais; variacao horaria real da rede nao representada",
+   "PUE/WUE por operador sao medias de frota divulgadas pela empresa, nao medicoes da instalacao; operadores sem publicacao ficam sem valor"
   ]
  },
  "perfis": {

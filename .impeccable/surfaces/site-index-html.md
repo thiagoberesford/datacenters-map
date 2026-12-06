@@ -38,18 +38,18 @@ for figures on ink. Chivo Mono throughout, tabular numerals everywhere.
 
 STORY: the visitor sees a chart, not a dashboard; the ramp legend names each
 depth step; the hatch says "estimate, not observation" without breaking the
-tint underneath; the today plates say "since 00:00 local" so the local-midnight rollover never reads
-as a bug; the sounding plate says "you own the three parameters, the chain
+tint underneath; the today plates say "since 00:00 GMT+00:00", one shared day boundary (v7), so no
+counter ever drops at an odd hour; the sounding plate says "you own the three parameters, the chain
 is multiplicative, these are assumptions, not measurements"; every live
 figure carries its declared-extremes envelope (sounding 2-20, light-heavy
 mix) so the uncertainty is always visible, never just the point estimate;
 the lens toggle says "two legitimate lenses, never mixed silently" and the
 compute lens is always named next to every carbon figure; the country panel
 reads one country in full with its honest state and, when routed, names the
-compute region as a routing assumption, draws one dashed line to it, and
-reports water only there; the routing is drawn as a flow field — one faint
-animated dotted line per routed country, marching toward its compute
-region, the movement saying "this sheet is running" while carrying no data;
+compute region as a routing assumption in text and reports water only
+there; routing never draws (v7): a country-level attribution drawn as a
+line reads as a measured connection, which it is not; the sheet's liveness
+lives in the counters recomputing from the clock;
 the map shows one open world (~10% wider
 than the fitted globe, the whole world always in frame), never wrapped
 copies of it; the infrastructure circles are sized by the model's own
@@ -77,19 +77,20 @@ hatch swatch and the circle note. Upper-right ink plates with light teal
 figures, the whole column collapsible to a "today" header with a chevron
 (v6, owner direction): four footprint counters (AI requests, energy today
 use + embodied, CO2e in the active lens, water at compute) each labeled
-"since 00:00 local" and each carrying a declared-extremes line; the
+"since 00:00 GMT+00:00" and each carrying a declared-extremes line; the
 ecosystem signal plates (arXiv, npm, GitHub, Stack Overflow) are retired
 with their whole fetch layer. Revision note
 lower-right. Hover: a bordered tooltip with country, share, state badge;
 click opens the country panel (bottom-center plate: share, state badge,
 "served via <region> · routing assumption" line, users, requests/day and
 CO2e/day in the active lens and water/day at compute at the current
-sounding, declared-extremes line, today counters since 00:00 local, grid
-factor footnote) and draws one dashed ink line from the country to its
-compute region; circles carry local grid, water and model-attributed
+sounding, declared-extremes line, today counters since 00:00 GMT+00:00,
+grid factor footnote); circles carry local grid, water and model-attributed
 electricity in the same tooltip grammar; dc dots carry operator plus
-published PUE/WUE with the company-average caveat when present; needsReview
-countries unpainted with an explanatory tooltip. Zooming in past ~3.2
+published PUE/WUE with the company-average caveat when present, every
+dot hittable through its invisible fat twin (click a dot for its card,
+empty ground for the country panel); needsReview countries unpainted with
+an explanatory tooltip. Zooming in past ~3.2
 surfaces state/province borders and city dots (labels past ~3.8); zooming
 out is always possible (the floor sits two stops below the resting frame).
 

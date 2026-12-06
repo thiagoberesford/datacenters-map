@@ -228,6 +228,64 @@ def main():
     # --- Limites admin-1 e cidades (Natural Earth, dominio publico) ---
     build_boundary_packs()
 
+    pack = {
+        "meta": {
+            "versao": "v7",
+            "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "periodo_adocao": period,
+            "fontes": {
+                "adocao": "Microsoft AI Diffusion Report (MIT) - CSV AI_Diffusion_Q22026_Update.csv",
+                "populacao_ativa": "World Bank SP.POP.1564.TO (ultimo ano nao nulo 2019-2024)",
+                "pib_pc_ppp": "World Bank NY.GDP.PCAP.PP.CD (fallback de intensidade)",
+                "fatores_grid": "EcoLogits electricity_mixes (CC BY-SA; GWP: OWID; WUE off-site: WRI)",
+                "perfis": "EcoLogits (CC BY-SA): ML.ENERGY, BoaviztAPI, ADEME Lees-Perasso 2026",
+                "geografia": "Natural Earth 1:50m admin-0 (dominio publico)",
+                "fusos": "IANA zone.tab + overrides ponderados por populacao",
+                "roteamento": "pipeline/routing.py: suposicoes documentadas (overrides + continente/subregiao NE), regioes do overlay publico",
+                "infraestrutura": "pipeline/infra_regions.py: EcoLogits electricity_mixes (CC BY-SA) + inventario DataCenterMap (localizacao, sem consumo)",
+                "inventario_dc": "OpenStreetMap (ODbL, (c) OpenStreetMap contributors) via Overpass; tags telecom=building=data_center; inventario geral, nao especifico de IA, sem consumo",
+                "pue_wue_operadores": "pipeline/operators.py: medias de frota divulgadas pelos operadores em relatorios de sustentabilidade (AWS, Equinix, Digital Realty, Microsoft, Google, Meta, NTT, QTS, CyrusOne, Flexential, Vantage, STACK, Switch, CoreSite, Iron Mountain, atNorth, OVHcloud); valor divulgado pela empresa, nunca a medicao desta instalacao",
+                "divisoes_admin": "Natural Earth 1:50m admin-1 states/provinces (dominio publico)",
+                "cidades": "Natural Earth 10m populated places (dominio publico)",
+            },
+            "parametros": {
+                "requests_por_utilizador_dia_base": REQUESTS_BASE,
+                "tokens_output": ecologits.DEFAULT_OUTPUT_TOKENS,
+                "perfil_default": PROFILE_DEFAULT,
+                "fator_mundial_gwp_kg_co2_kwh": ecologits.WORLD_GWP_KG_PER_KWH,
+                "fator_mundial_wue_off_site_l_kwh": ecologits.WORLD_WUE_OFF_SITE,
+                "pue": ecologits.DEFAULT_PUE,
+                "wue_on_site": ecologits.DEFAULT_WUE_ON_SITE,
+            },
+            "limitacoes": [
+                "Camada de intensidade (proxy de trafego) em fallback PIB per capita: elo mais fraco da cadeia",
+                "Fuso unico representativo ponderado pela populacao em paises multi-fuso (curva diurna)",
+                "Dia acumulado partilhado: 00:00 GMT+00:00 para todos os paises (v7); as curvas seguem o relogio local, a janela e GMT",
+                "Curvas diurnas assumidas, nao medidas",
+                "Fatores de emissao anuais; variacao horaria real da rede nao representada",
+                "PUE/WUE por operador sao medias de frota divulgadas pela empresa, nao medicoes da instalacao; operadores sem publicacao ficam sem valor",
+            ],
+        },
+        "perfis": perfis,
+        "curvas": engine.get_curves(),
+        "infra_regioes": infra_regions.build_infra_regions(mixes),
+        "paises": countries,
+    }
+
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(pack, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(ROOT, "assets", "geo", "countries.pack.geojson"), "w", encoding="utf-8") as f:
+        json.dump(geo_out, f, ensure_ascii=False)
+
+    ok = [v for v in countries.values() if v["estado"] != "needsReview"]
+    nr = {k: v["razoes"] for k, v in countries.items() if v["estado"] == "needsReview"}
+    total_users = sum(v["utilizadores_ativos"] for v in ok if v.get("utilizadores_ativos"))
+    total_req = sum(v["requests_dia_base"] for v in ok if v.get("requests_dia_base"))
+    print(f"pack: {len(countries)} paises | ok: {len(ok)} | needsReview: {len(nr)} {nr}")
+    print(f"utilizadores ativos globais: {total_users:,.0f}")
+    print(f"requests/dia globais (base=5): {total_req:,.0f} (= usuarios x {total_req / total_users:.4f})")
+    print(f"perfis: " + ", ".join(f"{n}={p['wh_por_request']} Wh/req" for n, p in perfis.items()))
+
 
 def _rdp(points, eps):
     """Douglas-Peucker iterativo (sem recursao profunda)."""
@@ -361,62 +419,7 @@ def build_dcs_geojson(raw_path=None):
         })
     return {"type": "FeatureCollection", "features": feats}
 
-    pack = {
-        "meta": {
-            "versao": "F0",
-            "gerado_em": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "periodo_adocao": period,
-            "fontes": {
-                "adocao": "Microsoft AI Diffusion Report (MIT) - CSV AI_Diffusion_Q22026_Update.csv",
-                "populacao_ativa": "World Bank SP.POP.1564.TO (ultimo ano nao nulo 2019-2024)",
-                "pib_pc_ppp": "World Bank NY.GDP.PCAP.PP.CD (fallback de intensidade)",
-                "fatores_grid": "EcoLogits electricity_mixes (CC BY-SA; GWP: OWID; WUE off-site: WRI)",
-                "perfis": "EcoLogits (CC BY-SA): ML.ENERGY, BoaviztAPI, ADEME Lees-Perasso 2026",
-                "geografia": "Natural Earth 1:50m admin-0 (dominio publico)",
-                "fusos": "IANA zone.tab + overrides ponderados por populacao",
-                "roteamento": "pipeline/routing.py: suposicoes documentadas (overrides + continente/subregiao NE), regioes do overlay publico",
-                "infraestrutura": "pipeline/infra_regions.py: EcoLogits electricity_mixes (CC BY-SA) + inventario DataCenterMap (localizacao, sem consumo)",
-                "inventario_dc": "OpenStreetMap (ODbL, (c) OpenStreetMap contributors) via Overpass; tags telecom=building=data_center; inventario geral, nao especifico de IA, sem consumo",
-                "pue_wue_operadores": "pipeline/operators.py: medias de frota divulgadas pelos operadores em relatorios de sustentabilidade (AWS, Equinix, Digital Realty, Microsoft, Google, Meta, NTT, QTS, CyrusOne, Flexential, Vantage, STACK, Switch, CoreSite, Iron Mountain, atNorth, OVHcloud); valor divulgado pela empresa, nunca a medicao desta instalacao",
-                "divisoes_admin": "Natural Earth 1:50m admin-1 states/provinces (dominio publico)",
-                "cidades": "Natural Earth 10m populated places (dominio publico)",
-            },
-            "parametros": {
-                "requests_por_utilizador_dia_base": REQUESTS_BASE,
-                "tokens_output": ecologits.DEFAULT_OUTPUT_TOKENS,
-                "perfil_default": PROFILE_DEFAULT,
-                "fator_mundial_gwp_kg_co2_kwh": ecologits.WORLD_GWP_KG_PER_KWH,
-                "fator_mundial_wue_off_site_l_kwh": ecologits.WORLD_WUE_OFF_SITE,
-                "pue": ecologits.DEFAULT_PUE,
-                "wue_on_site": ecologits.DEFAULT_WUE_ON_SITE,
-            },
-            "limitacoes": [
-                "Camada de intensidade (proxy de trafego) em fallback PIB per capita: elo mais fraco da cadeia",
-                "Fuso unico representativo ponderado pela populacao em paises multi-fuso",
-                "Curvas diurnas assumidas, nao medidas",
-                "Fatores de emissao anuais; variacao horaria real da rede nao representada",
-                "PUE/WUE por operador sao medias de frota divulgadas pela empresa, nao medicoes da instalacao; operadores sem publicacao ficam sem valor",
-            ],
-        },
-        "perfis": perfis,
-        "curvas": engine.get_curves(),
-        "infra_regioes": infra_regions.build_infra_regions(mixes),
-        "paises": countries,
-    }
 
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(pack, f, ensure_ascii=False, indent=1)
-    with open(os.path.join(ROOT, "assets", "geo", "countries.pack.geojson"), "w", encoding="utf-8") as f:
-        json.dump(geo_out, f, ensure_ascii=False)
-
-    ok = [v for v in countries.values() if v["estado"] != "needsReview"]
-    nr = {k: v["razoes"] for k, v in countries.items() if v["estado"] == "needsReview"}
-    total_users = sum(v["utilizadores_ativos"] for v in ok if v.get("utilizadores_ativos"))
-    total_req = sum(v["requests_dia_base"] for v in ok if v.get("requests_dia_base"))
-    print(f"pack: {len(countries)} paises | ok: {len(ok)} | needsReview: {len(nr)} {nr}")
-    print(f"utilizadores ativos globais: {total_users:,.0f}")
-    print(f"requests/dia globais (base=5): {total_req:,.0f} (= usuarios x {total_req / total_users:.4f})")
-    print(f"perfis: " + ", ".join(f"{n}={p['wh_por_request']} Wh/req" for n, p in perfis.items()))
 
 
 _GEO = None
