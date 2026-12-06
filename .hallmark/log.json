@@ -86,5 +86,26 @@
     "scope": "app",
     "date": "2026-12-06",
     "mode": "extend"
+  },
+  {
+    "shape": "app screen",
+    "theme": "Wayfind (deal 1/3)",
+    "axes": "light/mono/cool-petroleum",
+    "nav": "top bar, a wordmark and two links",
+    "signature": "the hydrographic sheet, adoption as depth zones with hatched shoals",
+    "imagery": "none: the map is the picture",
+    "photos": 0,
+    "sections": [
+      "sheet: one open world opened 10% wider, flow field, OSM data-center dots (5,127 facilities, ODbL)",
+      "marginalia: title + sounding column, legend naming all five symbols, today plates with envelopes, country panel, revision note",
+      "methodology page: Read mode, stacked tables under 45rem"
+    ],
+    "waived": [
+      "64"
+    ],
+    "prompt": "v4 owner directions: wider frame (NZ was cut); data-center distribution per country as dots (OpenStreetMap via Overpass); same world, English",
+    "scope": "app",
+    "date": "2026-12-06",
+    "mode": "extend"
   }
 ]

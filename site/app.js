@@ -203,18 +203,18 @@ function engineTick() {
   const s = sliderValue / REQUESTS_BASE;
   $("reqtoday").textContent = fmtInt.format(Math.round(req));
   $("reqenv").textContent =
-    `declared extremes: ${fmtInt.format(Math.round(req * 2 / s))} – ${fmtInt.format(Math.round(req * 20 / s))}`;
+    `extremes: ${fmtInt.format(Math.round(req * 2 / s))} – ${fmtInt.format(Math.round(req * 20 / s))}`;
 
   const co2 = lens === "user" ? co2u : co2c;
   $("co2today").textContent = fmtMass(co2);
   const lo = lens === "user" ? co2uLo : co2cLo;
   const hi = lens === "user" ? co2uHi : co2cHi;
   $("co2env").textContent =
-    `declared extremes: ${fmtMass(lo * 2 / s)} – ${fmtMass(hi * 20 / s)}`;
+    `extremes: ${fmtMass(lo * 2 / s)} – ${fmtMass(hi * 20 / s)}`;
 
   $("watertoday").textContent = fmtWater(water);
   $("waterenv").textContent =
-    `declared extremes: ${fmtWater(waterLo * 2 / s)} – ${fmtWater(waterHi * 20 / s)}`;
+    `extremes: ${fmtWater(waterLo * 2 / s)} – ${fmtWater(waterHi * 20 / s)}`;
 
   refreshPanelValues();
 }
@@ -371,7 +371,7 @@ function refreshPanelValues() {
     const elEnv = $("p-env");
     if (elEnv) {
       elEnv.textContent =
-        `declared extremes: ${fmtInt.format(Math.round(c.requests_dia_base * 2))} – ${fmtInt.format(Math.round(c.requests_dia_base * 20))} requests/day`;
+        `extremes: ${fmtInt.format(Math.round(c.requests_dia_base * 2))} – ${fmtInt.format(Math.round(c.requests_dia_base * 20))} requests/day`;
     }
     if (c.fator_grid_kg_co2_kwh != null) {
       const elCo2 = $("p-co2");
@@ -561,19 +561,23 @@ async function loadMap() {
     renderWorldCopies: false,
     center: [0, 22],
     zoom: 1,
-    attributionControl: { compact: true },
+    attributionControl: { compact: true, customAttribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (DC locations, ODbL)' },
   });
   map.getCanvas().tabIndex = 0;
   mapRef = map;
 
   // fit the single world once, with the Atlantic as the spine like a printed
-  // sheet; the floor zoom keeps the frame always holding the whole world
+  // sheet; then open the frame ~10% wider (owner direction) and floor the zoom
+  // there. maxBounds comes strictly AFTER load: the constructor combination
+  // (renderWorldCopies:false + full-world bounds) breaks MapLibre's matrices.
   map.on("load", () => {
     map.fitBounds([[-180, -78], [180, 78]], { padding: { top: 16, bottom: 40, left: 16, right: 16 }, duration: 0 });
-    map.setMinZoom(map.getZoom());
-    // constrain panning after the fit: set at construction this combination
-    // (renderWorldCopies:false + full-world bounds) breaks MapLibre's matrices
-    map.setMaxBounds([[-175, -82], [175, 82]]);
+    const z = map.getZoom() - Math.log2(1.1); // 10% wider frame
+    map.jumpTo({ zoom: z });
+    map.setMinZoom(z);
+    // 179.9, not 180: bounds spanning exactly the world width break
+    // MapLibre's matrices under renderWorldCopies:false (null-0 TypeError)
+    map.setMaxBounds([[-179.9, -82], [179.9, 82]]);
   });
 
   map.on("load", () => {
@@ -637,6 +641,19 @@ async function loadMap() {
         source: "flows",
         paint: { "line-color": INK, "line-width": 0.9, "line-opacity": 0.2, "line-dasharray": [0, 4, 3] },
       }, "route-line");
+      // the data-center inventory: one small ink dot per known facility
+      // (OpenStreetMap, ODbL). A general inventory: locations only, never
+      // values; its absence (if the fetch fails) is honest, the sheet works.
+      map.addSource("dcs", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addLayer({
+        id: "dc-dots",
+        type: "circle",
+        source: "dcs",
+        paint: { "circle-radius": 2.2, "circle-color": INK, "circle-opacity": 0.45 },
+      }, "route-line");
+      fetchJsonRetry("assets/geo/dcs.pack.geojson")
+        .then((dcs) => map.getSource("dcs").setData(dcs))
+        .catch(() => { /* no inventory, no fabrication */ });
       startFlowAnimation(map);
 
       // infrastructure overlay: circles sized by the model's attributed
@@ -695,6 +712,12 @@ function tipHtml(p) {
     `<p class="tip-note">click for the full reading</p>`;
 }
 
+function dcTipHtml(p) {
+  return `<h3>${p.nome}</h3>` +
+    `<p>data center</p>` +
+    `<p class="tip-note">OpenStreetMap inventory: general facilities, not AI-specific, no consumption data</p>`;
+}
+
 function wireHover(map) {
   const tip = $("tip");
   const show = (e) => {
@@ -720,6 +743,13 @@ function wireHover(map) {
       placeTip(tip, e.point);
       return;
     }
+    const dot = map.queryRenderedFeatures(e.point, { layers: ["dc-dots"] })[0];
+    if (dot) {
+      tip.innerHTML = dcTipHtml(dot.properties);
+      tip.hidden = false;
+      placeTip(tip, e.point);
+      return;
+    }
     const f = map.queryRenderedFeatures(e.point, { layers: ["fill-base"] })[0];
     if (!f) {
       hide();
@@ -730,6 +760,18 @@ function wireHover(map) {
     const iso = f.properties.ISO_A3_EH;
     if (pack.paises[iso]) openPanel(iso);
   });
+
+  // data-center dots hover on their own layer (above the countries)
+  map.on("mouseenter", "dc-dots", (e) => {
+    map.getCanvas().style.cursor = "pointer";
+    tip.innerHTML = dcTipHtml(e.features[0].properties);
+    tip.hidden = false;
+    placeTip(tip, e.point);
+  });
+  map.on("mousemove", "dc-dots", (e) => {
+    if (!tip.hidden) placeTip(tip, e.point);
+  });
+  map.on("mouseleave", "dc-dots", hide);
 
   // infrastructure circles hover on their own layer (above the countries)
   map.on("mouseenter", "infra-circle", (e) => {

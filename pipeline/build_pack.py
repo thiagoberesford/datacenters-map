@@ -209,6 +209,31 @@ def main():
 
     geo_out = filter_geo_for_pack(set(countries))
 
+    # --- Inventario OSM de data centers (pontos; distribuicao, nunca valores) ---
+    dcs_path = os.path.join(ROOT, "assets", "geo", "dcs.pack.geojson")
+    dcs_geo = build_dcs_geojson()
+    with open(dcs_path, "w", encoding="utf-8") as f:
+        json.dump(dcs_geo, f, ensure_ascii=False)
+
+
+def build_dcs_geojson(raw_path=None):
+    """Pontos OSM (ODbL) a partir do raw aparado; se o raw nao existe, pack sem pontos
+    (a ausencia honesta e o caminho testado em test_dcs.py)."""
+    if raw_path is None:
+        raw_path = os.path.join(ROOT, "data", "raw", "dcs_osm.json")
+    if not os.path.exists(raw_path):
+        return {"type": "FeatureCollection", "features": []}
+    with open(raw_path, encoding="utf-8") as f:
+        raw = json.load(f)
+    feats = []
+    for e in raw["elementos"]:
+        feats.append({
+            "type": "Feature",
+            "properties": {"nome": e["nome"] or "data center", "id": e["id"]},
+            "geometry": {"type": "Point", "coordinates": [e["lon"], e["lat"]]},
+        })
+    return {"type": "FeatureCollection", "features": feats}
+
     pack = {
         "meta": {
             "versao": "F0",
@@ -224,6 +249,7 @@ def main():
                 "fusos": "IANA zone.tab + overrides ponderados por populacao",
                 "roteamento": "pipeline/routing.py: suposicoes documentadas (overrides + continente/subregiao NE), regioes do overlay publico",
                 "infraestrutura": "pipeline/infra_regions.py: EcoLogits electricity_mixes (CC BY-SA) + inventario DataCenterMap (localizacao, sem consumo)",
+                "inventario_dc": "OpenStreetMap (ODbL, (c) OpenStreetMap contributors) via Overpass; tags telecom=building=data_center; inventario geral, nao especifico de IA, sem consumo",
             },
             "parametros": {
                 "requests_por_utilizador_dia_base": REQUESTS_BASE,

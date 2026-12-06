@@ -51,10 +51,14 @@ compute region as a routing assumption, draws one dashed line to it, and
 reports water only there; the routing is drawn as a flow field — one faint
 animated dotted line per routed country, marching toward its compute
 region, the movement saying "this sheet is running" while carrying no data;
-the map shows one open world, never wrapped copies of it; the
-infrastructure circles are sized by the model's own attributed electricity
-and say so ("attribution, not a measurement"); the methodology page says
-"every number derives from one pack, here is the chain".
+the map shows one open world (~10% wider
+than the fitted globe, the whole world always in frame), never wrapped
+copies of it; the infrastructure circles are sized by the model's own
+attributed electricity and say so ("attribution, not a measurement"); the
+OpenStreetMap inventory of data-center locations appears as small ink
+dots, one per known facility, labeled where it renders as a general
+inventory (not AI-specific, no consumption data); the methodology page
+says "every number derives from one pack, here is the chain".
 
 FIRST VIEWPORT: full-bleed map sheet. Top bar: wordmark "Datacenter Map",
 links Map / Methodology. Left marginalia column: title plate ("AI user share",

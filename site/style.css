@@ -3,7 +3,7 @@
  * axes: light/mono/cool · posture: committed · contrast: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a map observatory could be any map tool; the hatched shoals and ink marginalia plates are kept unmistakable */
 /* Hallmark · waive 64 · Wayfind names mono as its material and every figure on the sheet is a measurement · the board's face sets the whole page */
-/* Hallmark · waive 49b · the source link sits in a table cell on a 320px viewport and must wrap there · a cell wraps before it overflows */
+/* Hallmark · waive 49b · the source link sits in a table cell on a 320px viewport and must wrap there · a cell wraps before it overflows · RESOLVED in v4: the 45rem table-stacking rule removed the wrap; kept as a record */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -128,7 +128,7 @@
 /* ---- small screens: panels collapse by priority under the sheet ---- */
 @media (max-width: 60rem) {
   .sheet { height: auto; min-height: 0; display: flex; flex-direction: column; }
-  .sheet .map { position: relative; height: 52vh; min-height: 280px; }
+  .sheet .map { position: relative; height: 50vh; min-height: 270px; }
   .marg-left { position: static; margin: var(--space-xs) var(--space-md) 0; }
   .plate--legend, .counters, .plate--rev { position: static; max-width: none; width: auto; margin: var(--space-xs) var(--space-md) 0; }
   .plate--country { position: static; transform: none; margin: var(--space-xs) var(--space-md) 0; width: auto; max-width: none; }
@@ -137,7 +137,7 @@
   .sounding-row { margin-top: 0; }
   .lens-toggle { margin-top: var(--space-3xs); }
   .counters { flex-direction: row; flex-wrap: wrap; gap: var(--space-3xs); }
-  .counters .c { flex: 1 1 150px; min-width: 130px; border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-2xs) var(--space-sm); }
+  .counters .c { flex: 1 1 150px; min-width: 130px; border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-3xs) var(--space-sm); }
   .counters .c--today b { font-size: var(--text-md); }
   .counters .c:not(.c--today) b { font-size: var(--text-md); }
   .counters .c:not(.c--today) small { display: none; }
@@ -154,6 +154,13 @@
 .doc th { text-align: left; border-bottom: var(--rule-bar) solid var(--color-ink); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; font-weight: 800; }
 .doc td { border-bottom: var(--rule-hair) solid var(--color-rule); padding: var(--space-xs) var(--space-sm) var(--space-xs) 0; vertical-align: top; }
 .doc a:active { color: var(--color-accent); }
+@media (max-width: 45rem) {
+  /* tables stack on the phone: a wide 3-column grid runs past the screen */
+  .doc table, .doc tbody, .doc tr, .doc td, .doc th { display: block; width: auto; }
+  .doc tr { padding: var(--space-xs) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .doc th { border-bottom: none; padding-bottom: 0; }
+  .doc td { border-bottom: none; padding: var(--space-3xs) 0 0; }
+}
 .formula { border: var(--rule-bar) solid var(--color-ink); background: var(--color-paper-3); padding: var(--space-sm) var(--space-md); margin: var(--space-sm) 0; font-size: var(--text-sm); overflow-x: auto; white-space: pre; }
 .formula code { font-family: var(--font-body); }
 .doc .back { display: inline-block; margin-top: var(--space-xl); }
