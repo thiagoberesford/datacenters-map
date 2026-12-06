@@ -224,6 +224,35 @@ function startEngine() {
   setInterval(engineTick, 250); // recompute from the clock, never accumulate
 }
 
+/* ---- the flow field: marching dashes toward the compute regions.
+ * The classic dash-cycle animation; the line direction (country -> region)
+ * sets the marching direction, so the dots always travel where the requests
+ * go. Presentation only: the engine's numbers never move. ---- */
+const DASH_SEQ = [
+  [0, 4, 3], [0.5, 4, 2.5], [1, 4, 2], [1.5, 4, 1.5], [2, 4, 1],
+  [2.5, 4, 0.5], [3, 4, 0],
+  [0, 0.5, 3, 3.5], [0, 1, 3, 3], [0, 1.5, 3, 2.5], [0, 2, 3, 2],
+  [0, 2.5, 3, 1.5], [0, 3, 3, 1], [0, 3.5, 3, 0.5],
+];
+
+function startFlowAnimation(map) {
+  let rafId = null;
+  let lastStep = -1;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const frame = (ts) => {
+    const step = Math.floor(ts / 50) % DASH_SEQ.length;
+    if (step !== lastStep && map.getLayer("flows-line")) {
+      lastStep = step;
+      map.setPaintProperty("flows-line", "line-dasharray", DASH_SEQ[step]);
+    }
+    rafId = requestAnimationFrame(frame);
+  };
+  const start = () => { if (rafId === null) rafId = requestAnimationFrame(frame); };
+  const stop = () => { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } };
+  if (reduced.matches) stop(); else start();
+  reduced.addEventListener("change", (e) => { e.matches ? stop() : start(); });
+}
+
 /* ---- the sounding: the parameters the visitor owns ---- */
 function applySounding() {
   MIX = mixProfile(mixT);
@@ -528,12 +557,24 @@ async function loadMap() {
   const map = new maplibregl.Map({
     container: "map",
     style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": PAPER } }] },
-    center: [12, 24],
-    zoom: 1.1,
+    // one open world, never tiled copies of it (owner direction)
+    renderWorldCopies: false,
+    center: [0, 22],
+    zoom: 1,
     attributionControl: { compact: true },
   });
   map.getCanvas().tabIndex = 0;
   mapRef = map;
+
+  // fit the single world once, with the Atlantic as the spine like a printed
+  // sheet; the floor zoom keeps the frame always holding the whole world
+  map.on("load", () => {
+    map.fitBounds([[-180, -78], [180, 78]], { padding: { top: 16, bottom: 40, left: 16, right: 16 }, duration: 0 });
+    map.setMinZoom(map.getZoom());
+    // constrain panning after the fit: set at construction this combination
+    // (renderWorldCopies:false + full-world bounds) breaks MapLibre's matrices
+    map.setMaxBounds([[-175, -82], [175, 82]]);
+  });
 
   map.on("load", () => {
     const hatchImg = new Image();
@@ -562,8 +603,9 @@ async function loadMap() {
         paint: { "line-color": INK, "line-width": 0.6, "line-opacity": 0.85 },
       });
 
-      // the routing matrix made a user->region link drawable: one dashed
-      // line for the selected country, never all 145 at once
+      // the routing matrix made a user->region link drawable: every routed
+      // country flows to its compute region as one faint dotted line, and
+      // the selected country's link is highlighted on top of it
       map.addSource("route", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
       map.addLayer({
         id: "route-line",
@@ -571,6 +613,31 @@ async function loadMap() {
         source: "route",
         paint: { "line-color": INK, "line-width": 1.4, "line-dasharray": [3, 2], "line-opacity": 0.75 },
       });
+
+      // the flow field: the routing matrix drawn for all routed countries at
+      // once, thin and quiet. The marching dots say "this sheet is running";
+      // the movement is presentation only, no data changes hands.
+      const flows = {
+        type: "FeatureCollection",
+        features: activeCountries
+          .filter((c) => c.region && labelPoints[c.iso])
+          .map((c) => ({
+            type: "Feature",
+            properties: { id: c.iso },
+            geometry: {
+              type: "LineString",
+              coordinates: [labelPoints[c.iso], [c.region.lon, c.region.lat]],
+            },
+          })),
+      };
+      map.addSource("flows", { type: "geojson", data: flows });
+      map.addLayer({
+        id: "flows-line",
+        type: "line",
+        source: "flows",
+        paint: { "line-color": INK, "line-width": 0.9, "line-opacity": 0.2, "line-dasharray": [0, 4, 3] },
+      }, "route-line");
+      startFlowAnimation(map);
 
       // infrastructure overlay: circles sized by the model's attributed
       // electricity, ink-stroked, above the countries

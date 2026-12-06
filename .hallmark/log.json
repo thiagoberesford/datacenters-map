@@ -64,5 +64,27 @@
     "scope": "app",
     "date": "2026-12-06",
     "mode": "extend"
+  },
+  {
+    "shape": "app screen",
+    "theme": "Wayfind (deal 1/3)",
+    "axes": "light/mono/cool-petroleum",
+    "nav": "top bar, a wordmark and two links",
+    "signature": "the hydrographic sheet, adoption as depth zones with hatched shoals",
+    "imagery": "none: the map is the picture",
+    "photos": 0,
+    "sections": [
+      "sheet: one open world (Atlantic spine, no wrapped copies), flow field of animated dotted lines toward compute regions",
+      "marginalia: title + sounding column, ramp legend naming hatches, circles and dotted lines, three today plates with envelopes, country panel, revision note",
+      "methodology page: Read mode"
+    ],
+    "waived": [
+      "64",
+      "49b"
+    ],
+    "prompt": "v3 owner directions: one open world like a printed sheet; live flow field (marching dots country->region, presentation only, reduced-motion frozen); same world, English",
+    "scope": "app",
+    "date": "2026-12-06",
+    "mode": "extend"
   }
 ]

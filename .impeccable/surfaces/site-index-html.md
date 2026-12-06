@@ -48,10 +48,13 @@ the lens toggle says "two legitimate lenses, never mixed silently" and the
 compute lens is always named next to every carbon figure; the country panel
 reads one country in full with its honest state and, when routed, names the
 compute region as a routing assumption, draws one dashed line to it, and
-reports water only there; the infrastructure circles are sized by the
-model's own attributed electricity and say so ("attribution, not a
-measurement"); the methodology page says "every number derives from one
-pack, here is the chain".
+reports water only there; the routing is drawn as a flow field — one faint
+animated dotted line per routed country, marching toward its compute
+region, the movement saying "this sheet is running" while carrying no data;
+the map shows one open world, never wrapped copies of it; the
+infrastructure circles are sized by the model's own attributed electricity
+and say so ("attribution, not a measurement"); the methodology page says
+"every number derives from one pack, here is the chain".
 
 FIRST VIEWPORT: full-bleed map sheet. Top bar: wordmark "Datacenter Map",
 links Map / Methodology. Left marginalia column: title plate ("AI user share",
