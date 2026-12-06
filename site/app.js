@@ -30,6 +30,7 @@ const RAMP = [
 ];
 const NEEDS_REVIEW_FILL = "#dce2e7"; // --color-paper-2: unpainted but findable
 const INK = "#070f12";               // --color-ink
+const INK2 = "#242d30";              // --color-ink-2 (city labels)
 const PAPER = "#edf1f4";             // --color-paper
 const INFRA_FILL = "#77b6c8";        // --ramp-3
 const REASON_COPY = {
@@ -556,7 +557,7 @@ async function loadMap() {
 
   const map = new maplibregl.Map({
     container: "map",
-    style: { version: 8, sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": PAPER } }] },
+    style: { version: 8, glyphs: "./glyphs/{fontstack}/{range}.pbf", sources: {}, layers: [{ id: "bg", type: "background", paint: { "background-color": PAPER } }] },
     // one open world, never tiled copies of it (owner direction)
     renderWorldCopies: false,
     center: [0, 22],
@@ -574,7 +575,9 @@ async function loadMap() {
     map.fitBounds([[-180, -78], [180, 78]], { padding: { top: 16, bottom: 40, left: 16, right: 16 }, duration: 0 });
     const z = map.getZoom() - Math.log2(1.1); // 10% wider frame
     map.jumpTo({ zoom: z });
-    map.setMinZoom(z);
+    // the visitor may zoom OUT from the resting frame (owner direction): the
+    // floor sits two stops below it, never at it
+    map.setMinZoom(z - 2);
     // 179.9, not 180: bounds spanning exactly the world width break
     // MapLibre's matrices under renderWorldCopies:false (null-0 TypeError)
     map.setMaxBounds([[-179.9, -82], [179.9, 82]]);
@@ -606,6 +609,60 @@ async function loadMap() {
         source: "countries",
         paint: { "line-color": INK, "line-width": 0.6, "line-opacity": 0.85 },
       });
+
+      // the reader leans in: states/provinces (admin-1) surface at close zoom
+      // as the faintest ink rules, quieter than country outlines. Natural
+      // Earth 10m admin-1 (simplified at build; the 50m mirror file is
+      // incomplete, see pipeline/sources/fetch_boundaries.py), static base
+      // geography; absence (fetch fail) is honest.
+      map.addSource("admin1", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addLayer({
+        id: "admin1-borders",
+        type: "line",
+        source: "admin1",
+        minzoom: 3.2,
+        paint: { "line-color": INK, "line-width": 0.6, "line-opacity": 0.22 },
+      });
+      fetchJsonRetry("assets/geo/admin1.pack.geojson")
+        .then((a) => map.getSource("admin1").setData(a))
+        .catch(() => { /* no divisions, no fabrication */ });
+
+      // populated places (Natural Earth 10m): a small ink dot and, closer in,
+      // a label in the sheet's one face (Chivo Mono, self-hosted glyphs, OFL).
+      // Dots grow with zoom; labels queue by population so the biggest cities
+      // win collision priority. Base geography again: no claims, no legend.
+      // (No beforeId: the flow field, route, dc dots and infra circles are
+      // added later in this handler and stay above the base geography.)
+      map.addSource("cities", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addLayer({
+        id: "city-dots",
+        type: "circle",
+        source: "cities",
+        minzoom: 3.2,
+        paint: {
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 3.2, 1.2, 6, 3],
+          "circle-color": INK,
+          "circle-opacity": 0.6,
+        },
+      });
+      map.addLayer({
+        id: "city-labels",
+        type: "symbol",
+        source: "cities",
+        minzoom: 3.8,
+        layout: {
+          "text-field": ["get", "name"],
+          "text-font": ["Chivo Mono"],
+          "text-size": ["interpolate", ["linear"], ["zoom"], 3.8, 9, 6, 12],
+          "text-anchor": "left",
+          "text-offset": [0.5, 0],
+          "symbol-sort-key": ["-", ["get", "pop"]],
+        },
+        paint: { "text-color": INK2, "text-halo-color": PAPER, "text-halo-width": 1.2 },
+      });
+      fetchJsonRetry("assets/geo/cities.pack.geojson")
+        .then((c) => map.getSource("cities").setData(c))
+        .catch(() => { /* no cities, no fabrication */ });
 
       // the routing matrix made a user->region link drawable: every routed
       // country flows to its compute region as one faint dotted line, and
@@ -713,8 +770,30 @@ function tipHtml(p) {
 }
 
 function dcTipHtml(p) {
+  // published PUE/WUE ride with the operator (operators.py): company-reported
+  // fleet averages from sustainability reports, never this facility's
+  // measurement; operators without publications show nothing here
+  let pub = "";
+  if (p.operador) {
+    pub = `<p>operator: <b>${p.operador}</b></p>`;
+    const lines = [];
+    if (p.op_pue != null) {
+      let l = `published PUE: <b>${p.op_pue.toFixed(2)}</b>`;
+      if (p.op_pue_ano) l += ` (${p.op_pue_ano})`;
+      lines.push(l);
+    }
+    if (p.op_wue != null) {
+      let l = `published WUE: <b>${p.op_wue} L/kWh</b>`;
+      if (p.op_wue_ano) l += ` (${p.op_wue_ano})`;
+      lines.push(l);
+    }
+    if (lines.length) {
+      pub += `<p>${lines.join(" &middot; ")}</p>` +
+        `<p class="tip-note">company-reported ${p.op_tipo} (${p.op_fonte}), not this facility's measurement</p>`;
+    }
+  }
   return `<h3>${p.nome}</h3>` +
-    `<p>data center</p>` +
+    `<p>data center</p>` + pub +
     `<p class="tip-note">OpenStreetMap inventory: general facilities, not AI-specific, no consumption data</p>`;
 }
 

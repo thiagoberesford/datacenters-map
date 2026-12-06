@@ -58,6 +58,8 @@ def main():
         ("data/daily.json", "data/daily.json"),
         ("assets/geo/countries.pack.geojson", "assets/geo/countries.pack.geojson"),
         ("assets/geo/dcs.pack.geojson", "assets/geo/dcs.pack.geojson"),
+        ("assets/geo/admin1.pack.geojson", "assets/geo/admin1.pack.geojson"),
+        ("assets/geo/cities.pack.geojson", "assets/geo/cities.pack.geojson"),
     ]:
         s = os.path.join(ROOT, src)
         if os.path.exists(s):

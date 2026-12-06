@@ -57,7 +57,16 @@ copies of it; the infrastructure circles are sized by the model's own
 attributed electricity and say so ("attribution, not a measurement"); the
 OpenStreetMap inventory of data-center locations appears as small ink
 dots, one per known facility, labeled where it renders as a general
-inventory (not AI-specific, no consumption data); the methodology page
+inventory (not AI-specific, no consumption data); hovering a dot names the
+operator when OSM carries one and shows the PUE and WUE that operator
+publishes, always labelled company-reported fleet average (or design value),
+never this facility's measurement, and nothing when the operator publishes
+nothing; leaning in, states/provinces surface as the faintest ink rules
+(Natural Earth admin-1, close zoom only) and populated places as small ink
+dots with labels in the sheet's one face, Chivo Mono, self-hosted as glyphs
+under its OFL license, queued by population so the biggest cities win;
+the resting frame can be zoomed out of (the floor sits two stops below it),
+the whole world never snapping shut on the visitor; the methodology page
 says "every number derives from one pack, here is the chain".
 
 FIRST VIEWPORT: full-bleed map sheet. Top bar: wordmark "Datacenter Map",
@@ -76,8 +85,11 @@ CO2e/day in the active lens and water/day at compute at the current
 sounding, declared-extremes line, today counters since 00:00 local, grid
 factor footnote) and draws one dashed ink line from the country to its
 compute region; circles carry local grid, water and model-attributed
-electricity in the same tooltip grammar. needsReview countries unpainted
-with an explanatory tooltip.
+electricity in the same tooltip grammar; dc dots carry operator plus
+published PUE/WUE with the company-average caveat when present; needsReview
+countries unpainted with an explanatory tooltip. Zooming in past ~3.2
+surfaces state/province borders and city dots (labels past ~3.8); zooming
+out is always possible (the floor sits two stops below the resting frame).
 
 FORM: Hydrographic Chart, position 1 of the grounded list (hydrographic
 chart, transit wayfinding board, statistical yearbook plate, climate-atlas

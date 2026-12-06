@@ -24,6 +24,7 @@ from datetime import datetime, timezone
 import ecologits
 import engine
 import infra_regions
+import operators as operators_mod
 import routing
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -44,6 +45,15 @@ def load_csv(path, encoding="cp1252"):
 def load_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+
+def load_json_maybe_gz(path):
+    """Le .geojson ou .geojson.gz (o raw admin-1 e vendado comprimido)."""
+    if path.endswith(".gz"):
+        import gzip
+        with gzip.open(path, "rt", encoding="utf-8") as f:
+            return json.load(f)
+    return load_json(path)
 
 
 def latest_wb(rows):
@@ -215,6 +225,114 @@ def main():
     with open(dcs_path, "w", encoding="utf-8") as f:
         json.dump(dcs_geo, f, ensure_ascii=False)
 
+    # --- Limites admin-1 e cidades (Natural Earth, dominio publico) ---
+    build_boundary_packs()
+
+
+def _rdp(points, eps):
+    """Douglas-Peucker iterativo (sem recursao profunda)."""
+    if len(points) < 3:
+        return points
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    while stack:
+        i, j = stack.pop()
+        if j <= i + 1:
+            continue
+        ax, ay = points[i]
+        bx, by = points[j]
+        dx, dy = bx - ax, by - ay
+        norm = (dx * dx + dy * dy) or 1.0
+        best, bi = -1.0, -1
+        for k in range(i + 1, j):
+            px, py = points[k]
+            t = ((px - ax) * dx + (py - ay) * dy) / norm
+            # projecao no segmento; distancia perpendicular
+            qx, qy = ax + t * dx, ay + t * dy
+            d = (px - qx) ** 2 + (py - qy) ** 2
+            if d > best:
+                best, bi = d, k
+        if best > eps * eps:
+            keep[bi] = True
+            stack.append((i, bi))
+            stack.append((bi, j))
+    return [p for p, k in zip(points, keep) if k]
+
+
+def _simplify_ring(ring, eps):
+    """Um anel simplificado: DP + arredondamento a 3 decimais (~111m)."""
+    pts = [(round(x, 3), round(y, 3)) for x, y in ring]
+    pts = _rdp(pts, eps)
+    # anel fechado minimo de 4 pontos (triangulo + fecho)
+    if len(pts) < 4:
+        return None
+    if pts[0] != pts[-1]:
+        pts.append(pts[0])
+    return pts
+
+
+def _simplify_geom(geom, eps):
+    """Polygon/MultiPolygon simplificados; anel sem pontos suficientes cai fora
+    (ausencia honesta de detalhe abaixo da escala, nunca geometria quebrada)."""
+    def poly(p):
+        rings = [_simplify_ring(r, eps) for r in p]
+        rings = [r for r in rings if r]
+        return rings if rings else None
+
+    if geom["type"] == "Polygon":
+        rings = poly(geom["coordinates"])
+        return {"type": "Polygon", "coordinates": rings} if rings else None
+    if geom["type"] == "MultiPolygon":
+        out = []
+        for p in geom["coordinates"]:
+            rings = poly(p)
+            if rings:
+                out.append(rings)
+        return {"type": "MultiPolygon", "coordinates": out} if out else None
+    return geom
+
+
+def build_boundary_packs():
+    """Versoes empacotadas: admin-1 1:10m simplificado (linhas de estado/
+    provincia, eps 0.05 graus ~5km: invisivel nos zooms onde a camada vive)
+    e populated places 1:10m (nome + populacao), propriedades aparadas."""
+    admin_raw = os.path.join(ROOT, "data", "raw", "ne_10m_admin_1.geojson.gz")
+    cities_raw = os.path.join(ROOT, "data", "raw", "ne_10m_populated_places.geojson")
+
+    if os.path.exists(admin_raw):
+        src = load_json_maybe_gz(admin_raw)
+        feats = []
+        for f in src["features"]:
+            g = _simplify_geom(f["geometry"], 0.05)
+            if g is None:
+                continue
+            feats.append({
+                "type": "Feature",
+                "properties": {"name": f["properties"].get("name")},
+                "geometry": g,
+            })
+        out = {"type": "FeatureCollection", "features": feats}
+        with open(os.path.join(ROOT, "assets", "geo", "admin1.pack.geojson"), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False)
+
+    if os.path.exists(cities_raw):
+        src = load_json(cities_raw)
+        feats = []
+        for f in src["features"]:
+            pop = f["properties"].get("pop_max") or 0
+            coords = f["geometry"]["coordinates"]
+            if not coords or pop <= 0:
+                continue
+            feats.append({
+                "type": "Feature",
+                "properties": {"name": f["properties"].get("name"), "pop": pop},
+                "geometry": {"type": "Point", "coordinates": coords},
+            })
+        out = {"type": "FeatureCollection", "features": feats}
+        with open(os.path.join(ROOT, "assets", "geo", "cities.pack.geojson"), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False)
+
 
 def build_dcs_geojson(raw_path=None):
     """Pontos OSM (ODbL) a partir do raw aparado; se o raw nao existe, pack sem pontos
@@ -227,9 +345,18 @@ def build_dcs_geojson(raw_path=None):
         raw = json.load(f)
     feats = []
     for e in raw["elementos"]:
+        props = {"nome": e["nome"] or "data center", "id": e["id"]}
+        if e.get("operador"):
+            props["operador"] = e["operador"]
+            # PUE/WUE: media de frota divulgada pelo operador (relatorio de
+            # sustentabilidade), NUNCA a medicao desta instalacao; operadores
+            # sem publicacao ficam sem as chaves (ausencia honesta).
+            pub = operators_mod.published_props(e["operador"])
+            if pub:
+                props.update(pub)
         feats.append({
             "type": "Feature",
-            "properties": {"nome": e["nome"] or "data center", "id": e["id"]},
+            "properties": props,
             "geometry": {"type": "Point", "coordinates": [e["lon"], e["lat"]]},
         })
     return {"type": "FeatureCollection", "features": feats}
@@ -250,6 +377,9 @@ def build_dcs_geojson(raw_path=None):
                 "roteamento": "pipeline/routing.py: suposicoes documentadas (overrides + continente/subregiao NE), regioes do overlay publico",
                 "infraestrutura": "pipeline/infra_regions.py: EcoLogits electricity_mixes (CC BY-SA) + inventario DataCenterMap (localizacao, sem consumo)",
                 "inventario_dc": "OpenStreetMap (ODbL, (c) OpenStreetMap contributors) via Overpass; tags telecom=building=data_center; inventario geral, nao especifico de IA, sem consumo",
+                "pue_wue_operadores": "pipeline/operators.py: medias de frota divulgadas pelos operadores em relatorios de sustentabilidade (AWS, Equinix, Digital Realty, Microsoft, Google, Meta, NTT, QTS, CyrusOne, Flexential, Vantage, STACK, Switch, CoreSite, Iron Mountain, atNorth, OVHcloud); valor divulgado pela empresa, nunca a medicao desta instalacao",
+                "divisoes_admin": "Natural Earth 1:50m admin-1 states/provinces (dominio publico)",
+                "cidades": "Natural Earth 10m populated places (dominio publico)",
             },
             "parametros": {
                 "requests_por_utilizador_dia_base": REQUESTS_BASE,
@@ -265,6 +395,7 @@ def build_dcs_geojson(raw_path=None):
                 "Fuso unico representativo ponderado pela populacao em paises multi-fuso",
                 "Curvas diurnas assumidas, nao medidas",
                 "Fatores de emissao anuais; variacao horaria real da rede nao representada",
+                "PUE/WUE por operador sao medias de frota divulgadas pela empresa, nao medicoes da instalacao; operadores sem publicacao ficam sem valor",
             ],
         },
         "perfis": perfis,

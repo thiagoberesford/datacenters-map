@@ -14,6 +14,10 @@ de redistribuicao (ex.: Electricity Maps) e usada ou publicada.
 | (nao vendored) | IANA tzdata `zone.tab` (/usr/share/zoneinfo) | Dominio publico | 5: fusos locais |
 | (constantes em codigo) | EcoLogits methodology/llm_inference: ML.ENERGY (GPU energia/latencia), BoaviztAPI (servidor p5.48xlarge), ADEME Lees-Perasso et al. 2026 (GPU embodied) | CC BY-SA 4.0 | 3: perfis leve/padrao/pesado |
 
+| `ne_10m_admin_1.geojson.gz` | Natural Earth 1:10m admin-1 states/provinces (espelho geojson nvkelso/natural-earth-vector; o 1:50m do espelho esta INCOMPLETO: 294 features, 9 paises), vendado em gzip, simplificado no build (eps 0.05) | Dominio publico (CC0) | geografia de base: estados/provincias (zoom >= 3.2) |
+| `ne_10m_populated_places.geojson` | Natural Earth 1:10m populated places (simple), 7.332 lugares com populacao | Dominio publico (CC0) | geografia de base: pontos e rotulos de cidades (zoom >= 3.2/3.8) |
+| `fonts/ChivoMono.ttf`, `fonts/OFL.txt` | Chivo Mono (google/fonts, variavel) - gera os glyphs PBF do mapa | OFL 1.1 | rotulos das cidades (face unica da folha) |
+
 ## Overrides manuais (pipeline/manual_overrides.csv)
 
 - **TWN**: Taiwan nao existe no World Bank. Populacao 15-64 e PIB pc PPP de

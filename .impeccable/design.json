@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T12:51:01Z",
+  "generatedAt": "2026-12-06T14:10:00Z",
   "seededFrom": {
     "world": "static-world-choropleth-map-348e·32665cfd·2026-12-05·r0",
     "theme": "Wayfind",
@@ -15,138 +15,347 @@
         "displayName": "Chart Paper",
         "canonical": "oklch(95.5% 0.006 250)",
         "srgb": "#edf1f4",
-        "tonalRamp": ["oklch(15% 0.003 250)", "oklch(26% 0.005 250)", "oklch(37% 0.006 250)", "oklch(48% 0.006 250)", "oklch(60% 0.006 250)", "oklch(72% 0.005 250)", "oklch(84% 0.004 250)", "oklch(95% 0.002 250)"]
+        "tonalRamp": [
+          "oklch(15% 0.003 250)",
+          "oklch(26% 0.005 250)",
+          "oklch(37% 0.006 250)",
+          "oklch(48% 0.006 250)",
+          "oklch(60% 0.006 250)",
+          "oklch(72% 0.005 250)",
+          "oklch(84% 0.004 250)",
+          "oklch(95% 0.002 250)"
+        ]
       },
       "chart-paper-deep": {
         "role": "neutral",
         "displayName": "Deep Paper",
         "canonical": "oklch(91% 0.009 250)",
         "srgb": "#dce2e7",
-        "tonalRamp": ["oklch(15% 0.004 250)", "oklch(26% 0.007 250)", "oklch(37% 0.009 250)", "oklch(48% 0.009 250)", "oklch(60% 0.009 250)", "oklch(72% 0.008 250)", "oklch(84% 0.005 250)", "oklch(95% 0.003 250)"]
+        "tonalRamp": [
+          "oklch(15% 0.004 250)",
+          "oklch(26% 0.007 250)",
+          "oklch(37% 0.009 250)",
+          "oklch(48% 0.009 250)",
+          "oklch(60% 0.009 250)",
+          "oklch(72% 0.008 250)",
+          "oklch(84% 0.005 250)",
+          "oklch(95% 0.003 250)"
+        ]
       },
       "plate-paper": {
         "role": "neutral",
         "displayName": "Plate Paper",
         "canonical": "oklch(99.5% 0.005 250)",
-        "tonalRamp": ["oklch(15% 0.003 250)", "oklch(26% 0.004 250)", "oklch(37% 0.005 250)", "oklch(48% 0.005 250)", "oklch(60% 0.005 250)", "oklch(72% 0.005 250)", "oklch(84% 0.003 250)", "oklch(95% 0.002 250)"]
+        "tonalRamp": [
+          "oklch(15% 0.003 250)",
+          "oklch(26% 0.004 250)",
+          "oklch(37% 0.005 250)",
+          "oklch(48% 0.005 250)",
+          "oklch(60% 0.005 250)",
+          "oklch(72% 0.005 250)",
+          "oklch(84% 0.003 250)",
+          "oklch(95% 0.002 250)"
+        ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Blue-Black Ink",
         "canonical": "oklch(16% 0.014 225)",
         "srgb": "#070f12",
-        "tonalRamp": ["oklch(15% 0.007 225)", "oklch(26% 0.011 225)", "oklch(37% 0.014 225)", "oklch(48% 0.014 225)", "oklch(60% 0.014 225)", "oklch(72% 0.013 225)", "oklch(84% 0.008 225)", "oklch(95% 0.005 225)"]
+        "tonalRamp": [
+          "oklch(15% 0.007 225)",
+          "oklch(26% 0.011 225)",
+          "oklch(37% 0.014 225)",
+          "oklch(48% 0.014 225)",
+          "oklch(60% 0.014 225)",
+          "oklch(72% 0.013 225)",
+          "oklch(84% 0.008 225)",
+          "oklch(95% 0.005 225)"
+        ]
       },
       "ink-secondary": {
         "role": "neutral",
         "displayName": "Ink Secondary",
         "canonical": "oklch(29% 0.014 225)",
-        "tonalRamp": ["oklch(15% 0.007 225)", "oklch(26% 0.011 225)", "oklch(37% 0.014 225)", "oklch(48% 0.014 225)", "oklch(60% 0.014 225)", "oklch(72% 0.013 225)", "oklch(84% 0.008 225)", "oklch(95% 0.005 225)"]
+        "tonalRamp": [
+          "oklch(15% 0.007 225)",
+          "oklch(26% 0.011 225)",
+          "oklch(37% 0.014 225)",
+          "oklch(48% 0.014 225)",
+          "oklch(60% 0.014 225)",
+          "oklch(72% 0.013 225)",
+          "oklch(84% 0.008 225)",
+          "oklch(95% 0.005 225)"
+        ]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Ink Muted",
         "canonical": "oklch(47% 0.016 225)",
-        "tonalRamp": ["oklch(15% 0.008 225)", "oklch(26% 0.013 225)", "oklch(37% 0.016 225)", "oklch(48% 0.016 225)", "oklch(60% 0.016 225)", "oklch(72% 0.014 225)", "oklch(84% 0.010 225)", "oklch(95% 0.006 225)"]
+        "tonalRamp": [
+          "oklch(15% 0.008 225)",
+          "oklch(26% 0.013 225)",
+          "oklch(37% 0.016 225)",
+          "oklch(48% 0.016 225)",
+          "oklch(60% 0.016 225)",
+          "oklch(72% 0.014 225)",
+          "oklch(84% 0.010 225)",
+          "oklch(95% 0.006 225)"
+        ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline Rule",
         "canonical": "oklch(80% 0.011 250)",
-        "tonalRamp": ["oklch(15% 0.005 250)", "oklch(26% 0.009 250)", "oklch(37% 0.011 250)", "oklch(48% 0.011 250)", "oklch(60% 0.011 250)", "oklch(72% 0.010 250)", "oklch(84% 0.007 250)", "oklch(95% 0.004 250)"]
+        "tonalRamp": [
+          "oklch(15% 0.005 250)",
+          "oklch(26% 0.009 250)",
+          "oklch(37% 0.011 250)",
+          "oklch(48% 0.011 250)",
+          "oklch(60% 0.011 250)",
+          "oklch(72% 0.010 250)",
+          "oklch(84% 0.007 250)",
+          "oklch(95% 0.004 250)"
+        ]
       },
       "ink-rule": {
         "role": "neutral",
         "displayName": "Ink Rule",
         "canonical": "oklch(34% 0.014 225)",
-        "tonalRamp": ["oklch(15% 0.007 225)", "oklch(26% 0.011 225)", "oklch(37% 0.014 225)", "oklch(48% 0.014 225)", "oklch(60% 0.014 225)", "oklch(72% 0.013 225)", "oklch(84% 0.008 225)", "oklch(95% 0.005 225)"]
+        "tonalRamp": [
+          "oklch(15% 0.007 225)",
+          "oklch(26% 0.011 225)",
+          "oklch(37% 0.014 225)",
+          "oklch(48% 0.014 225)",
+          "oklch(60% 0.014 225)",
+          "oklch(72% 0.013 225)",
+          "oklch(84% 0.008 225)",
+          "oklch(95% 0.005 225)"
+        ]
       },
       "petroleum-blue": {
         "role": "primary",
         "displayName": "Petroleum Blue",
         "canonical": "oklch(46% 0.09 218)",
         "srgb": "#006379",
-        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+        "tonalRamp": [
+          "oklch(20% 0.060 220)",
+          "oklch(33% 0.080 220)",
+          "oklch(46% 0.090 218)",
+          "oklch(60% 0.080 218)",
+          "oklch(74% 0.070 218)",
+          "oklch(85% 0.050 218)",
+          "oklch(93% 0.020 218)",
+          "oklch(97% 0.010 218)"
+        ]
       },
       "light-teal": {
         "role": "secondary",
         "displayName": "Light Teal",
         "canonical": "oklch(80% 0.09 195)",
-        "tonalRamp": ["oklch(15% 0.045 195)", "oklch(26% 0.072 195)", "oklch(37% 0.090 195)", "oklch(48% 0.090 195)", "oklch(60% 0.090 195)", "oklch(72% 0.081 195)", "oklch(84% 0.054 195)", "oklch(95% 0.032 195)"]
+        "tonalRamp": [
+          "oklch(15% 0.045 195)",
+          "oklch(26% 0.072 195)",
+          "oklch(37% 0.090 195)",
+          "oklch(48% 0.090 195)",
+          "oklch(60% 0.090 195)",
+          "oklch(72% 0.081 195)",
+          "oklch(84% 0.054 195)",
+          "oklch(95% 0.032 195)"
+        ]
       },
       "on-ink": {
         "role": "neutral",
         "displayName": "On-Ink",
         "canonical": "oklch(78% 0.01 240)",
-        "tonalRamp": ["oklch(15% 0.005 240)", "oklch(26% 0.008 240)", "oklch(37% 0.010 240)", "oklch(48% 0.010 240)", "oklch(60% 0.010 240)", "oklch(72% 0.009 240)", "oklch(84% 0.006 240)", "oklch(95% 0.003 240)"]
+        "tonalRamp": [
+          "oklch(15% 0.005 240)",
+          "oklch(26% 0.008 240)",
+          "oklch(37% 0.010 240)",
+          "oklch(48% 0.010 240)",
+          "oklch(60% 0.010 240)",
+          "oklch(72% 0.009 240)",
+          "oklch(84% 0.006 240)",
+          "oklch(95% 0.003 240)"
+        ]
       },
       "error-on-ink": {
         "role": "tertiary",
         "displayName": "Error-on-Ink",
         "canonical": "oklch(74% 0.17 27)",
-        "tonalRamp": ["oklch(15% 0.085 27)", "oklch(26% 0.136 27)", "oklch(37% 0.170 27)", "oklch(48% 0.170 27)", "oklch(60% 0.170 27)", "oklch(72% 0.153 27)", "oklch(84% 0.102 27)", "oklch(95% 0.059 27)"]
+        "tonalRamp": [
+          "oklch(15% 0.085 27)",
+          "oklch(26% 0.136 27)",
+          "oklch(37% 0.170 27)",
+          "oklch(48% 0.170 27)",
+          "oklch(60% 0.170 27)",
+          "oklch(72% 0.153 27)",
+          "oklch(84% 0.102 27)",
+          "oklch(95% 0.059 27)"
+        ]
       },
       "depth-1": {
         "role": "primary",
         "displayName": "Depth 1 — Under 10%",
         "canonical": "oklch(93% 0.02 218)",
         "srgb": "#daebf1",
-        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+        "tonalRamp": [
+          "oklch(20% 0.060 220)",
+          "oklch(33% 0.080 220)",
+          "oklch(46% 0.090 218)",
+          "oklch(60% 0.080 218)",
+          "oklch(74% 0.070 218)",
+          "oklch(85% 0.050 218)",
+          "oklch(93% 0.020 218)",
+          "oklch(97% 0.010 218)"
+        ]
       },
       "depth-2": {
         "role": "primary",
         "displayName": "Depth 2 — 10 to 20%",
         "canonical": "oklch(85% 0.05 218)",
         "srgb": "#aad6e4",
-        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+        "tonalRamp": [
+          "oklch(20% 0.060 220)",
+          "oklch(33% 0.080 220)",
+          "oklch(46% 0.090 218)",
+          "oklch(60% 0.080 218)",
+          "oklch(74% 0.070 218)",
+          "oklch(85% 0.050 218)",
+          "oklch(93% 0.020 218)",
+          "oklch(97% 0.010 218)"
+        ]
       },
       "depth-3": {
         "role": "primary",
         "displayName": "Depth 3 — 20 to 30% (also the infrastructure-circle fill, at 0.5 opacity)",
         "canonical": "oklch(74% 0.07 218)",
         "srgb": "#77b6c8",
-        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+        "tonalRamp": [
+          "oklch(20% 0.060 220)",
+          "oklch(33% 0.080 220)",
+          "oklch(46% 0.090 218)",
+          "oklch(60% 0.080 218)",
+          "oklch(74% 0.070 218)",
+          "oklch(85% 0.050 218)",
+          "oklch(93% 0.020 218)",
+          "oklch(97% 0.010 218)"
+        ]
       },
       "depth-4": {
         "role": "primary",
         "displayName": "Depth 4 — 30 to 40%",
         "canonical": "oklch(60% 0.08 218)",
         "srgb": "#418ca0",
-        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+        "tonalRamp": [
+          "oklch(20% 0.060 220)",
+          "oklch(33% 0.080 220)",
+          "oklch(46% 0.090 218)",
+          "oklch(60% 0.080 218)",
+          "oklch(74% 0.070 218)",
+          "oklch(85% 0.050 218)",
+          "oklch(93% 0.020 218)",
+          "oklch(97% 0.010 218)"
+        ]
       },
       "depth-5": {
         "role": "primary",
         "displayName": "Depth 5 — 40 to 50% (= the accent)",
         "canonical": "oklch(46% 0.09 218)",
         "srgb": "#006379",
-        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+        "tonalRamp": [
+          "oklch(20% 0.060 220)",
+          "oklch(33% 0.080 220)",
+          "oklch(46% 0.090 218)",
+          "oklch(60% 0.080 218)",
+          "oklch(74% 0.070 218)",
+          "oklch(85% 0.050 218)",
+          "oklch(93% 0.020 218)",
+          "oklch(97% 0.010 218)"
+        ]
       },
       "depth-6": {
         "role": "primary",
         "displayName": "Depth 6 — 50% and Up",
         "canonical": "oklch(33% 0.08 220)",
         "srgb": "#003e51",
-        "tonalRamp": ["oklch(20% 0.060 220)", "oklch(33% 0.080 220)", "oklch(46% 0.090 218)", "oklch(60% 0.080 218)", "oklch(74% 0.070 218)", "oklch(85% 0.050 218)", "oklch(93% 0.020 218)", "oklch(97% 0.010 218)"]
+        "tonalRamp": [
+          "oklch(20% 0.060 220)",
+          "oklch(33% 0.080 220)",
+          "oklch(46% 0.090 218)",
+          "oklch(60% 0.080 218)",
+          "oklch(74% 0.070 218)",
+          "oklch(85% 0.050 218)",
+          "oklch(93% 0.020 218)",
+          "oklch(97% 0.010 218)"
+        ]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Document-page H1 only (methodology); the map page never rises this far." },
-      "headline": { "displayName": "Headline", "purpose": "Generic H2; steps to 1.44rem on the methodology page." },
-      "title": { "displayName": "Title", "purpose": "Marginalia plate headings, country-panel name, tooltip country names, top-bar wordmark size." },
-      "body": { "displayName": "Body", "purpose": "Default prose; methodology body runs 0.875rem at a 68ch ceiling." },
-      "label": { "displayName": "Label", "purpose": "The sheet's working small print: legend rows, captions, counters, envelopes, panel dt labels, the routing line, footnotes, revision note." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Document-page H1 only (methodology); the map page never rises this far."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Generic H2; steps to 1.44rem on the methodology page."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Marginalia plate headings, country-panel name, tooltip country names, top-bar wordmark size."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default prose; methodology body runs 0.875rem at a 68ch ceiling."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The sheet's working small print: legend rows, captions, counters, envelopes, panel dt labels, the routing line, footnotes, revision note."
+      }
     },
     "motion": [
-      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Declared default easing in tokens.css; the resting sheet ships no CSS transitions — the MapLibre camera owns motion." },
-      { "name": "skeleton-pulse", "value": "pulse 1.2s steps(2) infinite", "purpose": "The only animation on the resting sheet: loading skeletons dip to 55% opacity; collapsed globally by prefers-reduced-motion in base.css." },
-      { "name": "engine-tick", "value": "recompute from the clock every 250ms", "purpose": "The real-time engine recomputes today counters, envelopes and circle sizes from the clock on every tick, never incrementally — idempotent, no drift; a measurement cadence, not a transition." },
-      { "name": "panel-reveal", "value": "scrollIntoView({ block: 'nearest', behavior: 'smooth' })", "purpose": "The opening country panel scrolls smoothly into view. Known drift: the JS behavior option bypasses the CSS prefers-reduced-motion collapse." },
-      { "name": "flow-march", "value": "line-dasharray cycle: 14 steps at 50ms rAF steps (classic MapLibre marching dash)", "purpose": "The flow field's dots march country -> region; presentation only, no data changes hands. Frozen to static dotted lines under prefers-reduced-motion (live matchMedia listener). Owner direction: the flow field supersedes the v2 one-route doctrine; its discipline is quietness (0.9px ink at 0.2 opacity), not absence." }
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Declared default easing in tokens.css; the resting sheet ships no CSS transitions — the MapLibre camera owns motion."
+      },
+      {
+        "name": "skeleton-pulse",
+        "value": "pulse 1.2s steps(2) infinite",
+        "purpose": "The only animation on the resting sheet: loading skeletons dip to 55% opacity; collapsed globally by prefers-reduced-motion in base.css."
+      },
+      {
+        "name": "engine-tick",
+        "value": "recompute from the clock every 250ms",
+        "purpose": "The real-time engine recomputes today counters, envelopes and circle sizes from the clock on every tick, never incrementally — idempotent, no drift; a measurement cadence, not a transition."
+      },
+      {
+        "name": "panel-reveal",
+        "value": "scrollIntoView({ block: 'nearest', behavior: 'smooth' })",
+        "purpose": "The opening country panel scrolls smoothly into view. Known drift: the JS behavior option bypasses the CSS prefers-reduced-motion collapse."
+      },
+      {
+        "name": "flow-march",
+        "value": "line-dasharray cycle: 14 steps at 50ms rAF steps (classic MapLibre marching dash)",
+        "purpose": "The flow field's dots march country -> region; presentation only, no data changes hands. Frozen to static dotted lines under prefers-reduced-motion (live matchMedia listener). Owner direction: the flow field supersedes the v2 one-route doctrine; its discipline is quietness (0.9px ink at 0.2 opacity), not absence."
+      }
     ],
     "breakpoints": [
-      { "name": "md", "value": "960px", "purpose": "max-width 60rem — pinned marginalia goes static and flows under a 50vh map block (min 270px); plates compact to 4px 12px padding; sounding rows lose top margins but the lens buttons keep their 32px floor; counters reflow two-per-row at min-width 130px with 1rem figures and compacted cell padding (2px 12px), and the daily signal plates hide their source stamps (provenance stays on desktop and methodology); the country panel goes static; gutters drop to 24px." },
-      { "name": "doc-stack", "value": "720px", "purpose": "max-width 45rem — methodology tables stack into hairline-separated blocks (th/td block, rows as padded groups); resolves the long-standing source-link wrap waiver (49b), kept RESOLVED in style.css as a record." },
-      { "name": "sm", "value": "640px", "purpose": "max-width 40rem — gutters tighten to 16px, column gap to 16px, section gaps compress." }
+      {
+        "name": "md",
+        "value": "960px",
+        "purpose": "max-width 60rem — pinned marginalia goes static and flows under a 50vh map block (min 270px); plates compact to 4px 12px padding; sounding rows lose top margins but the lens buttons keep their 32px floor; counters reflow two-per-row at min-width 130px with 1rem figures and compacted cell padding (2px 12px), and the daily signal plates hide their source stamps (provenance stays on desktop and methodology); the country panel goes static; gutters drop to 24px."
+      },
+      {
+        "name": "doc-stack",
+        "value": "720px",
+        "purpose": "max-width 45rem — methodology tables stack into hairline-separated blocks (th/td block, rows as padded groups); resolves the long-standing source-link wrap waiver (49b), kept RESOLVED in style.css as a record."
+      },
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "max-width 40rem — gutters tighten to 16px, column gap to 16px, section gaps compress."
+      }
     ]
   },
   "components": [
@@ -233,8 +442,8 @@
     {
       "name": "OSM DC-Dot (map symbol)",
       "kind": "custom",
-      "description": "The data-center inventory as texture: one 2.2px ink dot at 0.45 opacity per known facility (OpenStreetMap via Overpass, ODbL, 5,127 pipeline-built points, static commit cadence); layer dc-dots sits above the countries and flow field, below the route highlight and region circles; the tooltip renders the caveat where the dots render; a failed fetch leaves the source empty — no inventory, no fabrication.",
-      "html": "<div class=\"ds-tip\"><h3 class=\"ds-tip-name\">EQS Ashburn DC1</h3><p class=\"ds-tip-line\">data center</p><p class=\"ds-tip-note\">OpenStreetMap inventory: general facilities, not AI-specific, no consumption data</p></div>",
+      "description": "The data-center inventory as texture: one 2.2px ink dot at 0.45 opacity per known facility (OpenStreetMap via Overpass, ODbL, 5,127 pipeline-built points, static commit cadence); layer dc-dots sits above the countries and flow field, below the route highlight and region circles; the tooltip renders the caveat where the dots render; a failed fetch leaves the source empty — no inventory, no fabrication. v5: when OSM carries an operator, the tooltip names it, and when that operator publishes PUE/WUE (pipeline/operators.py, 17 operators, official sustainability reports), the tooltip shows them with the year and the grammar — 'company-reported fleet average (source), not this facility's measurement' — or 'company-reported design value' where that is what was published; operators without publications show nothing (honest absence).",
+      "html": "<div class=\"ds-tip\"><h3 class=\"ds-tip-name\">Amazon IAD-159</h3><p class=\"ds-tip-line\">data center</p><p class=\"ds-tip-line\">operator: <b>Amazon Web Services</b></p><p class=\"ds-tip-line\">published PUE: <b>1.14 (2025)</b> · published WUE: <b>0.12 L/kWh (2025)</b></p><p class=\"ds-tip-note\">company-reported fleet average (Amazon Sustainability — AWS Cloud), not this facility's measurement</p><p class=\"ds-tip-note\">OpenStreetMap inventory: general facilities, not AI-specific, no consumption data</p></div>",
       "css": ".ds-tip { background:var(--color-paper-3); border:2px solid var(--color-ink); border-radius:0; padding:8px 12px; max-width:260px; font-family:var(--font-body); } .ds-tip-name { margin:0; font-size:0.875rem; font-weight:800; letter-spacing:-0.03em; color:var(--color-ink); } .ds-tip-line { margin:2px 0 0; font-size:0.75rem; line-height:1.45; color:var(--color-ink-2); } .ds-tip-note { margin:2px 0 0; font-size:0.75rem; color:var(--color-muted); }"
     },
     {
@@ -266,6 +475,16 @@
       "description": "Absence rendered honestly while data loads: a 7ch bar pulsing in two steps; the only animation on the resting sheet.",
       "html": "<span class=\"ds-skeleton\" aria-hidden=\"true\"></span>",
       "css": ".ds-skeleton { display:inline-block; width:7ch; height:1em; background:linear-gradient(160deg, var(--color-paper-2), var(--color-paper)); border:1px solid var(--color-rule); animation:ds-pulse 1.2s steps(2) infinite; } @keyframes ds-pulse { 50% { opacity:0.55; } }"
+    },
+    {
+      "name": "Admin-1 Border (map symbol)",
+      "kind": "custom",
+      "description": "Base geography for the lean-in: state/province borders from Natural Earth 1:10m admin-1 (the 50m mirror file is incomplete; the 10m dataset is simplified at build, eps 0.05, 4,147 features in assets/geo/admin1.pack.geojson, vendored gzipped). Layer admin1-borders, minzoom 3.2, ink lines 0.6px at 0.22 opacity — the faintest rules on the sheet, quieter than country outlines. Deliberately unlegended and unclaimed: it is base geography, not a data symbol. Absence on fetch failure is honest; the sheet works without it."
+    },
+    {
+      "name": "City Label (map symbol)",
+      "kind": "custom",
+      "description": "Base geography for the lean-in: populated places from Natural Earth 1:10m (7,332 places with population, assets/geo/cities.pack.geojson). City dots (layer city-dots, minzoom 3.2) grow from 1.2px to 3px with zoom at 0.6 ink; labels (layer city-labels, minzoom 3.8) render in the sheet's one face — Chivo Mono, self-hosted as PBF glyphs under its OFL license (site/glyphs/, all 256 BMP ranges so MapLibre never 404s, OFL.txt shipped alongside) — 9-12px by zoom, ink-2 with a paper halo, queued by descending population (symbol-sort-key) so the biggest cities win collision priority. Deliberately unlegended and unclaimed: base geography, not a data symbol."
     }
   ],
   "narrative": {
@@ -285,21 +504,81 @@
       "Flat: borders, tonal paper and ink inversion carry all depth; no shadows ship"
     ],
     "rules": [
-      { "name": "The One Field Rule", "body": "The six-step petroleum ramp is the only field of colour any surface may paint with. Ink, paper and the two anchors complete the palette; nothing else exists.", "section": "colors" },
-      { "name": "The Teal-on-Ink Rule", "body": "Light teal lives only on ink: the live figures on the counter plates and the pressed lens button's text. It never tints paper, borders or the map.", "section": "colors" },
-      { "name": "The Mirror Duty", "body": "MapLibre v5 cannot parse oklch() or var() in paint properties, so app.js hardcodes sRGB hex mirrors of the ramp and key grounds (#daebf1 → #003e51, #dce2e7, #070f12, #edf1f4, and INFRA_FILL #77b6c8 mirroring depth-3). tokens.css is normative; whenever a token changes, its app.js mirror changes in the same commit. A drift between the two is a defect.", "section": "colors" },
-      { "name": "The Measurement Rule", "body": "One face for the whole sheet. Numerals are tabular by nature of the mono face and explicitly so via font-variant-numeric where annotated (.num, .figure); a second typeface never enters the system.", "section": "typography" },
-      { "name": "The Small-Print Rule", "body": "The sheet speaks in marginalia sizes: headings on the map page stay at 1rem or below, and only a document page may rise to display size. Do not inflate map-page headings.", "section": "typography" },
-      { "name": "The Flat Sheet Rule", "body": "No shadows, glows, or blur-based elevation anywhere. If a new surface needs to sit above the sheet, it earns a 2px ink border and a paper tonal step, not a shadow.", "section": "elevation" },
-      { "name": "The Two-Rule Grammar", "body": "2px ink bars are structural (they make a plate a plate); 1px hairlines are interior annotation. A rule never mixes weights within a plate.", "section": "shapes" },
-      { "name": "The Attributed Circle Rule", "body": "Circles are sized by the model's own attributed electricity on a sqrt-area scale (radius 6–24px, so area reads proportional), recomputed live with the sounding and mix. The size is an attribution, never a measurement: every sized figure carries the line \"attribution, not a measurement\", and a region with zero routed electricity keeps the 6px minimum and shows no electricity line — the circle never claims what the model does not attribute.", "section": "shapes" },
-      { "name": "The Sounding Rule", "body": "The visitor owns the chain's assumptions through exactly three controls — requests per active user per day (2–20, base 5), the model mix (interpolated client-side over the three pre-calculated profiles; no LCA is recomputed in the browser), and the carbon lens (user / compute, a switch between two legitimate readings, not a free parameter). The plate says in one line that these are assumptions, not measurements. No fourth control is ever added.", "section": "components" },
-      { "name": "The Lens-Naming Rule", "body": "Every carbon figure names its lens — \"CO2e today (user lens)\", \"CO2e/day (compute lens, sounding 8)\" — and the water figure is always in the compute lens. The two lenses are legitimate and never mixed silently; flipping the toggle relabels every dependent figure live.", "section": "components" },
-      { "name": "The Envelope Rule", "body": "No live figure ships alone. Every today figure, panel figure and sized circle carries its declared-extremes envelope (sounding 2–20 at the light and heavy mix endpoints), so the uncertainty is always visible, never just the point estimate. The rendered prefix on live lines is \"extremes:\"; the full term lives in the methodology.", "section": "components" },
-      { "name": "The No-Estimate Rule", "body": "A null renders as words, never as a zero: the share guard prints \"no estimate\", an absent grid factor prints \"no local grid factor: no carbon estimate is invented\", a missing lens constant prints \"n/a\", and quantities without data simply don't render a row.", "section": "components" },
-      { "name": "The One Language Rule", "body": "Visitor-facing strings are English only, including the reason and note text the pipeline ships into tooltips; the sheet never mixes languages.", "section": "components" },
-      { "name": "The Flow Field Rule", "body": "The routing matrix is drawn for every routed country at once — one faint ink line per country (0.9px at 0.2 opacity) from its label point to its compute region, animated with the classic 14-step marching-dash cycle at 50ms steps; line direction runs country → region, so the dots march toward the compute. The selected country's link is highlighted above the field (1.4px, dasharray [3, 2], 0.75). The movement is presentation only: it says \"this sheet is running\" and no data changes hands. needsReview countries draw no flow; prefers-reduced-motion freezes the dashes, leaving static dotted lines. This supersedes the v2 One Route Rule by owner direction — the owner chose the full flow field, and the retired refusal-of-link-farm language is replaced by a quietness discipline: the field stays below the marginalia at 0.2 opacity and 0.9px. No future pass \"restores\" the one-route doctrine.", "section": "components" },
-      { "name": "The One Open World Rule", "body": "The map renders a single copy of the world, never wrapped copies — owner direction. On load the sheet fits the full-world bounds once with the Atlantic as the spine, then opens the frame ~10% wider than the fitted globe (jumpTo fitZoom − log2(1.1)) and floors minZoom at that wider zoom, so the whole world always sits in frame with breathing room. Panning is constrained by maxBounds of ±179.9 set strictly after load. As-built constraints — both MapLibre v5 singularities under renderWorldCopies:false break calcMatrices with a null-index TypeError: setting maxBounds in the Map constructor, and bounds spanning exactly the world width (±180.0) even after load. Hence ±179.9, applied post-load; both workarounds are commented in site/app.js.", "section": "layout" }
+      {
+        "name": "The One Field Rule",
+        "body": "The six-step petroleum ramp is the only field of colour any surface may paint with. Ink, paper and the two anchors complete the palette; nothing else exists.",
+        "section": "colors"
+      },
+      {
+        "name": "The Teal-on-Ink Rule",
+        "body": "Light teal lives only on ink: the live figures on the counter plates and the pressed lens button's text. It never tints paper, borders or the map.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mirror Duty",
+        "body": "MapLibre v5 cannot parse oklch() or var() in paint properties, so app.js hardcodes sRGB hex mirrors of the ramp and key grounds (#daebf1 → #003e51, #dce2e7, #070f12, #edf1f4, and INFRA_FILL #77b6c8 mirroring depth-3). tokens.css is normative; whenever a token changes, its app.js mirror changes in the same commit. A drift between the two is a defect.",
+        "section": "colors"
+      },
+      {
+        "name": "The Measurement Rule",
+        "body": "One face for the whole sheet. Numerals are tabular by nature of the mono face and explicitly so via font-variant-numeric where annotated (.num, .figure); a second typeface never enters the system.",
+        "section": "typography"
+      },
+      {
+        "name": "The Small-Print Rule",
+        "body": "The sheet speaks in marginalia sizes: headings on the map page stay at 1rem or below, and only a document page may rise to display size. Do not inflate map-page headings.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Sheet Rule",
+        "body": "No shadows, glows, or blur-based elevation anywhere. If a new surface needs to sit above the sheet, it earns a 2px ink border and a paper tonal step, not a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two-Rule Grammar",
+        "body": "2px ink bars are structural (they make a plate a plate); 1px hairlines are interior annotation. A rule never mixes weights within a plate.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Attributed Circle Rule",
+        "body": "Circles are sized by the model's own attributed electricity on a sqrt-area scale (radius 6–24px, so area reads proportional), recomputed live with the sounding and mix. The size is an attribution, never a measurement: every sized figure carries the line \"attribution, not a measurement\", and a region with zero routed electricity keeps the 6px minimum and shows no electricity line — the circle never claims what the model does not attribute.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Sounding Rule",
+        "body": "The visitor owns the chain's assumptions through exactly three controls — requests per active user per day (2–20, base 5), the model mix (interpolated client-side over the three pre-calculated profiles; no LCA is recomputed in the browser), and the carbon lens (user / compute, a switch between two legitimate readings, not a free parameter). The plate says in one line that these are assumptions, not measurements. No fourth control is ever added.",
+        "section": "components"
+      },
+      {
+        "name": "The Lens-Naming Rule",
+        "body": "Every carbon figure names its lens — \"CO2e today (user lens)\", \"CO2e/day (compute lens, sounding 8)\" — and the water figure is always in the compute lens. The two lenses are legitimate and never mixed silently; flipping the toggle relabels every dependent figure live.",
+        "section": "components"
+      },
+      {
+        "name": "The Envelope Rule",
+        "body": "No live figure ships alone. Every today figure, panel figure and sized circle carries its declared-extremes envelope (sounding 2–20 at the light and heavy mix endpoints), so the uncertainty is always visible, never just the point estimate. The rendered prefix on live lines is \"extremes:\"; the full term lives in the methodology.",
+        "section": "components"
+      },
+      {
+        "name": "The No-Estimate Rule",
+        "body": "A null renders as words, never as a zero: the share guard prints \"no estimate\", an absent grid factor prints \"no local grid factor: no carbon estimate is invented\", a missing lens constant prints \"n/a\", and quantities without data simply don't render a row.",
+        "section": "components"
+      },
+      {
+        "name": "The One Language Rule",
+        "body": "Visitor-facing strings are English only, including the reason and note text the pipeline ships into tooltips; the sheet never mixes languages.",
+        "section": "components"
+      },
+      {
+        "name": "The Flow Field Rule",
+        "body": "The routing matrix is drawn for every routed country at once — one faint ink line per country (0.9px at 0.2 opacity) from its label point to its compute region, animated with the classic 14-step marching-dash cycle at 50ms steps; line direction runs country → region, so the dots march toward the compute. The selected country's link is highlighted above the field (1.4px, dasharray [3, 2], 0.75). The movement is presentation only: it says \"this sheet is running\" and no data changes hands. needsReview countries draw no flow; prefers-reduced-motion freezes the dashes, leaving static dotted lines. This supersedes the v2 One Route Rule by owner direction — the owner chose the full flow field, and the retired refusal-of-link-farm language is replaced by a quietness discipline: the field stays below the marginalia at 0.2 opacity and 0.9px. No future pass \"restores\" the one-route doctrine.",
+        "section": "components"
+      },
+      {
+        "name": "The One Open World Rule",
+        "body": "The map renders a single copy of the world, never wrapped copies — owner direction. On load the sheet fits the full-world bounds once with the Atlantic as the spine, then opens the frame ~10% wider than the fitted globe (jumpTo fitZoom − log2(1.1)); that wider zoom is the resting frame, and minZoom sits two stops BELOW it (setMinZoom(z − 2), v5 owner direction), so the visitor can always zoom out — the frame is never snapped shut — while the resting view still keeps the whole world in frame with breathing room. Panning is constrained by maxBounds of ±179.9 set strictly after load. As-built constraints — both MapLibre v5 singularities under renderWorldCopies:false break calcMatrices with a null-index TypeError: setting maxBounds in the Map constructor, and bounds spanning exactly the world width (±180.0) even after load. Hence ±179.9, applied post-load; both workarounds are commented in site/app.js.",
+        "section": "layout"
+      }
     ],
     "dos": [
       "Do keep app.js's sRGB mirrors (RAMP, INK, PAPER, NEEDS_REVIEW_FILL, INFRA_FILL) in sync with tokens.css in the same commit — MapLibre v5 cannot read oklch() or var().",

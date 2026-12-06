@@ -107,5 +107,24 @@
     "scope": "app",
     "date": "2026-12-06",
     "mode": "extend"
+  },
+  {
+    "shape": "app screen",
+    "theme": "Wayfind (deal 1/3)",
+    "axes": "light/mono/cool-petroleum",
+    "nav": "top bar, a wordmark and two links",
+    "signature": "the hydrographic sheet, adoption as depth zones with hatched shoals",
+    "imagery": "none: the map is the picture",
+    "photos": 0,
+    "sections": [
+      "sheet: zoom-out freedom (minZoom two stops below the resting frame), base geography lean-in (admin-1 1:10m borders, city dots and Chivo Mono labels, self-hosted glyphs OFL), operator PUE/WUE on the dc hover with the company-average caveat",
+      "marginalia: unchanged (title + sounding column, legend, today plates with envelopes, country panel, revision note)",
+      "methodology page: 1:10m admin-1 and populated places sources, operator sustainability reports row, Chivo Mono OFL row, fleet-average limitation line"
+    ],
+    "waived": [],
+    "prompt": "v5 owner directions: zoom out from the resting frame; show states/cities when leaning in; data-center hover details with PUE/WUE published by the operators",
+    "scope": "app",
+    "date": "2026-12-06",
+    "mode": "extend"
   }
 ]
