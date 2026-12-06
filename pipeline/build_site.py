@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Monta o bundle do site em _site/ (usado localmente e pelo GitHub Actions).
 
-_site/ = site/* + data/data-pack.json + data/daily.json + geojson do deployment.
+_site/ = site/* + data/data-pack.json + geojson do deployment.
 Gera site/hatch.png (padrao diagonal, fundo transparente, linhas semitransparentes
 sobre a cor base -- exigencia do documento: fill-pattern numa SEGUNDA camada).
 """
@@ -55,7 +55,6 @@ def main():
     os.makedirs(os.path.join(OUT, "assets", "geo"), exist_ok=True)
     for src, dst in [
         ("data/data-pack.json", "data/data-pack.json"),
-        ("data/daily.json", "data/daily.json"),
         ("assets/geo/countries.pack.geojson", "assets/geo/countries.pack.geojson"),
         ("assets/geo/dcs.pack.geojson", "assets/geo/dcs.pack.geojson"),
         ("assets/geo/admin1.pack.geojson", "assets/geo/admin1.pack.geojson"),

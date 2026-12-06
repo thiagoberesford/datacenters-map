@@ -17,6 +17,10 @@ const fmtMass = (kg) =>
 const fmtWater = (l) =>
   l >= 1e6 ? `${fmtInt.format(Math.round(l / 1e6))} ML` :
   l >= 1e3 ? `${fmtInt.format(Math.round(l / 1e3))} kL` : `${fmtInt.format(Math.round(l))} L`;
+const fmtEnergy = (wh) =>
+  wh >= 1e9 ? `${fmtInt.format(Math.round(wh / 1e9))} GWh` :
+  wh >= 1e6 ? `${fmtInt.format(Math.round(wh / 1e6))} MWh` :
+  wh >= 1e3 ? `${fmtInt.format(Math.round(wh / 1e3))} kWh` : `${fmtInt.format(Math.round(wh))} Wh`;
 
 /* sRGB equivalents of the --ramp-* tokens in style.css (MapLibre's color
  * parser does not read oklch or CSS custom properties); keep in sync */
@@ -179,12 +183,15 @@ function countryToday(c) {
 
 function engineTick() {
   if (!activeCountries.length) return;
-  let req = 0, co2u = 0, co2c = 0, water = 0;
+  let req = 0, ener = 0, enerLo = 0, enerHi = 0, co2u = 0, co2c = 0, water = 0;
   let co2uLo = 0, co2uHi = 0, co2cLo = 0, co2cHi = 0, waterLo = 0, waterHi = 0;
   for (const c of activeCountries) {
     const today = countryToday(c);
     const acc = today.requests;
     req += acc;
+    ener += acc * MIX.whTotal;
+    enerLo += acc * MIX_LIGHT.whTotal;
+    enerHi += acc * MIX_HEAVY.whTotal;
     co2u += acc * c.cpUser;
     co2uLo += acc * c.cpUserLo;
     co2uHi += acc * c.cpUserHi;
@@ -205,6 +212,10 @@ function engineTick() {
   $("reqtoday").textContent = fmtInt.format(Math.round(req));
   $("reqenv").textContent =
     `extremes: ${fmtInt.format(Math.round(req * 2 / s))} – ${fmtInt.format(Math.round(req * 20 / s))}`;
+
+  $("enertoday").textContent = fmtEnergy(ener);
+  $("enerenv").textContent =
+    `extremes: ${fmtEnergy(enerLo * 2 / s)} – ${fmtEnergy(enerHi * 20 / s)}`;
 
   const co2 = lens === "user" ? co2u : co2c;
   $("co2today").textContent = fmtMass(co2);
@@ -553,7 +564,7 @@ async function loadMap() {
     `revision ${pack.meta.periodo_adocao}, pack ${pack.meta.versao}<br>` +
     `sources: Microsoft AI Diffusion (MIT)<br>` +
     `grid factors and profiles: EcoLogits (CC BY-SA)<br>` +
-    `signals refreshed daily, water always at compute geography`;
+    `water always at compute geography`;
 
   const map = new maplibregl.Map({
     container: "map",
@@ -865,26 +876,18 @@ function wireHover(map) {
   map.on("mouseleave", "infra-circle", hide);
 }
 
-async function loadCounters() {
-  const box = $("counters");
-  let daily;
-  try {
-    daily = await fetchJsonRetry("data/daily.json");
-  } catch (e) {
-    box.insertAdjacentHTML("beforeend",
-      `<div class="c is-error"><b>signals unavailable</b><span>the daily fetch failed on this deployment</span></div>`);
-    return;
-  }
-  const gen = new Date(daily.generated);
-  const stamp = gen.toISOString().slice(0, 10);
-  box.insertAdjacentHTML("beforeend", daily.signals.map((s) => {
-    if (s.error) {
-      return `<div class="c is-error"><b>${s.label}</b><span>signal unavailable: ${s.source}</span></div>`;
-    }
-    return `<div class="c"><b>${fmtInt.format(s.value)}</b><span>${s.label}</span><small>${s.source} · ${stamp}</small></div>`;
-  }).join(""));
+/* the today column collapses to its header: the marginalia never owns the
+ * sheet; the chevron is the whole control, aria-expanded carries the state */
+function wireCountersToggle() {
+  const btn = $("countersToggle");
+  const body = $("countersBody");
+  btn.addEventListener("click", () => {
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    body.hidden = open;
+  });
 }
 
 wireSounding();
+wireCountersToggle();
 loadMap();
-loadCounters();

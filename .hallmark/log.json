@@ -126,5 +126,24 @@
     "scope": "app",
     "date": "2026-12-06",
     "mode": "extend"
+  },
+  {
+    "shape": "app screen",
+    "theme": "Wayfind (deal 1/3)",
+    "axes": "light/mono/cool-petroleum",
+    "nav": "top bar, a wordmark and two links",
+    "signature": "the hydrographic sheet, adoption as depth zones with hatched shoals",
+    "imagery": "none: the map is the picture",
+    "photos": 0,
+    "sections": [
+      "marginalia: the ink column is the footprint only (requests, energy use+embodied, CO2e in the active lens, water at compute), collapsible to a today header with a chevron; ecosystem signal plates and their whole fetch layer retired",
+      "sheet: unchanged (one open world, lean-in base geography, operator PUE/WUE hover)",
+      "methodology page: daily-signals sources row removed"
+    ],
+    "waived": [],
+    "prompt": "v6 owner directions: only water, energy and CO2 in the counter area (remove papers, git, stack); collapsible with a chevron",
+    "scope": "app",
+    "date": "2026-12-06",
+    "mode": "extend"
   }
 ]

@@ -18,8 +18,8 @@ Audience: the public curious about AI's scale and footprint; methodology
 literate readers second. Job: read adoption per country at a glance and trust
 or challenge it. Action: hover a country for its share and honest state; open
 the methodology for the chain and its sources. Proof: the data pack (147
-economies, Microsoft AI Diffusion MIT, EcoLogits CC BY-SA, OWID CC BY), daily
-signal counters, honest-state badges. Constraints: light map ground with dark
+economies, Microsoft AI Diffusion MIT, EcoLogits CC BY-SA, OWID CC BY), the
+today footprint counters with their envelopes, honest-state badges. Constraints: light map ground with dark
 text (owner document §12), monospace counters, high-contrast legend, hatch
 must not destroy base-color contrast, water never at the user's country, zero
 cost, no backend, English.
@@ -38,8 +38,7 @@ for figures on ink. Chivo Mono throughout, tabular numerals everywhere.
 
 STORY: the visitor sees a chart, not a dashboard; the ramp legend names each
 depth step; the hatch says "estimate, not observation" without breaking the
-tint underneath; the counters say "this sheet is alive daily" and the today
-plates say "since 00:00 local" so the local-midnight rollover never reads
+tint underneath; the today plates say "since 00:00 local" so the local-midnight rollover never reads
 as a bug; the sounding plate says "you own the three parameters, the chain
 is multiplicative, these are assumptions, not measurements"; every live
 figure carries its declared-extremes envelope (sounding 2-20, light-heavy
@@ -75,9 +74,12 @@ period, coverage) and the sounding plate (requests slider 2-20, model-mix
 slider with light/standard/heavy stops and Wh/req readout, carbon-lens
 toggle user/compute, assumptions note). Ramp legend lower-left with the
 hatch swatch and the circle note. Upper-right ink plates with light teal
-figures: three today counters (AI requests, CO2e in the active lens, water
-at compute) each labeled "since 00:00 local" and each carrying a
-declared-extremes line, above the four daily signal plates. Revision note
+figures, the whole column collapsible to a "today" header with a chevron
+(v6, owner direction): four footprint counters (AI requests, energy today
+use + embodied, CO2e in the active lens, water at compute) each labeled
+"since 00:00 local" and each carrying a declared-extremes line; the
+ecosystem signal plates (arXiv, npm, GitHub, Stack Overflow) are retired
+with their whole fetch layer. Revision note
 lower-right. Hover: a bordered tooltip with country, share, state badge;
 click opens the country panel (bottom-center plate: share, state badge,
 "served via <region> · routing assumption" line, users, requests/day and

@@ -3,9 +3,6 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: [master]
-  schedule:
-    # 05:10 UTC daily: refresh the signals and redeploy
-    - cron: "10 5 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,10 +22,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      # daily signals: fetched in the deployment, never committed anywhere
-      # (same-origin JSON, no daily commits to main)
-      - name: Fetch daily signals
-        run: python3 pipeline/sources/fetch_daily.py
       - name: Build _site
         run: python3 pipeline/build_site.py
       - uses: actions/upload-pages-artifact@v3

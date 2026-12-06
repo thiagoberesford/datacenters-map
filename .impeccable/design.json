@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T14:10:00Z",
+  "generatedAt": "2026-12-06T15:05:00Z",
   "seededFrom": {
     "world": "static-world-choropleth-map-348e·32665cfd·2026-12-05·r0",
     "theme": "Wayfind",
@@ -411,17 +411,9 @@
       "name": "Today Counter Plate",
       "kind": "custom",
       "refersTo": "counter-plate",
-      "description": "The engine's figures lead the ink column — AI requests, CO2e in the active lens, water at compute — light-teal 800 figures at 1.44rem, each labelled 'since 00:00 local' and each carrying its extremes line ('extremes:' prefix, the full term lives in the methodology) in on-ink at 0.75 opacity.",
+      "description": "The engine's figures are the whole ink column (v6, owner direction: footprint only, ecosystem signal plates retired with their fetch layer) — AI requests, energy today (use + embodied, the chain's own Wh total at the current mix), CO2e in the active lens, water at compute — light-teal 800 figures at 1.44rem, each labelled 'since 00:00 local' and each carrying its extremes line ('extremes:' prefix, the full term lives in the methodology) in on-ink at 0.75 opacity. The column collapses to a 'today' header: one ink plate with a CSS chevron (two paper borders at 45°, rotating to −135° collapsed), aria-expanded carrying the state, expanded by default; the header is the whole hit target (min-height 40px) and collapsed the marginalia hands the sheet back to the map.",
       "html": "<aside class=\"ds-today\"><div class=\"ds-today-cell\"><b class=\"ds-today-figure\">13,204,918</b><span class=\"ds-today-label\">AI requests today</span><small class=\"ds-today-source\">since 00:00 local</small><small class=\"ds-today-env\">extremes: 5,281,967 – 52,819,672</small></div><div class=\"ds-today-cell\"><b class=\"ds-today-figure\">142 t</b><span class=\"ds-today-label\">CO2e today (user lens)</span><small class=\"ds-today-source\">since 00:00 local</small><small class=\"ds-today-env\">extremes: 48 – 1,105 t</small></div><div class=\"ds-today-cell\"><b class=\"ds-today-figure\">14.2 ML</b><span class=\"ds-today-label\">Water today (compute lens)</span><small class=\"ds-today-source\">since 00:00 local · routed regions (attribution)</small><small class=\"ds-today-env\">extremes: 5.7 – 56.8 ML</small></div></aside>",
       "css": ".ds-today { display:flex; flex-direction:column; font-family:var(--font-body); } .ds-today-cell { background:var(--color-ink); border:2px solid var(--color-ink); border-top:none; padding:8px 16px; min-width:190px; } .ds-today-cell:first-child { border-top:2px solid var(--color-ink); } .ds-today-figure { display:block; font-weight:800; font-size:1.44rem; line-height:1.2; color:var(--color-accent-2); font-variant-numeric:tabular-nums; } .ds-today-label { font-size:0.75rem; color:var(--color-on-ink); } .ds-today-source { display:block; margin-top:2px; font-size:0.75rem; color:var(--color-on-ink); } .ds-today-env { display:block; margin-top:2px; font-size:0.75rem; color:var(--color-on-ink); opacity:0.75; }"
-    },
-    {
-      "name": "Ink Counter Plate",
-      "kind": "custom",
-      "refersTo": "counter-plate",
-      "description": "The daily signal plates follow the today plates in the same ink column: light-teal 800 figures at 1.2rem, on-ink labels and source stamps; the error variant speaks more quietly.",
-      "html": "<aside class=\"ds-counter\"><div class=\"ds-counter-cell\"><b class=\"ds-counter-figure\">13,204,918</b><span class=\"ds-counter-label\">AI requests today</span><small class=\"ds-counter-source\">arXiv API · 2026-12-06</small></div><div class=\"ds-counter-cell is-error\"><b class=\"ds-counter-figure\">signals unavailable</b><span class=\"ds-counter-label\">the daily fetch failed on this deployment</span></div></aside>",
-      "css": ".ds-counter { display:flex; flex-direction:column; font-family:var(--font-body); } .ds-counter-cell { background:var(--color-ink); border:2px solid var(--color-ink); border-top:none; padding:8px 16px; min-width:190px; } .ds-counter-cell:first-child { border-top:2px solid var(--color-ink); } .ds-counter-figure { display:block; font-weight:800; font-size:1.2rem; line-height:1.2; color:var(--color-accent-2); font-variant-numeric:tabular-nums; } .ds-counter-label { font-size:0.75rem; color:var(--color-on-ink); } .ds-counter-source { display:block; margin-top:2px; font-size:0.75rem; color:var(--color-on-ink); } .ds-counter-cell.is-error .ds-counter-figure { color:var(--color-error-on-ink); font-size:0.875rem; font-weight:500; }"
     },
     {
       "name": "Depth Legend",

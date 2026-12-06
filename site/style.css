@@ -97,10 +97,17 @@
 .counters { position: absolute; top: var(--space-md); right: var(--space-md); display: flex; flex-direction: column; z-index: var(--z-raised); }
 .counters .c { background: var(--color-ink); color: var(--color-paper); border: var(--rule-bar) solid var(--color-ink); border-top: none; padding: var(--space-xs) var(--space-md); min-width: 190px; }
 .counters .c:first-child { border-top: var(--rule-bar) solid var(--color-ink); }
+#countersBody .c:first-child { border-top: var(--rule-bar) solid var(--color-ink); }
 .counters .c b { display: block; font-weight: 800; font-size: var(--text-lg); color: var(--color-accent-2); line-height: 1.2; }
 .counters .c span { font-size: var(--text-xs); color: var(--color-on-ink); }
 .counters .c small { display: block; font-size: var(--text-xs); color: var(--color-on-ink); margin-top: var(--space-3xs); }
 .counters .c.is-error b { color: var(--color-error-on-ink); font-size: var(--text-sm); font-weight: 500; }
+/* the collapse head: one ink plate, a word and a chevron, the whole row the hit target */
+.counters .c--head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); width: 100%; min-height: 40px; cursor: pointer; font: inherit; text-transform: lowercase; }
+.counters .c--head span:first-child { font-size: var(--text-xs); color: var(--color-on-ink); }
+.chev { width: 8px; height: 8px; border-right: 2px solid var(--color-paper); border-bottom: 2px solid var(--color-paper); transform: rotate(45deg); transition: transform 0.15s ease; flex: none; }
+.counters .c--head[aria-expanded="false"] .chev { transform: rotate(-135deg); }
+.counters .c--head:focus-visible { outline: 2px solid var(--color-accent-2); outline-offset: -2px; }
 
 /* ---- the legend ---- */
 .legend-rows { display: flex; flex-direction: column; gap: var(--space-2xs); margin-top: var(--space-xs); }
@@ -137,10 +144,12 @@
   .sounding-row { margin-top: 0; }
   .lens-toggle { margin-top: var(--space-3xs); }
   .counters { flex-direction: row; flex-wrap: wrap; gap: var(--space-3xs); }
-  .counters .c { flex: 1 1 150px; min-width: 130px; border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-3xs) var(--space-sm); }
+  /* the collapse wrapper re-adopts the flex row: the header takes its own
+     line, the plates reflow two-per-row beneath it (v6 kept the promise) */
+  #countersBody { display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--space-3xs); flex: 1 1 100%; }
+  .counters .c, #countersBody .c { flex: 1 1 150px; min-width: 130px; border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-3xs) var(--space-sm); }
+  .counters .c--head { flex: 1 1 100%; }
   .counters .c--today b { font-size: var(--text-md); }
-  .counters .c:not(.c--today) b { font-size: var(--text-md); }
-  .counters .c:not(.c--today) small { display: none; }
   .plate--rev { text-align: left; margin-bottom: var(--space-md); }
 }
 
