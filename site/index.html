@@ -59,6 +59,7 @@
     <p class="legend-note">Hatched: a shared regional estimate, not a national observation. Unshaded: needs review. Circles: data-center regions. Small dots: data-center locations (OpenStreetMap).</p>
   </section>
 
+  <div class="right-col">
   <aside class="counters" id="counters" aria-label="Today counters">
     <button class="c c--head" id="countersToggle" aria-expanded="true" aria-controls="countersBody">
       <span>today</span><span class="chev" aria-hidden="true"></span>
@@ -71,7 +72,25 @@
     </div>
   </aside>
 
+    <section class="plate plate--sounding" aria-label="Sheet filters">
+      <h2>Filters</h2>
+      <div class="lens-toggle" role="group" aria-label="Sheet view">
+        <span>sheet view</span>
+        <button type="button" id="viewall" aria-pressed="true">all</button>
+        <button type="button" id="viewdc" aria-pressed="false">data centers</button>
+      </div>
+      <div class="lens-toggle" role="group" aria-label="Disclosure filters">
+        <span>disclosure</span>
+        <button type="button" id="fpue" aria-pressed="false">PUE</button>
+        <button type="button" id="fwue" aria-pressed="false">WUE</button>
+      </div>
+      <p class="sounding-note">filters change what renders, never the numbers.</p>
+    </section>
+  </div>
+
   <section class="plate plate--country" id="countrypanel" hidden aria-label="Country detail"></section>
+
+  <section class="plate plate--country" id="dcpanel" hidden aria-label="Data center detail"></section>
 
   <p class="plate--rev" id="revnote">
     revision <span class="skeleton" aria-hidden="true"></span><br>

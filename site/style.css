@@ -66,7 +66,7 @@
 .sounding-row output { font-weight: 800; font-size: var(--text-md); min-width: 2ch; text-align: right; }
 .lens-toggle { display: flex; align-items: center; gap: var(--space-2xs); margin-top: var(--space-3xs); }
 .lens-toggle span { font-size: var(--text-xs); color: var(--color-ink-2); }
-.lens-toggle button { padding: var(--space-3xs) var(--space-2xs); min-height: 32px; border: 1px solid var(--color-ink-rule); background: var(--color-paper-3); font-size: var(--text-xs); cursor: pointer; }
+.lens-toggle button { padding: var(--space-3xs) var(--space-2xs); min-height: 32px; border: 1px solid var(--color-ink-rule); background: var(--color-paper-3); font-size: var(--text-xs); cursor: pointer; white-space: nowrap; }
 .lens-toggle button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-accent-2); border-color: var(--color-ink); }
 .sounding-note { margin: var(--space-3xs) 0 0; font-size: var(--text-xs); color: var(--color-muted); line-height: 1.45; }
 
@@ -92,6 +92,9 @@
 /* today counters sit first in the ink column, figures in light teal */
 .counters .c--today b { font-size: var(--text-xl); }
 .plate--legend { bottom: var(--space-md); left: var(--space-md); width: 224px; }
+.right-col { position: absolute; top: var(--space-md); right: var(--space-md); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-sm); z-index: var(--z-raised); }
+.right-col .counters { position: static; }
+.right-col .plate { position: static; width: 224px; }
 .plate--rev { position: absolute; z-index: var(--z-raised); bottom: 44px; right: var(--space-md); border: none; background: transparent; text-align: right; font-size: var(--text-xs); color: var(--color-muted); line-height: 1.5; max-width: 320px; }
 
 .counters { position: absolute; top: var(--space-md); right: var(--space-md); display: flex; flex-direction: column; z-index: var(--z-raised); }
@@ -138,6 +141,8 @@
   .sheet .map { position: relative; height: 50vh; min-height: 270px; }
   .marg-left { position: static; margin: var(--space-xs) var(--space-md) 0; }
   .plate--legend, .counters, .plate--rev { position: static; max-width: none; width: auto; margin: var(--space-xs) var(--space-md) 0; }
+  .right-col { position: static; align-items: stretch; margin: 0; }
+  .right-col .plate { margin: var(--space-xs) var(--space-md) 0; width: auto; }
   .plate--country { position: static; transform: none; margin: var(--space-xs) var(--space-md) 0; width: auto; max-width: none; }
   .sheet .plate { padding: var(--space-2xs) var(--space-sm); }
   .plate--sounding label { margin-top: 0; }

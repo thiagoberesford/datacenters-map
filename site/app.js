@@ -49,6 +49,9 @@ let pack = null;
 let sliderValue = REQUESTS_BASE;
 let mixT = 0.5;                      // 0 = light, 0.5 = standard, 1 = heavy
 let lens = "user";                   // "user" | "compute"
+let viewMode = "all";                // "all" | "dc": the sheet view filter
+let filterPue = false;               // only operators that publish PUE
+let filterWue = false;                // only operators that publish WUE
 let activeCountries = [];            // engine rows: non-needsReview with timezone
 let selectedIso = null;              // open country panel
 let mapRef = null;
@@ -306,6 +309,7 @@ function setLens(which) {
 
 /* ---- the country panel: one country, read in full ---- */
 function openPanel(iso, keepScroll) {
+  closeDcPanel();
   selectedIso = iso;
   const panel = $("countrypanel");
   const c = pack.paises[iso];
@@ -347,6 +351,86 @@ function openPanel(iso, keepScroll) {
 function closePanel() {
   selectedIso = null;
   $("countrypanel").hidden = true;
+}
+
+/* ---- the filters plate: presentation only. The view mode hides layers,
+ * the disclosure filters keep only operators that publish the figure;
+ * neither changes a number anywhere ---- */
+function applyViewFilters() {
+  if (!mapRef) return;
+  const vis = viewMode === "dc" ? "none" : "visible";
+  for (const id of ["fill-base", "fill-hatch", "infra-circle", "admin1-borders", "city-dots", "city-labels"]) {
+    if (mapRef.getLayer(id)) mapRef.setLayoutProperty(id, "visibility", vis);
+  }
+}
+
+function applyDcFilters() {
+  if (!mapRef || !mapRef.getLayer("dc-dots")) return;
+  const conds = [];
+  if (filterPue) conds.push(["has", "op_pue"]);
+  if (filterWue) conds.push(["has", "op_wue"]);
+  const f = conds.length ? ["all", ...conds] : null;
+  mapRef.setFilter("dc-dots", f);
+  mapRef.setFilter("dc-hits", f);
+}
+
+function wireFilters() {
+  const setView = (mode) => {
+    viewMode = mode;
+    $("viewall").setAttribute("aria-pressed", String(mode === "all"));
+    $("viewdc").setAttribute("aria-pressed", String(mode === "dc"));
+    applyViewFilters();
+  };
+  $("viewall").addEventListener("click", () => setView("all"));
+  $("viewdc").addEventListener("click", () => setView("dc"));
+  const tog = (id, set) => $(id).addEventListener("click", () => {
+    const el = $(id);
+    const on = el.getAttribute("aria-pressed") !== "true";
+    el.setAttribute("aria-pressed", String(on));
+    set(on);
+  });
+  tog("fpue", (on) => { filterPue = on; applyDcFilters(); });
+  tog("fwue", (on) => { filterWue = on; applyDcFilters(); });
+}
+
+/* ---- the data-center card: pinned like the country panel, and the two
+ * are mutually exclusive (the specific outranks the country beneath it) ---- */
+function dcPanelHtml(p) {
+  let pub = "";
+  if (p.operador) {
+    pub = `<p class="panel-route">operator <b>${p.operador}</b></p>`;
+    const lines = [];
+    if (p.op_pue != null) {
+      let l = `PUE <b>${p.op_pue.toFixed(2)}</b>`;
+      if (p.op_pue_ano) l += ` (${p.op_pue_ano})`;
+      lines.push(l);
+    }
+    if (p.op_wue != null) {
+      let l = `WUE <b>${p.op_wue} L/kWh</b>`;
+      if (p.op_wue_ano) l += ` (${p.op_wue_ano})`;
+      lines.push(l);
+    }
+    if (lines.length) {
+      pub += `<p class="panel-route">published: ${lines.join(" · ")}</p>` +
+        `<p class="panel-foot">company-reported ${p.op_tipo} (${p.op_fonte}), not this facility's measurement</p>`;
+    }
+  }
+  return `<button class="panel-close" id="dcclose" aria-label="Close data center panel">&times;</button>` +
+    `<h3>${p.nome}</h3><span class="badge">data center</span>` + pub +
+    `<p class="panel-foot">OpenStreetMap inventory: general facilities, not AI-specific, no consumption data</p>`;
+}
+
+function openDcPanel(p) {
+  closePanel();
+  const panel = $("dcpanel");
+  panel.innerHTML = dcPanelHtml(p);
+  panel.hidden = false;
+  panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  $("dcclose").addEventListener("click", closeDcPanel);
+}
+
+function closeDcPanel() {
+  $("dcpanel").hidden = true;
 }
 
 function refreshPanelValues() {
@@ -687,6 +771,8 @@ async function loadMap() {
 
       wireHover(map);
       applySounding();
+      applyViewFilters();
+      applyDcFilters();
       startEngine();
     };
     hatchImg.onerror = () => sheetError("The hatch pattern could not load.", true);
@@ -767,9 +853,8 @@ function wireHover(map) {
   map.on("click", (e) => {
     const hit = map.queryRenderedFeatures(e.point, { layers: ["dc-hits"] })[0];
     if (hit) {
-      tip.innerHTML = dcTipHtml(hit.properties);
-      tip.hidden = false;
-      placeTip(tip, e.point);
+      tip.hidden = true;
+      openDcPanel(hit.properties);
       return;
     }
     const circle = map.queryRenderedFeatures(e.point, { layers: ["infra-circle"] })[0];
@@ -783,6 +868,7 @@ function wireHover(map) {
     if (!f) {
       hide();
       closePanel();
+      closeDcPanel();
       return;
     }
     show(e);
@@ -844,5 +930,6 @@ function wireCountersToggle() {
 }
 
 wireSounding();
+wireFilters();
 wireCountersToggle();
 loadMap();

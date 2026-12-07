@@ -57,7 +57,10 @@ is exposed as a feature (sensitivity slider, v1) rather than hidden.
   hatch on `regionalAverage` countries; needsReview countries unpainted
   with an explanatory tooltip; collapsible today counters (requests,
   energy, CO2e in the active lens, water at compute; ecosystem signals
-  retired in v6); methodology page.
+  retired in v6); filters plate (sheet view all / data centers only;
+  disclosure filters PUE / WUE keep only operators that publish);
+  pinned facility card, mutually exclusive with the country panel;
+  methodology page.
 - v1 adds: real-time engine (clock-recomputed integral, local-midnight
   rollover), sensitivity slider (2-20 requests/user/day), country panel,
   infrastructure overlay. v2 adds: routing matrix, model-mix selector

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-06T16:20:00Z",
+  "generatedAt": "2026-12-06T21:30:00Z",
   "seededFrom": {
     "world": "static-world-choropleth-map-348e·32665cfd·2026-12-05·r0",
     "theme": "Wayfind",
@@ -477,6 +477,16 @@
       "name": "City Label (map symbol)",
       "kind": "custom",
       "description": "Base geography for the lean-in: populated places from Natural Earth 1:10m (7,332 places with population, assets/geo/cities.pack.geojson). City dots (layer city-dots, minzoom 3.2) grow from 1.2px to 3px with zoom at 0.6 ink; labels (layer city-labels, minzoom 3.8) render in the sheet's one face — Chivo Mono, self-hosted as PBF glyphs under its OFL license (site/glyphs/, all 256 BMP ranges so MapLibre never 404s, OFL.txt shipped alongside) — 9-12px by zoom, ink-2 with a paper halo, queued by descending population (symbol-sort-key) so the biggest cities win collision priority. Deliberately unlegended and unclaimed: base geography, not a data symbol."
+    },
+    {
+      "name": "Filters Plate",
+      "kind": "custom",
+      "description": "Presentation only, on its own plate in the right column beneath the counters (the Sounding Rule keeps the sounding at three model controls; filters are not assumptions). Two lens-toggle rows: the sheet view ('all' | 'data centers' — dc-only hides the choropleth, hatch, region circles, admin-1 and cities, keeping the outlines and every dot) and the disclosure filters ('PUE' | 'WUE' — the dots and their hit twin keep only operators that publish the figure). One-line note: 'filters change what renders, never the numbers.' Honest absence preserved: an operator that publishes nothing is absent, never zero-filled."
+    },
+    {
+      "name": "DC Detail Panel",
+      "kind": "custom",
+      "description": "The pinned facility card (v8, owner direction): same bottom-center grammar as the country panel, same bare × close, and the two cards are mutually exclusive — clicking a facility closes the country panel, clicking a country closes the facility card. Carries the tooltip grammar in plate form: facility name, 'data center' badge, operator, published PUE/WUE with years, the company-reported fleet-average caveat, and the OpenStreetMap inventory caveat. Hover stays transient; the click is the pin."
     }
   ],
   "narrative": {

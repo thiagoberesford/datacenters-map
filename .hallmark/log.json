@@ -164,5 +164,24 @@
     "scope": "app",
     "date": "2026-12-06",
     "mode": "extend"
+  },
+  {
+    "shape": "app screen",
+    "theme": "Wayfind (deal 1/3)",
+    "axes": "light/mono/cool-petroleum",
+    "nav": "top bar, a wordmark and two links",
+    "signature": "the hydrographic sheet, adoption as depth zones with hatched shoals",
+    "imagery": "none: the map is the picture",
+    "photos": 0,
+    "sections": [
+      "right column: filters plate under the counters (sheet view all/data centers only; disclosure PUE/WUE keeps only operators that publish), presentation-only promise",
+      "sheet: pinned data center card in the country-panel grammar, mutually exclusive with the country card; hit twin filters in sync with the dots",
+      "records: DESIGN.md Filters Plate + DC Detail Panel sections, design.json components, brief and PRODUCT.md updated"
+    ],
+    "waived": [],
+    "prompt": "v8 owner directions: filters for data centers only, and for disclosed PUE/WUE; the country card stays fixed, but a data center click closes it and pins the facility's card",
+    "scope": "app",
+    "date": "2026-12-06",
+    "mode": "extend"
   }
 ]

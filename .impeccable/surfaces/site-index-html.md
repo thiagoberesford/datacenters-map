@@ -60,7 +60,13 @@ inventory (not AI-specific, no consumption data); hovering a dot names the
 operator when OSM carries one and shows the PUE and WUE that operator
 publishes, always labelled company-reported fleet average (or design value),
 never this facility's measurement, and nothing when the operator publishes
-nothing; leaning in, states/provinces surface as the faintest ink rules
+nothing; clicking a facility pins its card (same plate grammar as the country
+panel, its own close glyph, mutually exclusive with it: the country card
+closes when a facility opens and vice versa); a Filters plate beneath the
+counters owns the sheet view ("all" or "data centers" only, which unpaints
+the choropleth and leaves the outlines and the dots) and the disclosure
+filters ("PUE", "WUE": only operators that publish the figure), with the
+one-line promise that filtering changes what renders, never the numbers; leaning in, states/provinces surface as the faintest ink rules
 (Natural Earth admin-1, close zoom only) and populated places as small ink
 dots with labels in the sheet's one face, Chivo Mono, self-hosted as glyphs
 under its OFL license, queued by population so the biggest cities win;
